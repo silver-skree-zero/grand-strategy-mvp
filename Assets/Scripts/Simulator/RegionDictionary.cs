@@ -17,10 +17,10 @@ public class RegionEntity
     public RegionEntity(int id, string name) {
         this.id = id;
         this.name = name;
-        this.pop = 1000;
-        this.compute = 1000;
-        this.productivity = 1000;
-        this.infrastructure = 1000;
+        this.pop = (long)(UnityEngine.Random.value * 1000000.0);
+        this.compute = (long)(UnityEngine.Random.value * 1000000.0);;
+        this.productivity = (long)(UnityEngine.Random.value * 1000000.0);;
+        this.infrastructure = (long)(UnityEngine.Random.value * 1000000.0);;
     }
 }
 

@@ -5,8 +5,16 @@ using RogueAI.Sim;
 
 /// <summary>
 /// Unity host for the simulation. Creates the GameSession, adds the
-/// configured players, and drives it: commands every frame, ticks at the
-/// chosen speed. Other scripts reach the session via GameSessionBehaviour.Instance.
+/// configured players, and owns the SimDriver that runs queued commands and
+/// then however many whole ticks the chosen speed owes.
+///
+/// Two ways to drive it:
+///   externalDriver = true   your Simulator object calls Step(...) once per
+///                           frame (the intended setup; see Simulator_Update_Replacement.cs.txt).
+///   externalDriver = false  this script drives itself from the speed steps below.
+///
+/// Visuals (Earth rotation, sun) should read PresentationTimeUtc, which moves
+/// smoothly between ticks but never passes the next unfinished one.
 ///
 /// Debug hotkeys (Ctrl held): 1-4 view player 1-4; 0 toggles the viewed
 /// player between a human and an idle controller; Space cycles speed.
@@ -32,33 +40,66 @@ public class GameSessionBehaviour : MonoBehaviour
         new PlayerSetup { name = "White", faction = Faction.White, controller = ControllerKind.Idle },
     };
 
-    [Header("Clock")]
-    [Tooltip("Real seconds per simulation tick at speed 1.")]
-    [SerializeField] private float secondsPerTick = 1f;
-    [Tooltip("Speed steps: multiplier per step. Step 0 should be 0 (paused).")]
-    [SerializeField] private float[] speedSteps = { 0f, 1f, 2f, 5f };
+    [Header("Calendar")]
+    [SerializeField] private int startYear = 2026;
+    [SerializeField] private int startMonth = 1;
+    [SerializeField] private int startDay = 1;
+    [Tooltip("Game time per simulation tick. 24 = daily ticks.")]
+    [SerializeField] private float tickLengthHours = 24f;
+
+    [Header("Speed")]
+    [Tooltip("Ticks per real second for each speed step. Step 0 should be 0 (paused).")]
+    [SerializeField] private float[] ticksPerSecondSteps = { 0f, 1f, 3f, 7f };
     [SerializeField] private int speedIndex = 1;
-    [SerializeField] private int maxTicksPerFrame = 8;
+    [Tooltip("Most real milliseconds a frame may spend running ticks before the game slows down instead.")]
+    [SerializeField] private float maxTickMsPerFrame = 10f;
+
+    [Header("Driving")]
+    [Tooltip("True when another script (the legacy Simulator) calls Step() each frame.")]
+    [SerializeField] private bool externalDriver = true;
 
     [Header("Debug")]
     [SerializeField] private bool debugHotkeys = true;
 
     public static GameSessionBehaviour Instance { get; private set; }
     public GameSession Session { get; private set; }
+    public SimDriver Driver { get; private set; }
+
+    /// <summary>Smooth game time for visuals. Never ahead of the next tick.</summary>
+    public DateTime PresentationTimeUtc => Session.Clock.PresentationTimeUtc;
 
     public int SpeedIndex
     {
         get => speedIndex;
-        set => speedIndex = Mathf.Clamp(value, 0, speedSteps.Length - 1);
+        set => speedIndex = Mathf.Clamp(value, 0, ticksPerSecondSteps.Length - 1);
     }
-    public bool Paused => speedSteps.Length == 0 || speedSteps[speedIndex] <= 0f;
 
-    private float _accumulator;
+    public bool Paused => Driver == null || Driver.TicksPerSecond <= 0.0;
+
+    public double TickLengthSeconds => Session.Clock.TickLength.TotalSeconds;
+
+    /// <summary>
+    /// Advances the simulation for one frame. gameSecondsPerRealSecond is your
+    /// timeScale (0 = paused). Runs queued commands, then the whole ticks owed.
+    /// Call exactly once per frame, and only when externalDriver is true.
+    /// </summary>
+    public int Step(float realDeltaSeconds, float gameSecondsPerRealSecond)
+    {
+        Driver.TicksPerSecond = gameSecondsPerRealSecond <= 0f ? 0.0 : gameSecondsPerRealSecond / TickLengthSeconds;
+        Driver.MaxTickMsPerFrame = maxTickMsPerFrame;
+        // Clamp so a long hitch (loading, breakpoint) doesn't owe a flood of ticks.
+        return Driver.Update(Mathf.Min(realDeltaSeconds, 0.25f));
+    }
 
     private void Awake()
     {
         Instance = this;
-        Session = new GameSession();
+
+        Session = new GameSession(
+            new DateTime(startYear, startMonth, startDay, 0, 0, 0, DateTimeKind.Utc),
+            TimeSpan.FromHours(Mathf.Max(tickLengthHours, 0.01f)));
+        Driver = new SimDriver(Session) { MaxTickMsPerFrame = maxTickMsPerFrame };
+        Session.Systems.SystemFailed += (name, e) => Debug.LogError("Sim system '" + name + "' failed: " + e);
 
         Player viewer = null;
         foreach (var setup in players)
@@ -80,19 +121,12 @@ public class GameSessionBehaviour : MonoBehaviour
     private void Update()
     {
         if (debugHotkeys) HandleHotkeys();
+        if (externalDriver) return;
 
-        Session.ProcessCommands();      // human orders work while paused
-
-        if (Paused) return;
-        _accumulator += Time.deltaTime * speedSteps[speedIndex] / Mathf.Max(secondsPerTick, 0.0001f);
-        int ticks = 0;
-        while (_accumulator >= 1f && ticks < maxTicksPerFrame)
-        {
-            Session.Advance();
-            _accumulator -= 1f;
-            ticks++;
-        }
-        if (_accumulator > maxTicksPerFrame) _accumulator = 0f;      // don't spiral after a hitch
+        Driver.TicksPerSecond = ticksPerSecondSteps.Length == 0 ? 0.0 : ticksPerSecondSteps[speedIndex];
+        Driver.MaxTickMsPerFrame = maxTickMsPerFrame;
+        // Clamp so a long hitch (loading, breakpoint) doesn't owe a flood of ticks.
+        Driver.Update(Mathf.Min(Time.unscaledDeltaTime, 0.25f));
     }
 
     private void HandleHotkeys()
@@ -108,15 +142,31 @@ public class GameSessionBehaviour : MonoBehaviour
             Session.SetController(v, v.Controller.IsHuman ? (IPlayerController)new IdleController() : new HumanController());
         }
 
-        if (Input.GetKeyDown(KeyCode.Space)) SpeedIndex = (speedIndex + 1) % speedSteps.Length;
+        if (!externalDriver && Input.GetKeyDown(KeyCode.Space) && ticksPerSecondSteps.Length > 0)
+            SpeedIndex = (speedIndex + 1) % ticksPerSecondSteps.Length;
+    }
+
+    private string SpeedLabel()
+    {
+        if (Paused) return "paused";
+        TimeSpan perSecond = TimeSpan.FromTicks((long)(Session.Clock.TickLength.Ticks * Driver.TicksPerSecond));
+        return perSecond.TotalDays >= 1.0 ? perSecond.TotalDays.ToString("0.#") + " days/s"
+                                          : perSecond.TotalHours.ToString("0.#") + " h/s";
     }
 
     private void OnGUI()
     {
         if (!debugHotkeys || Session?.Viewer == null) return;
         Player v = Session.Viewer;
-        GUI.Label(new Rect(10, Screen.height - 26, 600, 22),
-            "Viewing: " + v.Name + " [" + v.Controller.Name + "]   Tick " + Session.Tick +
-            "   Speed " + (Paused ? "paused" : speedSteps[speedIndex] + "x"));
+        string lag = Driver.IsLagging ? "   LAGGING" : "";
+        GUI.Label(new Rect(10, Screen.height - 26, 900, 22),
+            "Viewing: " + v.Name + " [" + v.Controller.Name + "]   " +
+            Session.Clock.SimTimeUtc.ToString("yyyy-MM-dd HH:mm") + "   Tick " + Session.Tick +
+            "   " + SpeedLabel() + lag);
+    }
+
+    public void RequestStop()
+    {
+        Driver.RequestStop();
     }
 }

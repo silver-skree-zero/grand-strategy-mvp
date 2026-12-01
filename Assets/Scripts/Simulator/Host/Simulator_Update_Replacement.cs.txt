@@ -1,0 +1,93 @@
+// REPLACEMENT PIECES for your legacy Simulator object. Not a complete class:
+// keep your existing fields, the Utc property, the speed-button handlers and
+// EvaluateDailyEvents(); swap in the members below.
+//
+//  - Put [DefaultExecutionOrder(-90)] on the class. GameSessionBehaviour is -100
+//    (runs first), this runs next, and the Earth/sun scripts (order 0) then read
+//    an up-to-date Utc in the same frame.
+//  - Delete lastMTTHDay and lastEvaluationDate: the simulation's daily cadence
+//    replaces them.
+//  - On GameSessionBehaviour set the start date to match your initial currentUtc
+//    (ideally midnight, so ticks line up with date changes) and tick length
+//    (24 = daily). Leave "External Driver" ticked.
+
+using System;
+using UnityEngine;
+using RogueAI.Sim;
+
+public class Simulator : MonoBehaviour     // <- your existing class
+{
+    [SerializeField] private GameSessionBehaviour host;     // new: the simulation host
+
+    // ... all your existing fields (currentUtc, timeScale, isPaused, mtth, year, month, ...) ...
+
+    public GameSession Session => host.Session;             // new: handy for UI scripts
+
+    private void Start()
+    {
+        // Your daily event logic now runs inside the simulation, once per game day.
+        // (Interim: it still uses UnityEngine.Random and presentation code. When it
+        // moves into the RogueAI.Sim assembly it will use a seeded session random.)
+        host.Session.Systems.Add("legacy daily events", TimeSpan.FromDays(1), RunDailyEvents);
+    }
+
+    private void RunDailyEvents(GameSession session)
+    {
+        // Code in EvaluateDailyEvents may read Utc. During a tick the world is at
+        // the tick's time, so point Utc at it for the duration. Update() restores
+        // the smooth presentation time at the end of the frame.
+        currentUtc = session.Clock.SimTimeUtc;
+
+        // Evaluate all event MTTH values.
+        double p = 1.0 - Math.Pow(0.5, 1.0 / mtth);
+        if (UnityEngine.Random.value < p)
+        {
+            /*eventWindowController.Show(
+                "REPEATING EVENT",
+                "This event should have an MTTH of " + mtth,
+                null
+            );*/
+        }
+
+        EvaluateDailyEvents();
+    }
+
+    private void Update()
+    {
+        // --- Debug FPS counter. Runs while paused too. ---
+        if (Input.GetKeyDown(toggleKey)) _visible = !_visible;
+
+        _timeLeft -= Time.unscaledDeltaTime;
+        _accum += Time.unscaledDeltaTime;
+        _frames++;
+
+        if (_timeLeft <= 0f)
+        {
+            float avg = _accum / _frames;
+            _text = $"{1f / avg:0} FPS ({avg * 1000f:0.0} ms)";
+            _timeLeft = updateInterval;
+            _accum = 0f;
+            _frames = 0;
+        }
+
+        // --- Advance the simulation ---
+        // Runs queued commands, then however many whole ticks this frame owes at
+        // timeScale (game seconds per real second). 0 while paused. Daily events
+        // fire from inside this call.
+        host.Step(Time.unscaledDeltaTime, isPaused ? 0f : timeScale);
+
+        // --- Sync the presented world ---
+        // Smooth game time: moves between ticks, never passes the next unfinished
+        // tick. Everything in the presentation layer keeps reading Utc.
+        currentUtc = host.PresentationTimeUtc;
+
+        year = currentUtc.Year;
+        month = currentUtc.Month;
+        day = currentUtc.Day;
+        hour = currentUtc.Hour;
+        minute = currentUtc.Minute;
+        second = currentUtc.Second;
+
+        dateTimeLabel.text = currentUtc.ToString("yyyy-MM-dd HH:mm:ss") + " UTC";
+    }
+}

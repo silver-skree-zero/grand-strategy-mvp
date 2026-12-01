@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.UIElements;
+using RogueAI.Sim;
 
 
 public class Simulator : MonoBehaviour
@@ -15,18 +16,22 @@ public class Simulator : MonoBehaviour
     [SerializeField] private int minute = 0;
     [SerializeField] private int second = 0;
 
-    [SerializeField] private double timeScale = 1.0;
+    [SerializeField] private float timeScale = 1.0f;
 
     [SerializeField] private EventService eventService;
 
-        [SerializeField] KeyCode toggleKey = KeyCode.F3;
+    [SerializeField] KeyCode toggleKey = KeyCode.F3;
     [SerializeField] float updateInterval = 0.5f;
+
+    [SerializeField] private GameSessionBehaviour host;     // new: the simulation host
 
     bool _visible = true;
     float _accum;
     int _frames;
     float _timeLeft;
     string _text = "";
+
+    public GameSession Session => host.Session;
 
     void OnGUI()
     {
@@ -36,8 +41,6 @@ public class Simulator : MonoBehaviour
     private DateTime lastEvaluationDate;
 
     private DateTime currentUtc;
-
-    private bool septEvent = false;
 
     public int Year => year;
     public int Month => month;
@@ -57,6 +60,8 @@ public class Simulator : MonoBehaviour
     private int lastMTTHDay = 0;
 
     public bool isPaused { get; private set; }
+
+    void Awake() { if (host == null) host = GameSessionBehaviour.Instance; }
 
     private void OnEnable()
     {
@@ -92,11 +97,34 @@ public class Simulator : MonoBehaviour
 
         lastEvaluationDate = Utc.Date;
         _timeLeft = updateInterval;
+        host.Session.Systems.Add("legacy daily events", TimeSpan.FromDays(1), RunDailyEvents);
+    }
+
+    private void RunDailyEvents(GameSession session)
+    {
+        // Code in EvaluateDailyEvents may read Utc. During a tick the world is at
+        // the tick's time, so point Utc at it for the duration. Update() restores
+        // the smooth presentation time at the end of the frame.
+        currentUtc = session.Clock.SimTimeUtc;
+ 
+        // Evaluate all event MTTH values.
+        double p = 1.0 - Math.Pow(0.5, 1.0 / mtth);
+        if (UnityEngine.Random.value < p)
+        {
+            /*eventWindowController.Show(
+                "REPEATING EVENT",
+                "This event should have an MTTH of " + mtth,
+                null
+            );*/
+        }
+ 
+        EvaluateDailyEvents();
     }
 
     public void Pause()
     {
         isPaused = true;
+        host.RequestStop();
     }
 
     public void Resume()
@@ -104,7 +132,7 @@ public class Simulator : MonoBehaviour
         isPaused = false;
     }
 
-    private void Update()
+    /*private void Update()
     {
         if (isPaused)
             return;
@@ -122,6 +150,7 @@ public class Simulator : MonoBehaviour
                     "This event should have an MTTH of " + mtth,
                     null
                 );*/
+            /*
             }
 
             lastMTTHDay = currentUtc.Day;
@@ -161,6 +190,45 @@ public class Simulator : MonoBehaviour
             _accum = 0f;
             _frames = 0;
         }
+    }*/
+
+    private void Update()
+    {
+        // --- Debug FPS counter. Runs while paused too. ---
+        if (Input.GetKeyDown(toggleKey)) _visible = !_visible;
+ 
+        _timeLeft -= Time.unscaledDeltaTime;
+        _accum += Time.unscaledDeltaTime;
+        _frames++;
+ 
+        if (_timeLeft <= 0f)
+        {
+            float avg = _accum / _frames;
+            _text = $"{1f / avg:0} FPS ({avg * 1000f:0.0} ms)";
+            _timeLeft = updateInterval;
+            _accum = 0f;
+            _frames = 0;
+        }
+ 
+        // --- Advance the simulation ---
+        // Runs queued commands, then however many whole ticks this frame owes at
+        // timeScale (game seconds per real second). 0 while paused. Daily events
+        // fire from inside this call.
+        host.Step(Time.unscaledDeltaTime, isPaused ? 0f : timeScale);
+ 
+        // --- Sync the presented world ---
+        // Smooth game time: moves between ticks, never passes the next unfinished
+        // tick. Everything in the presentation layer keeps reading Utc.
+        currentUtc = host.PresentationTimeUtc;
+ 
+        year = currentUtc.Year;
+        month = currentUtc.Month;
+        day = currentUtc.Day;
+        hour = currentUtc.Hour;
+        minute = currentUtc.Minute;
+        second = currentUtc.Second;
+ 
+        dateTimeLabel.text = currentUtc.ToString("yyyy-MM-dd HH:mm:ss") + " UTC";
     }
 
     private void EvaluateDailyEvents()
@@ -238,7 +306,7 @@ public class Simulator : MonoBehaviour
         Pause();
     }
 
-    public void SetTimeScale(double scale)
+    public void SetTimeScale(float scale)
     {
         timeScale = scale;
     }
@@ -254,31 +322,31 @@ public class Simulator : MonoBehaviour
 
     private void OnPauseClicked()
     {
-        timeScale = 0.0;
+        timeScale = 0.0f;
         Pause();
     }
 
     private void OnNormalSpeedClicked()
     {
-        timeScale = 1.0;
+        timeScale = 1.0f;
         Resume();
     }
 
     private void OnFastSpeedClicked()
     {
-        timeScale = 60.0;
+        timeScale = 60.0f;
         Resume();
     }
 
     private void OnVeryFastSpeedClicked()
     {
-        timeScale = 3600.0;
+        timeScale = 3600.0f;
         Resume();
     }
 
      private void OnUltraFastSpeedClicked()
     {
-        timeScale = 86400.0;
+        timeScale = 86400.0f;
         Resume();
     }
 }

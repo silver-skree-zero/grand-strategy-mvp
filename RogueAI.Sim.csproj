@@ -55,12 +55,20 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Ids.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameSession.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Knowledge.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimDriver.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\Table.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Commands\Commands.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\GameData.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\StatBlock.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\Records.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\OwnershipRegistry.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimClock.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimSystems.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameNotification.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Player.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Control\Controllers.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\OrgQuery.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\PlayerMask.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Scripts\Simulator\RogueAI.Sim\RogueAI.Sim.asmdef" />

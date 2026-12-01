@@ -7,6 +7,9 @@ namespace RogueAI.Sim
     {
         public static readonly PlayerId None = new PlayerId(0);
 
+        /// <summary>Players fit in a 64-bit PlayerMask, so a session holds at most this many.</summary>
+        public const int MaxPlayers = 64;
+
         public readonly int Value;
         public PlayerId(int value) { Value = value; }
 

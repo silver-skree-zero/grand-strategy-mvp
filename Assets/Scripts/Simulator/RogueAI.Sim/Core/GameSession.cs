@@ -8,10 +8,14 @@ namespace RogueAI.Sim
     /// tick, and who the UI is currently viewing as. Pure C#; Unity code
     /// holds one of these and drives it.
     ///
-    /// Per tick (Advance): every player's controller thinks (AI submits
-    /// commands), then all queued commands run in submission order. Human
-    /// commands arrive from the UI between ticks and are included. Call
-    /// ProcessCommands every frame so a human can give orders while paused.
+    /// Per tick (Advance, called only by SimDriver): the clock steps, every
+    /// player's controller thinks (AI submits commands), queued commands run
+    /// in submission order, then scheduled systems update the world. Human
+    /// commands arrive from the UI between ticks and are included. SimDriver
+    /// also runs commands every frame so a human can give orders while paused.
+    ///
+    /// Shared data lives in Data. The UI reads it; changes go through commands
+    /// (or, for the world itself, through systems), so they land at known points.
     /// </summary>
     public sealed class GameSession
     {
@@ -20,7 +24,10 @@ namespace RogueAI.Sim
         private int _nextPlayerId = 1;
         private int _nextNotificationId = 1;
 
-        public int Tick { get; private set; }
+        public SimClock Clock { get; }
+        public int Tick => (int)Clock.Tick;
+        public GameData Data { get; }
+        public SystemScheduler Systems { get; }
         public CommandBus Commands { get; }
         public OwnershipRegistry Ownership { get; }
         public IReadOnlyList<Player> Players => _players;
@@ -40,10 +47,19 @@ namespace RogueAI.Sim
         public event Action<Player, GameNotification> NotificationPosted;
         public event Action<Player> PlayerAdded;
 
-        public GameSession()
+        /// <summary>Raised at the end of every tick, after all systems ran. The safe moment for the UI to refresh.</summary>
+        public event Action<int> TickCompleted;
+
+        /// <param name="startUtc">Game start date. Defaults to 1 Jan 2026.</param>
+        /// <param name="tickLength">Game time per tick. Defaults to one day.</param>
+        public GameSession(DateTime? startUtc = null, TimeSpan? tickLength = null)
         {
+            Clock = new SimClock(startUtc ?? new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+                                 tickLength ?? TimeSpan.FromDays(1));
+            Systems = new SystemScheduler(Clock);
             Commands = new CommandBus(this);
             Ownership = new OwnershipRegistry(GetPlayer);
+            Data = new GameData(Ownership);
             CoreCommands.Register(Commands);
         }
 
@@ -51,6 +67,8 @@ namespace RogueAI.Sim
 
         public Player AddPlayer(string name, Faction faction, IPlayerController controller = null)
         {
+            if (_players.Count >= PlayerId.MaxPlayers)
+                throw new InvalidOperationException("A session holds at most " + PlayerId.MaxPlayers + " players");
             var player = new Player(new PlayerId(_nextPlayerId++), name, faction);
             _players.Add(player);
             _byId[player.Id.Value] = player;
@@ -146,10 +164,10 @@ namespace RogueAI.Sim
 
         // ---- Time ------------------------------------------------------------
 
-        /// <summary>Runs one simulation tick.</summary>
-        public void Advance()
+        /// <summary>Runs one simulation tick. Call only from SimDriver.</summary>
+        internal void Advance()
         {
-            Tick++;
+            Clock.Advance();
             int count = _players.Count;
             for (int i = 0; i < count; i++)
             {
@@ -157,6 +175,8 @@ namespace RogueAI.Sim
                 p.Controller?.Think(new ControllerContext(this, p, Tick));
             }
             Commands.Process();
+            Systems.Run(this, Clock.Tick);
+            TickCompleted?.Invoke(Tick);
         }
 
         /// <summary>Runs queued commands without advancing time. Safe to call every frame.</summary>

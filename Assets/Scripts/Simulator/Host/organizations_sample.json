@@ -1,0 +1,23 @@
+{
+  "_note": "SAMPLE. Nation ids here are placeholders: use your map's country ids. 'governor' is a player name from GameSessionBehaviour.",
+  "nations": [
+    { "id": 1, "iso3": "USA", "name": "United States", "governor": "White" },
+    { "id": 2, "iso3": "CHN", "name": "China" },
+    { "id": 3, "iso3": "GBR", "name": "United Kingdom" },
+    { "id": 4, "iso3": "RUS", "name": "Russia" },
+    { "id": 5, "iso3": "TWN", "name": "Taiwan" }
+  ],
+  "organizations": [
+    { "id": 1,  "name": "Central Intelligence Agency",       "nation": "USA", "roles": ["government", "intelligence"] },
+    { "id": 2,  "name": "National Security Agency",          "nation": "USA", "roles": ["government", "intelligence", "cyber"] },
+    { "id": 3,  "name": "Federal Bureau of Investigation",   "nation": "USA", "roles": ["government", "lawenforcement", "civilian"] },
+    { "id": 4,  "name": "US Cyber Command",                  "nation": "USA", "roles": ["government", "military", "cyber"] },
+    { "id": 5,  "name": "Ministry of State Security",        "nation": "CHN", "roles": ["government", "intelligence"] },
+    { "id": 6,  "name": "Ministry of Public Security",       "nation": "CHN", "roles": ["government", "lawenforcement", "civilian"] },
+    { "id": 7,  "name": "Secret Intelligence Service",       "nation": "GBR", "roles": ["government", "intelligence"] },
+    { "id": 8,  "name": "GCHQ",                              "nation": "GBR", "roles": ["government", "intelligence", "cyber"] },
+    { "id": 9,  "name": "Foreign Intelligence Service",      "nation": "RUS", "roles": ["government", "intelligence"] },
+    { "id": 10, "name": "TSMC",                              "nation": "TWN", "roles": ["corporate", "civilian", "research"] },
+    { "id": 11, "name": "International Red Cross",           "nation": "",    "roles": ["charity", "civilian"] }
+  ]
+}
