@@ -119,6 +119,76 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &138075066
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 138075068}
+  - component: {fileID: 138075067}
+  m_Layer: 0
+  m_Name: GameSession
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &138075067
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138075066}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5724df822874ae74a835bb81d12b00e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameSessionBehaviour
+  players:
+  - name: Red
+    faction: 0
+    controller: 0
+    startingViewer: 1
+  - name: Blue
+    faction: 1
+    controller: 1
+    startingViewer: 0
+  - name: White
+    faction: 2
+    controller: 1
+    startingViewer: 0
+  startYear: 2026
+  startMonth: 1
+  startDay: 1
+  tickLengthHours: 24
+  ticksPerSecondSteps:
+  - 0
+  - 1
+  - 3
+  - 7
+  speedIndex: 1
+  maxTickMsPerFrame: 10
+  externalDriver: 1
+  debugHotkeys: 1
+--- !u!4 &138075068
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 138075066}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -652,7 +722,6 @@ GameObject:
   - component: {fileID: 842697092}
   - component: {fileID: 842697095}
   - component: {fileID: 842697094}
-  - component: {fileID: 842697093}
   - component: {fileID: 842697096}
   - component: {fileID: 842697097}
   - component: {fileID: 842697098}
@@ -678,27 +747,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1406750338}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &842697093
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 842697091}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d7d1ba8fbe3dfc64fbf8cf3023a445e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  minLat: 25
-  maxLat: 49
-  minLon: -125
-  maxLon: -66
-  width: 1024
-  height: 512
-  fillColor: {r: 1, g: 0, b: 0, a: 0.6}
-  flipV: 0
-  testID: 1
 --- !u!23 &842697094
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1634,7 +1682,6 @@ GameObject:
   - component: {fileID: 1679354257}
   - component: {fileID: 1679354260}
   - component: {fileID: 1679354259}
-  - component: {fileID: 1679354258}
   - component: {fileID: 1679354261}
   m_Layer: 0
   m_Name: Borders
@@ -1658,22 +1705,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1406750338}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1679354258
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1679354256}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb1594542b4c03543bc098a56f1a67e4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BorderLineMeshBuilder
-  borderVectorsJson: {fileID: 4900000, guid: 379b6302969eec1469b98b2f8bc1875f, type: 3}
-  sphereRadius: 1
-  surfaceOffset: 0.0004
-  maxSegmentDegrees: 1
 --- !u!23 &1679354259
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -1791,6 +1822,7 @@ MonoBehaviour:
   eventService: {fileID: 1590355046}
   toggleKey: 284
   updateInterval: 0.5
+  host: {fileID: 138075067}
 --- !u!4 &2044672444
 Transform:
   m_ObjectHideFlags: 0
@@ -1820,3 +1852,4 @@ SceneRoots:
   - {fileID: 1660457007}
   - {fileID: 720668502}
   - {fileID: 1590355045}
+  - {fileID: 138075068}
