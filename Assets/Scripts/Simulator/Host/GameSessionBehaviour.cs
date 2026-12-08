@@ -60,6 +60,7 @@ public class GameSessionBehaviour : MonoBehaviour
 
     [Header("Debug")]
     [SerializeField] private bool debugHotkeys = true;
+    [SerializeField] private ulong seed = 1337;
 
     public static GameSessionBehaviour Instance { get; private set; }
     public GameSession Session { get; private set; }
@@ -67,6 +68,8 @@ public class GameSessionBehaviour : MonoBehaviour
 
     /// <summary>Smooth game time for visuals. Never ahead of the next tick.</summary>
     public DateTime PresentationTimeUtc => Session.Clock.PresentationTimeUtc;
+
+    public IRandom Random { get; private set; }
 
     public int SpeedIndex
     {
@@ -100,6 +103,9 @@ public class GameSessionBehaviour : MonoBehaviour
             TimeSpan.FromHours(Mathf.Max(tickLengthHours, 0.01f)));
         Driver = new SimDriver(Session) { MaxTickMsPerFrame = maxTickMsPerFrame };
         Session.Systems.SystemFailed += (name, e) => Debug.LogError("Sim system '" + name + "' failed: " + e);
+        Random = new SimRandom(seed);
+
+        Debug.Log("Random number generator seeded with value: " + seed);
 
         Player viewer = null;
         foreach (var setup in players)

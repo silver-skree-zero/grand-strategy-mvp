@@ -132,66 +132,6 @@ public class Simulator : MonoBehaviour
         isPaused = false;
     }
 
-    /*private void Update()
-    {
-        if (isPaused)
-            return;
-
-        currentUtc = currentUtc.AddSeconds(Time.deltaTime * timeScale);
-
-        if(currentUtc.Day != lastMTTHDay)
-        {
-            //Evalue all event MTTH values;
-            double p = 1.0 - Math.Pow(0.5,(1.0/mtth));
-            if (UnityEngine.Random.value < p)
-            {
-                /*eventWindowController.Show(
-                    "REPEATING EVENT",
-                    "This event should have an MTTH of " + mtth,
-                    null
-                );*/
-            /*
-            }
-
-            lastMTTHDay = currentUtc.Day;
-        }
-
-        year = currentUtc.Year;
-        month = currentUtc.Month;
-        day = currentUtc.Day;
-        hour = currentUtc.Hour;
-        minute = currentUtc.Minute;
-        second = currentUtc.Second;
-
-        dateTimeLabel.text = currentUtc.ToString("yyyy-MM-dd HH:mm:ss") + " UTC";
-
-        //Process daily events
-
-        DateTime currentDate = Utc.Date;
-
-        if (currentDate != lastEvaluationDate) {
-
-            lastEvaluationDate = currentDate;
-
-            EvaluateDailyEvents();
-        }
-
-        if (Input.GetKeyDown(toggleKey)) _visible = !_visible;
-
-        _timeLeft -= Time.unscaledDeltaTime;
-        _accum += Time.unscaledDeltaTime;
-        _frames++;
-
-        if (_timeLeft <= 0f)
-        {
-            float avg = _accum / _frames;
-            _text = $"{1f / avg:0} FPS ({avg * 1000f:0.0} ms)";
-            _timeLeft = updateInterval;
-            _accum = 0f;
-            _frames = 0;
-        }
-    }*/
-
     private void Update()
     {
         // --- Debug FPS counter. Runs while paused too. ---

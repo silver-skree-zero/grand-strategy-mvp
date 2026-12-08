@@ -1,4 +1,5 @@
 using UnityEngine;
+using RogueAI.Sim;
 
 public class PoliticalMapController : MonoBehaviour
 {
@@ -30,23 +31,16 @@ public class PoliticalMapController : MonoBehaviour
     private void OnEnable()
     {
         picker.OnCountryHoverChanged += id => _mat.SetFloat("_HighlightID", id);
-        picker.OnCountryClicked += id => onMiddleClick(id);
-        picker.OnCountryMiddleClicked += id => onMiddleClick(id);
+        picker.OnCountryClicked += id => onClick(id);
+        picker.OnCountryMiddleClicked += id => onClick(id);
     }
 
     private void onClick(int id)
     {
-        RegionEntity clickedEntity = stateOwnershipRenderer.getRegionDictionary().getEntity(id);
-        Debug.Log($"Clicked state {clickedEntity.name} with ID {id} and population {clickedEntity.pop}");
-        stateOwnershipRenderer.SetStateOwner(id, 155);
-        Debug.Log($"Clicked state now owned by country ID {stateOwnershipRenderer.GetOwner(id)}");
-    }
-
-    private void onMiddleClick(int id)
-    {
-        RegionEntity clickedEntity = stateOwnershipRenderer.getRegionDictionary().getEntity(id);
-        Debug.Log($"Clicked state {clickedEntity.name} with ID {id} and population {clickedEntity.pop}");
-        stateOwnershipRenderer.SetStateController(id, 155);
-        Debug.Log($"Clicked state now owned by country ID {stateOwnershipRenderer.GetOwner(id)}");
+        //stateOwnershipRenderer.SetStateOwner(id, 155);
+        var host = GameSessionBehaviour.Instance;
+        GameSession session = host.Session;
+        GameData data = session.Data;
+        Debug.Log(data.Regions.Get(id).Name);
     }
 }

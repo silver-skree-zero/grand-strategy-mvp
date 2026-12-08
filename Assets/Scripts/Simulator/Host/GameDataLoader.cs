@@ -12,6 +12,8 @@ using RogueAI.Sim;
 public class GameDataLoader : MonoBehaviour
 {
     [SerializeField] private TextAsset organizationsJson;
+    [SerializeField] private TextAsset stateIdLookupJson;
+    [SerializeField] private TextAsset countryIdLookupJson;
 
     private class DataFile
     {
@@ -35,6 +37,13 @@ public class GameDataLoader : MonoBehaviour
         public List<string> roles;
         public string subdomain;
         public bool? known_to_all;       // default true
+    }
+
+    private class StateInfo
+    {
+        public string name;
+        public int? origin_country_id;
+        public List<int> neighbors;   // new
     }
 
     private void Start()
@@ -100,7 +109,22 @@ public class GameDataLoader : MonoBehaviour
             }
         }
 
-        Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations.");
+        var _states = JsonConvert.DeserializeObject<Dictionary<int, StateInfo>>(stateIdLookupJson.text);
+        if (_states == null) return;
+
+        foreach (var kv in _states)
+        {
+            int ca = kv.Value.origin_country_id ?? 0;
+            string name = kv.Value.name ?? "";
+            //Debug.Log("Loading: " + name);
+            data.Regions.Set(new Region
+            {
+                Id = kv.Key,
+                Name = name
+            });
+        }
+
+        Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
     }
 
     private static PlayerId FindPlayer(GameSession session, string name)

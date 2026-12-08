@@ -181,5 +181,9 @@ namespace RogueAI.Sim
 
         /// <summary>Runs queued commands without advancing time. Safe to call every frame.</summary>
         public void ProcessCommands() => Commands.Process();
+
+        public Table<Region> getRegions() {
+            return Data.Regions;
+        }
     }
 }

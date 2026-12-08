@@ -53,6 +53,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Ids.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\SimRandom.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameSession.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Knowledge.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimDriver.cs" />
