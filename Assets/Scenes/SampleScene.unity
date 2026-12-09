@@ -876,6 +876,7 @@ GameObject:
   - component: {fileID: 931006805}
   - component: {fileID: 931006804}
   - component: {fileID: 931006803}
+  - component: {fileID: 931006806}
   m_Layer: 0
   m_Name: EventSystem
   m_TagString: Untagged
@@ -944,6 +945,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &931006806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 931006802}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7bf92209d143fb345a58c0f2a8593838, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EventWindowController
+  uiDocument: {fileID: 1660457006}
+  eventWindowTemplate: {fileID: 9197481963319205126, guid: 344781ec1ea3fd14d8da7e04813bcb79, type: 3}
+  dragButton: 0
 --- !u!1 &1077505670
 GameObject:
   m_ObjectHideFlags: 0
@@ -1322,68 +1338,6 @@ MonoBehaviour:
   calibrationOffset: 90
   atmosphereMaterial: {fileID: 2100000, guid: e818dc9ccd458414b9f467a939ef84c8, type: 2}
   simulator: {fileID: 2044672443}
---- !u!1 &1590355043
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1590355045}
-  - component: {fileID: 1590355044}
-  - component: {fileID: 1590355046}
-  m_Layer: 0
-  m_Name: EventController
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1590355044
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1590355043}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7bf92209d143fb345a58c0f2a8593838, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  uiDocument: {fileID: 1660457006}
-  simulator: {fileID: 2044672443}
-  eventWindowTemplate: {fileID: 9197481963319205126, guid: 344781ec1ea3fd14d8da7e04813bcb79, type: 3}
-  dragButton: 0
---- !u!4 &1590355045
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1590355043}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 56.77605, y: -1468.9423, z: 2482.7183}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1590355046
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1590355043}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b14a2ada92a1ac342856f6ae77ed3874, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: '::'
-  eventFileName: events.json
 --- !u!1 &1652974819
 GameObject:
   m_ObjectHideFlags: 0
@@ -1813,7 +1767,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   uiDocument: {fileID: 1660457006}
-  eventWindowController: {fileID: 1590355044}
+  eventWindowController: {fileID: 931006806}
   year: 2026
   month: 6
   day: 21
@@ -1821,7 +1775,6 @@ MonoBehaviour:
   minute: 43
   second: 0
   timeScale: 0
-  eventService: {fileID: 1590355046}
   toggleKey: 284
   updateInterval: 0.5
   host: {fileID: 138075067}
@@ -1855,6 +1808,7 @@ MonoBehaviour:
   organizationsJson: {fileID: 4900000, guid: 7017c4112adc75a4ea7288e3fc60ac5b, type: 3}
   stateIdLookupJson: {fileID: 4900000, guid: ec7cfad7d52831143b2cd78f6eccbf28, type: 3}
   countryIdLookupJson: {fileID: 4900000, guid: 8be9dbfdc15462b4bb9cfc396c266790, type: 3}
+  eventFileName: events.json
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1868,5 +1822,4 @@ SceneRoots:
   - {fileID: 931006805}
   - {fileID: 1660457007}
   - {fileID: 720668502}
-  - {fileID: 1590355045}
   - {fileID: 138075068}

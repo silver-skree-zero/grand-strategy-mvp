@@ -1,10 +1,10 @@
 using UnityEngine;
 using UnityEngine.UIElements;
+using RogueAI.Sim;
 
 public class EventWindowController : MonoBehaviour
 {
     [SerializeField] private UIDocument uiDocument;
-    [SerializeField] private Simulator simulator;
     [SerializeField] private VisualTreeAsset eventWindowTemplate;
 
     [Header("Input")]
@@ -33,9 +33,15 @@ public class EventWindowController : MonoBehaviour
 
     public void Show(string title, string description, Texture2D image)
     {
-        simulator.Pause();
         VisualElement window =
             eventWindowTemplate.Instantiate();
+
+        if (eventLayer == null)
+        {
+            Debug.LogError($"eventLayer is null on '{name}' (instance {GetEntityId()}). " +
+                        $"template null: {eventWindowTemplate == null}", this);
+            return;
+        }
 
         eventLayer.Add(window);
 
@@ -60,6 +66,13 @@ public class EventWindowController : MonoBehaviour
     {
         VisualElement window =
             eventWindowTemplate.Instantiate();
+
+        if (eventLayer == null)
+        {
+            Debug.LogError($"eventLayer is null on '{name}' (instance {GetEntityId()}). " +
+                        $"template null: {eventWindowTemplate == null}", this);
+            return;
+        }
 
         eventLayer.Add(window);
 

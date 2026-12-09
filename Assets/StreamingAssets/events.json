@@ -9,7 +9,7 @@
       "fireOnlyOnce": true,
       "fixedDate": {
         "year": 2026,
-        "month": 8,
+        "month": 1,
         "day": 24
       },
       "image": "events/test11"
@@ -21,7 +21,7 @@
       "scope": "Local",
       "triggerType": "MeanTimeToHappen",
       "fireOnlyOnce": false,
-      "mtthDays": 10,
+      "mtthDays": 30,
       "image": "events/test12"
     }
   ]

@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using Newtonsoft.Json;
 using UnityEngine;
 using RogueAI.Sim;
@@ -14,6 +15,7 @@ public class GameDataLoader : MonoBehaviour
     [SerializeField] private TextAsset organizationsJson;
     [SerializeField] private TextAsset stateIdLookupJson;
     [SerializeField] private TextAsset countryIdLookupJson;
+    [SerializeField] private string eventFileName = "events.json";
 
     private class DataFile
     {
@@ -123,7 +125,7 @@ public class GameDataLoader : MonoBehaviour
                 Name = name
             });
         }
-
+        LoadEvents(data);
         Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
     }
 
@@ -134,5 +136,35 @@ public class GameDataLoader : MonoBehaviour
             if (p.Name == name) return p.Id;
         Debug.LogWarning("GameDataLoader: no player named '" + name + "'");
         return PlayerId.None;
+    }
+
+    private void LoadEvents(GameData data)
+    {
+        string path = Path.Combine(
+            Application.streamingAssetsPath,
+            eventFileName
+        );
+
+        if (!File.Exists(path))
+        {
+            Debug.LogError($"Event file not found: {path}");
+            return;
+        }
+
+        string json = File.ReadAllText(path);
+
+        Debug.Log($"Read {json.Length} characters from event file.");
+
+        EventDatabase database = JsonConvert.DeserializeObject<EventDatabase>(json);
+
+        if (database == null || database.events == null)
+        {
+            Debug.LogError("Failed to load event database.");
+            return;
+        }
+
+        data.Events.Load(database);
+
+        Debug.Log($"Loaded {database.events.Count} events.");
     }
 }

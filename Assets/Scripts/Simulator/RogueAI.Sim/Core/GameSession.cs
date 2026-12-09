@@ -31,6 +31,7 @@ namespace RogueAI.Sim
         public CommandBus Commands { get; }
         public OwnershipRegistry Ownership { get; }
         public IReadOnlyList<Player> Players => _players;
+        public IRandom Random { get; private set; }
 
         /// <summary>
         /// The player whose knowledge the UI shows. Changing it is how a human
@@ -52,7 +53,7 @@ namespace RogueAI.Sim
 
         /// <param name="startUtc">Game start date. Defaults to 1 Jan 2026.</param>
         /// <param name="tickLength">Game time per tick. Defaults to one day.</param>
-        public GameSession(DateTime? startUtc = null, TimeSpan? tickLength = null)
+        public GameSession(IRandom random, DateTime? startUtc = null, TimeSpan? tickLength = null)
         {
             Clock = new SimClock(startUtc ?? new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
                                  tickLength ?? TimeSpan.FromDays(1));
@@ -61,6 +62,10 @@ namespace RogueAI.Sim
             Ownership = new OwnershipRegistry(GetPlayer);
             Data = new GameData(Ownership);
             CoreCommands.Register(Commands);
+            EventSystem.Register(this);
+
+            Random = random;
+
         }
 
         // ---- Players ---------------------------------------------------------

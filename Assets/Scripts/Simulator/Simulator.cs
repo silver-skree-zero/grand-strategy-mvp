@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using RogueAI.Sim;
@@ -17,8 +18,6 @@ public class Simulator : MonoBehaviour
     [SerializeField] private int second = 0;
 
     [SerializeField] private float timeScale = 1.0f;
-
-    [SerializeField] private EventService eventService;
 
     [SerializeField] KeyCode toggleKey = KeyCode.F3;
     [SerializeField] float updateInterval = 0.5f;
@@ -61,6 +60,9 @@ public class Simulator : MonoBehaviour
 
     public bool isPaused { get; private set; }
 
+    private readonly Queue<EventInstance> _toShow = new Queue<EventInstance>();
+    private bool _eventWindowOpen;
+
     void Awake() { if (host == null) host = GameSessionBehaviour.Instance; }
 
     private void OnEnable()
@@ -97,7 +99,10 @@ public class Simulator : MonoBehaviour
 
         lastEvaluationDate = Utc.Date;
         _timeLeft = updateInterval;
-        host.Session.Systems.Add("legacy daily events", TimeSpan.FromDays(1), RunDailyEvents);
+        //host.Session.Systems.Add("legacy daily events", TimeSpan.FromDays(1), RunDailyEvents);
+        var events = Session.Data.Events;
+        foreach (var e in events.Pending) _toShow.Enqueue(e);   // anything already queued
+        events.InstanceQueued += OnEventQueued;
     }
 
     private void RunDailyEvents(GameSession session)
@@ -106,19 +111,6 @@ public class Simulator : MonoBehaviour
         // the tick's time, so point Utc at it for the duration. Update() restores
         // the smooth presentation time at the end of the frame.
         currentUtc = session.Clock.SimTimeUtc;
- 
-        // Evaluate all event MTTH values.
-        double p = 1.0 - Math.Pow(0.5, 1.0 / mtth);
-        if (UnityEngine.Random.value < p)
-        {
-            /*eventWindowController.Show(
-                "REPEATING EVENT",
-                "This event should have an MTTH of " + mtth,
-                null
-            );*/
-        }
- 
-        EvaluateDailyEvents();
     }
 
     public void Pause()
@@ -155,6 +147,8 @@ public class Simulator : MonoBehaviour
         // timeScale (game seconds per real second). 0 while paused. Daily events
         // fire from inside this call.
         host.Step(Time.unscaledDeltaTime, isPaused ? 0f : timeScale);
+
+        while (_toShow.Count > 0) ShowEvent(_toShow.Dequeue());
  
         // --- Sync the presented world ---
         // Smooth game time: moves between ticks, never passes the next unfinished
@@ -171,80 +165,24 @@ public class Simulator : MonoBehaviour
         dateTimeLabel.text = currentUtc.ToString("yyyy-MM-dd HH:mm:ss") + " UTC";
     }
 
-    private void EvaluateDailyEvents()
+    private void ShowEvent(EventInstance instance)
     {
-        foreach (EventDefinition eventDefinition in eventService.Events)
+        var events = Session.Data.Events;
+        if (events.TryGet(instance.TemplateId, out var def))
         {
-            EvaluateEvent(eventDefinition);
+            Pause();                                  // see below
+            eventWindowController.Show(def);
         }
+        (Session.Viewer?.Controller as HumanController)?.Submit(new ResolveEventCommand { InstanceId = instance.Id });
     }
 
-    private void EvaluateEvent(EventDefinition eventDefinition)
+    private void OnDestroy()
     {
-        if (eventDefinition.fireOnlyOnce &&
-            eventService.HasFired(eventDefinition.id))
-        {
-            return;
-        }
-
-        switch (eventDefinition.triggerType)
-        {
-            case "FixedDate":
-                EvaluateFixedDateEvent(eventDefinition);
-                break;
-
-            case "MeanTimeToHappen":
-                EvaluateMtthEvent(eventDefinition);
-                break;
-
-            case "Triggered":
-                // Nothing to do during daily evaluation.
-                break;
-        }
+        if (host != null && host.Session != null)
+            host.Session.Data.Events.InstanceQueued -= OnEventQueued;
     }
 
-    private void EvaluateFixedDateEvent(EventDefinition eventDefinition)
-    {
-        DateTime eventDate = eventDefinition.fixedDate.ToDateTime();
-
-        if (Utc.Date < eventDate)
-            return;
-
-        FireEvent(eventDefinition);
-    }
-
-    private float CalculateDailyProbability(float mtthDays)
-    {
-        return 1f - Mathf.Pow(0.5f, 1f / mtthDays);
-    }
-
-    private void EvaluateMtthEvent(EventDefinition eventDefinition)
-    {
-        float probability =
-            CalculateDailyProbability(eventDefinition.mtthDays);
-
-        if (UnityEngine.Random.value < probability)
-        {
-            FireEvent(eventDefinition);
-        }
-    }
-
-    private void FireEvent(EventDefinition eventDefinition)
-    {
-        Debug.Log(
-            $"Event fired: {eventDefinition.id} " +
-            $"at {Utc:yyyy-MM-dd}"
-        );
-
-        if (eventDefinition.fireOnlyOnce)
-        {
-            eventService.MarkFired(eventDefinition.id);
-        }
-
-        // Hand it to the UI/event presentation system.
-        eventWindowController.Show(eventDefinition);
-        Pause();
-    }
+    private void OnEventQueued(EventInstance instance) => _toShow.Enqueue(instance);
 
     public void SetTimeScale(float scale)
     {

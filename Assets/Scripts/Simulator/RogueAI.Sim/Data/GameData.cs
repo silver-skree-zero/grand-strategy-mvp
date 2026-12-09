@@ -13,6 +13,8 @@ namespace RogueAI.Sim
         public Table<Organization> Organizations { get; } = new Table<Organization>();
         public Table<Asset> Assets { get; } = new Table<Asset>();
 
+        public EventCatalog Events { get; } = new EventCatalog();
+
         private readonly OwnershipRegistry _ownership;
 
         internal GameData(OwnershipRegistry ownership) { _ownership = ownership; }

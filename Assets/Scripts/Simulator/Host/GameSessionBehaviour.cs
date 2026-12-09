@@ -98,14 +98,16 @@ public class GameSessionBehaviour : MonoBehaviour
     {
         Instance = this;
 
+        Random = new SimRandom(seed);
+
+        Debug.Log("Random number generator seeded with value: " + seed);
+
         Session = new GameSession(
+            Random,
             new DateTime(startYear, startMonth, startDay, 0, 0, 0, DateTimeKind.Utc),
             TimeSpan.FromHours(Mathf.Max(tickLengthHours, 0.01f)));
         Driver = new SimDriver(Session) { MaxTickMsPerFrame = maxTickMsPerFrame };
         Session.Systems.SystemFailed += (name, e) => Debug.LogError("Sim system '" + name + "' failed: " + e);
-        Random = new SimRandom(seed);
-
-        Debug.Log("Random number generator seeded with value: " + seed);
 
         Player viewer = null;
         foreach (var setup in players)
