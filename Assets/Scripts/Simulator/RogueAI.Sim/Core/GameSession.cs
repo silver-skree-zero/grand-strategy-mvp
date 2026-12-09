@@ -32,6 +32,7 @@ namespace RogueAI.Sim
         public OwnershipRegistry Ownership { get; }
         public IReadOnlyList<Player> Players => _players;
         public IRandom Random { get; private set; }
+        public TerritorySystem Territory { get; }
 
         /// <summary>
         /// The player whose knowledge the UI shows. Changing it is how a human
@@ -61,6 +62,7 @@ namespace RogueAI.Sim
             Commands = new CommandBus(this);
             Ownership = new OwnershipRegistry(GetPlayer);
             Data = new GameData(Ownership);
+            Territory = new TerritorySystem(this);
             CoreCommands.Register(Commands);
             EventSystem.Register(this);
 

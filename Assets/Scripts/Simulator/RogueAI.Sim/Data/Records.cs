@@ -22,7 +22,8 @@ namespace RogueAI.Sim
     {
         public int Id { get; set; }            // state id from the ID map
         public string Name { get; set; }
-        public int NationId { get; set; }
+        public int NationId { get; internal set; }
+        public int ControllerNationId { get; internal set; }
         public long Population { get; set; }
         public float Production { get; set; }
     }

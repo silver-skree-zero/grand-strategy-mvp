@@ -116,15 +116,10 @@ public class GameDataLoader : MonoBehaviour
 
         foreach (var kv in _states)
         {
-            int ca = kv.Value.origin_country_id ?? 0;
-            string name = kv.Value.name ?? "";
-            //Debug.Log("Loading: " + name);
-            data.Regions.Set(new Region
-            {
-                Id = kv.Key,
-                Name = name
-            });
+            var region = new Region { Id = kv.Key, Name = kv.Value.name /* + your starting numbers */ };
+            session.Territory.AddRegion(region, kv.Value.origin_country_id ?? 0);
         }
+
         LoadEvents(data);
         Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
     }

@@ -71,6 +71,7 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimSystems.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventTriggerType.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameNotification.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\TerritorySystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Player.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Control\Controllers.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\OrgQuery.cs" />

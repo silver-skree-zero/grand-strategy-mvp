@@ -17,6 +17,8 @@ namespace RogueAI.Sim
 
         private readonly OwnershipRegistry _ownership;
 
+        public Table<Occupation> Occupations { get; } = new Table<Occupation>();
+
         internal GameData(OwnershipRegistry ownership) { _ownership = ownership; }
 
         /// <summary>Starts a filtered search over organizations.</summary>
