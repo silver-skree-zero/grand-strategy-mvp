@@ -10,7 +10,7 @@ public class PoliticalMapController : MonoBehaviour
     [SerializeField] float periodSeconds = 3f;
     [SerializeField, Range(0.01f, 0.5f)] float softness = 0.25f;
     [SerializeField, Range(0f, 1f)] float threshold = 0.5f;  // 0.5 -> occupier color for 1/3 of the cycle
-
+    [SerializeField] HudBootstrap hud;
 
     private Material _mat;
 
@@ -41,6 +41,7 @@ public class PoliticalMapController : MonoBehaviour
         var host = GameSessionBehaviour.Instance;
         GameSession session = host.Session;
         GameData data = session.Data;
+        hud.ShowRegion(id);
         Debug.Log(data.Regions.Get(id).Name);
     }
 }

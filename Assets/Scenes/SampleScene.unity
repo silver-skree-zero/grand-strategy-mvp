@@ -1138,6 +1138,7 @@ MonoBehaviour:
   periodSeconds: 3
   softness: 0.25
   threshold: 0.5
+  hud: {fileID: 1660457008}
 --- !u!114 &1366085641
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1581,6 +1582,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1660457007}
   - component: {fileID: 1660457006}
+  - component: {fileID: 1660457008}
   m_Layer: 0
   m_Name: MainHUD
   m_TagString: Untagged
@@ -1602,7 +1604,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.UIElements.UIDocument
   m_PanelSettings: {fileID: 11400000, guid: fc0bac17a08ee1643b5048713fa8d8cb, type: 2}
   m_ParentUI: {fileID: 0}
-  sourceAsset: {fileID: 9197481963319205126, guid: 35136e5b42556b746bc07891574491a8, type: 3}
+  sourceAsset: {fileID: 9197481963319205126, guid: c224a751a48d98c4c9bb9d561643c972, type: 3}
   m_SortingOrder: 0
   m_Position: 0
   m_WorldSpaceSizeMode: 1
@@ -1626,6 +1628,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1660457008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1660457004}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9e667a84bfa922f4fbb5e86024555586, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HudBootstrap
+  countryPanelTemplate: {fileID: 9197481963319205126, guid: 41132adedb4b40249af26c5d6188d18d, type: 3}
+  simulator: {fileID: 2044672443}
 --- !u!1 &1679354256
 GameObject:
   m_ObjectHideFlags: 0
@@ -1778,6 +1794,9 @@ MonoBehaviour:
   toggleKey: 284
   updateInterval: 0.5
   host: {fileID: 138075067}
+  renderer: {fileID: 1366085641}
+  borderMesh: {fileID: 1679354259}
+  atmosphereMesh: {fileID: 1077505674}
 --- !u!4 &2044672444
 Transform:
   m_ObjectHideFlags: 0

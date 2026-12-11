@@ -26,6 +26,8 @@ namespace RogueAI.Sim
         public int ControllerNationId { get; internal set; }
         public long Population { get; set; }
         public float Production { get; set; }
+        public float Compute { get; set; }
+        public float Infrastructure { get; set; }
     }
 
     /// <summary>Broad character tags. Not exclusive except Military vs Civilian. Up to 64 values.</summary>

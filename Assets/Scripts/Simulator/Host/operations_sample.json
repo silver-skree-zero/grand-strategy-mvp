@@ -1,0 +1,54 @@
+{
+  "_note": "SAMPLE templates. 'returns': true means the cost goes back to the pool when the operation resolves (people); false means consumed. Each milestone is provisioned in full, then worked for 'days'.",
+  "operations": [
+    {
+      "key": "probe_region",
+      "name": "Probe Region",
+      "description": "Quiet reconnaissance of networks in a region.",
+      "category": "Cybernetic",
+      "tier": "Minor",
+      "targetKind": "Region",
+      "milestones": [
+        { "days": 2, "cost": [ { "id": "personnel", "amount": 5, "returns": true }, { "id": "materiel", "amount": 1 } ] },
+        { "days": 3, "cost": [ { "id": "personnel", "amount": 5, "returns": true } ] }
+      ],
+      "baseSuccess": 0.75,
+      "noise": 0.2,
+      "requiresPlayer": false,
+      "effects": [ { "kind": "notify", "id": "Probe complete. Findings will appear once the knowledge system is built." } ]
+    },
+    {
+      "key": "infiltrate_asset",
+      "name": "Infiltrate Asset",
+      "description": "Gain a foothold inside a strategic asset's systems.",
+      "category": "Cybernetic",
+      "tier": "Major",
+      "targetKind": "Asset",
+      "milestones": [
+        { "days": 5, "cost": [ { "id": "personnel", "amount": 15, "returns": true }, { "id": "materiel", "amount": 5 } ] },
+        { "days": 7, "cost": [ { "id": "personnel", "amount": 15, "returns": true }, { "id": "materiel", "amount": 5 } ] },
+        { "days": 5, "cost": [ { "id": "personnel", "amount": 10, "returns": true } ] }
+      ],
+      "baseSuccess": 0.5,
+      "noise": 0.45,
+      "requiresPlayer": true,
+      "effects": [ { "kind": "notify", "id": "Foothold established." } ]
+    },
+    {
+      "key": "disinformation_campaign",
+      "name": "Disinformation Campaign",
+      "description": "Seed a narrative in a region's information space.",
+      "category": "Psychological",
+      "tier": "Minor",
+      "targetKind": "Region",
+      "milestones": [
+        { "days": 3, "cost": [ { "id": "personnel", "amount": 8, "returns": true } ] },
+        { "days": 4, "cost": [ { "id": "personnel", "amount": 8, "returns": true }, { "id": "materiel", "amount": 2 } ] }
+      ],
+      "baseSuccess": 0.65,
+      "noise": 0.3,
+      "requiresPlayer": false,
+      "effects": [ { "kind": "adjustStat", "id": "narrative_share", "amount": 1 } ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "_note": "SAMPLE. 'org' is an organization id from organizations_sample.json. Slots are per tier; resources are the starting pool.",
+  "capacities": [
+    { "org": 1, "minor": 3, "major": 1, "strategic": 0, "resources": { "personnel": 120, "materiel": 40 } },
+    { "org": 2, "minor": 4, "major": 2, "strategic": 0, "resources": { "personnel": 200, "materiel": 60 } },
+    { "org": 4, "minor": 3, "major": 1, "strategic": 1, "resources": { "personnel": 150, "materiel": 80 } }
+  ]
+}

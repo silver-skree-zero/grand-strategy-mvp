@@ -24,6 +24,11 @@ public class Simulator : MonoBehaviour
 
     [SerializeField] private GameSessionBehaviour host;     // new: the simulation host
 
+    [SerializeField] private StateOwnershipRenderer renderer;
+
+    [SerializeField] private MeshRenderer borderMesh;
+    [SerializeField] private MeshRenderer atmosphereMesh;
+
     bool _visible = true;
     float _accum;
     int _frames;
@@ -76,11 +81,51 @@ public class Simulator : MonoBehaviour
         Button veryFastSpeedButton = uiDocument.rootVisualElement.Q<Button>("VeryFastButton");
         Button ultraFastSpeedButton = uiDocument.rootVisualElement.Q<Button>("UltraFastButton");
 
+        Button nationMapMode = uiDocument.rootVisualElement.Q<Button>("btn-nation");
+        Button stateMapMode = uiDocument.rootVisualElement.Q<Button>("btn-state");
+
+        Toggle nationalBordersToggle = uiDocument.rootVisualElement.Q<Toggle>("tg-borders");
+        Toggle atmosphereToggle = uiDocument.rootVisualElement.Q<Toggle>("tg-atmosphere");
+        Toggle politicalToggle = uiDocument.rootVisualElement.Q<Toggle>("tg-political");
+
         pauseButton.clicked += OnPauseClicked;
         normalSpeedButton.clicked += OnNormalSpeedClicked;
         fastSpeedButton.clicked += OnFastSpeedClicked;
         veryFastSpeedButton.clicked += OnVeryFastSpeedClicked;
         ultraFastSpeedButton.clicked += OnUltraFastSpeedClicked;
+
+        nationMapMode.clicked += OnNationMapModeClicked;
+        stateMapMode.clicked += OnStateMapModeClicked;
+
+        nationalBordersToggle.RegisterValueChangedCallback(evt =>
+        {
+            bool isOn = evt.newValue;          // evt.previousValue is the old state
+            if(isOn) {
+                borderMesh.enabled = true;
+            } else {
+                borderMesh.enabled = false;
+            }
+        });
+
+        atmosphereToggle.RegisterValueChangedCallback(evt =>
+        {
+            bool isOn = evt.newValue;          // evt.previousValue is the old state
+            if(isOn) {
+                atmosphereMesh.enabled = true;
+            } else {
+                atmosphereMesh.enabled = false;
+            }
+        });
+
+        politicalToggle.RegisterValueChangedCallback(evt =>
+        {
+            bool isOn = evt.newValue;          // evt.previousValue is the old state
+            if(isOn) {
+                renderer.SetPoliticalLayerVisibility(true);
+            } else {
+                renderer.SetPoliticalLayerVisibility(false);
+            }
+        });
 
         UpdateDateTimeLabel();
     }
@@ -222,9 +267,17 @@ public class Simulator : MonoBehaviour
         Resume();
     }
 
-     private void OnUltraFastSpeedClicked()
+    private void OnUltraFastSpeedClicked()
     {
         timeScale = 86400.0f;
         Resume();
+    }
+
+    private void OnNationMapModeClicked() {
+        renderer.SetViewMode(MapViewMode.National);
+    }
+
+    private void OnStateMapModeClicked() {
+        renderer.SetViewMode(MapViewMode.State);
     }
 }

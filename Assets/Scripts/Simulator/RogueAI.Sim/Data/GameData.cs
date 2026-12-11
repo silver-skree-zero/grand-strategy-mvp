@@ -14,6 +14,8 @@ namespace RogueAI.Sim
         public Table<Asset> Assets { get; } = new Table<Asset>();
 
         public EventCatalog Events { get; } = new EventCatalog();
+        public OperationData Operations { get; } = new OperationData();
+        public Stockpiles Stockpiles { get; } = new Stockpiles();
 
         private readonly OwnershipRegistry _ownership;
 

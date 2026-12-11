@@ -35,9 +35,9 @@ public class GameSessionBehaviour : MonoBehaviour
 
     [SerializeField] private List<PlayerSetup> players = new List<PlayerSetup>
     {
-        new PlayerSetup { name = "Red",   faction = Faction.Red,   controller = ControllerKind.Human, startingViewer = true },
+        new PlayerSetup { name = "Red",   faction = Faction.Red,   controller = ControllerKind.Idle },
         new PlayerSetup { name = "Blue",  faction = Faction.Blue,  controller = ControllerKind.Idle },
-        new PlayerSetup { name = "White", faction = Faction.White, controller = ControllerKind.Idle },
+        new PlayerSetup { name = "White", faction = Faction.White, controller = ControllerKind.Human, startingViewer = true },
     };
 
     [Header("Calendar")]
@@ -61,7 +61,7 @@ public class GameSessionBehaviour : MonoBehaviour
     [Header("Debug")]
     [SerializeField] private bool debugHotkeys = true;
     [SerializeField] private ulong seed = 1337;
-
+    
     public static GameSessionBehaviour Instance { get; private set; }
     public GameSession Session { get; private set; }
     public SimDriver Driver { get; private set; }
@@ -116,7 +116,9 @@ public class GameSessionBehaviour : MonoBehaviour
                 ? (IPlayerController)new HumanController()
                 : new IdleController();
             Player p = Session.AddPlayer(setup.name, setup.faction, controller);
-            if (setup.startingViewer) viewer = p;
+            if (setup.startingViewer) {
+                viewer = p;
+            }
         }
         if (viewer != null) Session.SetViewer(viewer);
     }

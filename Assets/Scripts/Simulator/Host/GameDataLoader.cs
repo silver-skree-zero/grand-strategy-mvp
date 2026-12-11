@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using Newtonsoft.Json;
@@ -12,10 +13,17 @@ using RogueAI.Sim;
 /// </summary>
 public class GameDataLoader : MonoBehaviour
 {
+
+    [Serializable] 
+    public class Assignment { public string nationIso3 = "USA"; public string playerName = "White"; }
+
     [SerializeField] private TextAsset organizationsJson;
     [SerializeField] private TextAsset stateIdLookupJson;
     [SerializeField] private TextAsset countryIdLookupJson;
+    [SerializeField] private TextAsset operationsJson;
     [SerializeField] private string eventFileName = "events.json";
+    [SerializeField] private List<Assignment> governors = new List<Assignment> { new Assignment() };
+
 
     private class DataFile
     {
@@ -48,6 +56,12 @@ public class GameDataLoader : MonoBehaviour
         public List<int> neighbors;   // new
     }
 
+    private class CountryInfo
+    {
+        public string name;
+        public string iso_a3;
+    }
+
     private void Start()
     {
         var host = GameSessionBehaviour.Instance;
@@ -59,20 +73,21 @@ public class GameDataLoader : MonoBehaviour
 
         GameSession session = host.Session;
         GameData data = session.Data;
+
+        var _countries = JsonConvert.DeserializeObject<Dictionary<int, CountryInfo>>(countryIdLookupJson.text);
+        if (_countries == null) return;
+
+        foreach (var kv in _countries)
+        {
+            data.Nations.Set(new Nation { 
+                Id = kv.Key, 
+                Iso3 = kv.Value.iso_a3,
+                Name = kv.Value.name
+            });
+        }        
+
         var file = JsonConvert.DeserializeObject<DataFile>(organizationsJson.text);
         if (file == null) return;
-
-        if (file.nations != null)
-        {
-            foreach (var row in file.nations)
-            {
-                data.Nations.Set(new Nation
-                {
-                    Id = row.id, Iso3 = row.iso3, Name = row.name,
-                    Governor = FindPlayer(session, row.governor),
-                });
-            }
-        }
 
         int loaded = 0;
         if (file.organizations != null)
@@ -111,17 +126,48 @@ public class GameDataLoader : MonoBehaviour
             }
         }
 
+        OperationDataLoader.Load(session, operationsJson.text);
+
         var _states = JsonConvert.DeserializeObject<Dictionary<int, StateInfo>>(stateIdLookupJson.text);
         if (_states == null) return;
 
         foreach (var kv in _states)
         {
             var region = new Region { Id = kv.Key, Name = kv.Value.name /* + your starting numbers */ };
+            region.Population = session.Random.NextUInt() % 100000;
+            region.Compute = session.Random.NextUInt() % 10000;
+            region.Infrastructure = session.Random.NextUInt() % 100;
+            region.Production = session.Random.NextUInt() % 1000;
             session.Territory.AddRegion(region, kv.Value.origin_country_id ?? 0);
         }
 
         LoadEvents(data);
+        AssignGovernors(session);
         Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
+    }
+
+    private void AssignGovernors(GameSession session)
+    {
+        var data = session.Data;
+        foreach (var a in governors)
+        {
+            if (!data.TryFindNation(a.nationIso3, out Nation nation))
+            { Debug.LogWarning("Governor: unknown nation " + a.nationIso3); continue; }
+
+            PlayerId governor = FindPlayer(session, a.playerName);
+            if (!governor.IsValid)
+            { Debug.LogWarning("Governor: unknown player " + a.playerName); continue; }
+
+            data.Nations.Modify(nation.Id, (ref Nation n) => { n.Governor = governor; });
+
+            // The nation's organizations belong to its governor.
+            for (int i = 0; i < data.Organizations.Count; i++)
+            {
+                Organization o = data.Organizations.At(i);
+                if (o.HomeNationId == nation.Id)
+                    session.Ownership.SetOwner(RogueAI.Sim.EntityId.Organization(o.Id), governor);
+            }
+        }
     }
 
     private static PlayerId FindPlayer(GameSession session, string name)

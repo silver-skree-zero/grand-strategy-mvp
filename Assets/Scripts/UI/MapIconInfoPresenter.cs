@@ -7,7 +7,7 @@ using UnityEngine;
 public class MapIconInfoPresenter : MonoBehaviour
 {
     [SerializeField] private MapIconLayer layer;
-    //[SerializeField] private MapViewController hud;
+    //[SerializeField] MapViewController private  hud;
 
     private void OnEnable()  { layer.IconClicked += OnClicked; }
     private void OnDisable() { layer.IconClicked -= OnClicked; }

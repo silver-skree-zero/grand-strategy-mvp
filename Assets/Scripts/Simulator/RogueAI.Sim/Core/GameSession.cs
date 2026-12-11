@@ -65,6 +65,7 @@ namespace RogueAI.Sim
             Territory = new TerritorySystem(this);
             CoreCommands.Register(Commands);
             EventSystem.Register(this);
+            OperationSystem.Register(this);
 
             Random = random;
 

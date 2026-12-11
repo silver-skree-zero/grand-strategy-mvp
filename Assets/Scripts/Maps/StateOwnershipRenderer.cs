@@ -125,6 +125,14 @@ public class StateOwnershipRenderer : MonoBehaviour
         _mat.SetFloat("_ColorizeByCountry", mode == MapViewMode.National ? 1f : 0f);
     }
 
+    public void SetPoliticalLayerVisibility(bool visability) {
+        if(visability)
+            _mat.SetFloat("_FillAlpha", 1f);
+        else {
+            _mat.SetFloat("_FillAlpha", 0f);
+        }
+    }
+
     private Texture2D CreateEmptyIdTexture()
     {
         var tex = new Texture2D(PaletteSize, PaletteSize, TextureFormat.RGBA32, false, true)

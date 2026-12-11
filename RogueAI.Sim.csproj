@@ -52,14 +52,18 @@
     <Analyzer Include="C:\Program Files\Unity\Hub\Editor\6000.6.0f1\Editor\Data\BCLExtensions\TargetingPacks\netstandard2.1\analyzers\dotnet\roslyn4.0\cs\System.Text.Json.SourceGeneration.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationsView.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Ids.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\SimRandom.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameSession.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationData.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventScope.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Knowledge.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventDate.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimDriver.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\Table.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Commands\Commands.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\GameData.cs" />
@@ -73,7 +77,10 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameNotification.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\TerritorySystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Player.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationSeams.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationTypes.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Control\Controllers.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationCommands.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\OrgQuery.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\PlayerMask.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventSystem.cs" />

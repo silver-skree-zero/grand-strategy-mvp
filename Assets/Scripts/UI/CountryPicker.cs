@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UIElements;
 
 public class CountryPicker : MonoBehaviour
 {
@@ -7,6 +8,7 @@ public class CountryPicker : MonoBehaviour
     [SerializeField] private bool flipV = false;
     [SerializeField] private float dragThresholdPixels = 6f;
     [SerializeField] private MapIconLayer mapIconLayer = null;
+    [SerializeField] private HudBootstrap hudBootstrapper = null;
 
     public event System.Action<int> OnCountryHoverChanged; // -1 = no country
     public event System.Action<int> OnCountryClicked;
@@ -33,7 +35,7 @@ public class CountryPicker : MonoBehaviour
 
         int id = SampleCountryIDUnderMouse();
 
-        if(MapIconLayer.IsPointerOverIcon) {
+        if(MapIconLayer.IsPointerOverIcon || hudBootstrapper.IsPointerOverUI) {
             id = 0;
             _currentHoverID = id;
             OnCountryHoverChanged?.Invoke(id);
@@ -45,7 +47,7 @@ public class CountryPicker : MonoBehaviour
             OnCountryHoverChanged?.Invoke(id);
         }
 
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !hudBootstrapper.IsPointerOverUI)
         {
             _isPressed = true;
             _mouseDownPos = Input.mousePosition;
