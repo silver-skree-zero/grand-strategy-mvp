@@ -1,0 +1,63 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+
+    <!-- The primary UI. Names kept from the old UI so existing scripts still find them:
+         DateTimeLabel, PauseButton, NormalButton, FastButton, VeryFastButton,
+         UltraFastButton (Simulator) and btn-nation, btn-state, tg-* (MapViewController).
+         Every container that is only for layout has picking-mode="Ignore" so the
+         globe stays clickable. Only real controls and panels catch the mouse. -->
+
+    <ui:VisualElement name="hud-root" class="hud-root" picking-mode="Ignore">
+
+        <!-- Top strip: clock and speed on the left, resources on the right -->
+        <ui:VisualElement name="top-strip" class="top-strip" picking-mode="Ignore">
+
+            <ui:VisualElement name="clock-panel" class="panel panel-row">
+                <ui:Label name="DateTimeLabel" text="2026-06-21 12:00:00 UTC" class="date-label" />
+                <ui:Button name="PauseButton"     text="II" tooltip="Pause"                     class="hud-button speed-button" />
+                <ui:Button name="NormalButton"    text="1s" tooltip="1 game second per second"  class="hud-button speed-button" />
+                <ui:Button name="FastButton"      text="1m" tooltip="1 game minute per second"  class="hud-button speed-button" />
+                <ui:Button name="VeryFastButton"  text="1h" tooltip="1 game hour per second"    class="hud-button speed-button" />
+                <ui:Button name="UltraFastButton" text="1d" tooltip="1 game day per second"     class="hud-button speed-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="ResourceBar" class="panel panel-row" />
+
+        </ui:VisualElement>
+
+        <!-- Left rail: map modes and layer toggles -->
+        <ui:VisualElement name="left-rail" class="left-rail" picking-mode="Ignore">
+
+            <ui:VisualElement name="mode-panel" class="panel">
+                <ui:Label text="MAP MODE" class="section-title" />
+                <ui:Button name="btn-nation" text="Nations" class="hud-button mode-button" />
+                <ui:Button name="btn-state"  text="States"  class="hud-button mode-button" />
+                <ui:Button name="btn-heat"   text="Heat map" tooltip="Not wired up yet" enabled="false" class="hud-button mode-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="window-panel" class="panel">
+                <ui:Label text="WINDOWS" class="section-title" />
+                <ui:Button name="btn-ops" text="Operations" class="hud-button mode-button" />
+            </ui:VisualElement>
+
+            <ui:VisualElement name="layer-panel" class="panel">
+                <ui:Label text="LAYERS" class="section-title" />
+                <ui:Toggle name="tg-borders"       label="Borders"          value="true" />
+                <ui:Toggle name="tg-political"     label="Political Map" value="true" />
+                <ui:Toggle name="tg-atmosphere"    label="Atmosphere"       value="true" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- Right column: panels opened at runtime (the country panel) go here -->
+        <ui:VisualElement name="PanelLayer" class="right-column" picking-mode="Ignore" />
+
+        <!-- Centered windows (operations) go here. Only the window itself catches the mouse. -->
+        <ui:VisualElement name="WindowLayer" class="window-layer" picking-mode="Ignore" />
+
+        <!-- Full-screen layer for event windows. Match the name your
+             EventWindowController looks up (this is "EventLayer"). -->
+        <ui:VisualElement name="EventLayer" class="hud-layer" picking-mode="Ignore" />
+
+    </ui:VisualElement>
+</ui:UXML>

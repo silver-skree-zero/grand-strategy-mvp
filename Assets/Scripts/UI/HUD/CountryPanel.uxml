@@ -1,0 +1,33 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+
+    <!-- Region / country panel template. Instantiated into PanelLayer by CountryPanelPresenter.
+         Rows are built in code, so adding a stat does not touch this file. -->
+
+    <ui:VisualElement name="country-panel" class="panel country-panel">
+
+        <ui:VisualElement class="cp-header">
+            <ui:VisualElement class="cp-titles">
+                <ui:Label name="cp-title" text="" class="cp-title" />
+                <ui:Label name="cp-subtitle" text="" class="cp-subtitle" />
+            </ui:VisualElement>
+            <ui:Button name="cp-close" text="X" class="icon-button" />
+        </ui:VisualElement>
+
+        <ui:Label name="cp-banner" text="" class="banner hidden" />
+
+        <ui:VisualElement class="tab-bar">
+            <ui:Button name="tab-state"  text="State"  class="tab active" />
+            <ui:Button name="tab-nation" text="Nation" class="tab" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="cp-state-body"  class="tab-body">
+            <ui:VisualElement name="cp-state-rows" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="cp-nation-body" class="tab-body hidden">
+            <ui:VisualElement name="cp-nation-rows" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

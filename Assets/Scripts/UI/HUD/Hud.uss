@@ -1,0 +1,197 @@
+/* ===========================================================================
+   Hud.uss: shared theme for the primary UI. Change the colors and spacing in
+   :root to restyle everything. Needs Unity 2021.2+ (USS custom properties).
+   =========================================================================== */
+
+:root {
+    --bg: rgba(15, 18, 24, 0.88);
+    --bg-raised: rgba(255, 255, 255, 0.07);
+    --bg-hover: rgba(255, 255, 255, 0.14);
+    --fg: rgb(226, 230, 238);
+    --fg-dim: rgb(150, 158, 174);
+    --accent: rgb(60, 110, 200);
+    --accent-text: rgb(255, 255, 255);
+    --line: rgba(255, 255, 255, 0.12);
+    --warn: rgb(228, 170, 80);
+    --radius: 6px;
+    --gap: 8px;
+}
+
+/* ---- Layout containers. They must not catch the mouse, or the globe
+        can't be clicked underneath them (picking-mode is also set in UXML). */
+
+.hud-root  { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+.hud-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; }
+
+.top-strip {
+    position: absolute;
+    left: 12px; right: 12px; top: 12px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.left-rail {
+    position: absolute;
+    left: 12px; top: 64px;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.right-column {
+    position: absolute;
+    right: 12px; top: 64px; bottom: 12px;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+/* ---- Panels --------------------------------------------------------------- */
+
+.panel {
+    background-color: var(--bg);
+    border-radius: var(--radius);
+    padding: 6px 10px;
+    margin-bottom: var(--gap);
+    color: var(--fg);
+}
+
+.panel-row { flex-direction: row; align-items: center; }
+
+.separator {
+    width: 1px; height: 20px;
+    margin: 0 10px;
+    background-color: var(--line);
+}
+
+.section-title {
+    color: var(--fg-dim);
+    font-size: 11px;
+    -unity-font-style: bold;
+    margin: 8px 0 2px 0;
+}
+
+.hidden { display: none; }
+
+/* ---- Buttons -------------------------------------------------------------- */
+
+.hud-button {
+    color: var(--fg);
+    background-color: var(--bg-raised);
+    border-width: 0;
+    border-radius: 4px;
+    margin: 0 4px 0 0;
+    padding: 4px 10px;
+}
+.hud-button:hover  { background-color: var(--bg-hover); }
+.hud-button:active { background-color: var(--accent); }
+.hud-button:disabled { color: var(--fg-dim); background-color: rgba(255, 255, 255, 0.03); }
+.hud-button.active { color: var(--accent-text); background-color: var(--accent); }
+
+.speed-button { min-width: 34px; -unity-text-align: middle-center; }
+.mode-button  { min-width: 92px; margin-bottom: 4px; -unity-text-align: middle-left; }
+
+.icon-button {
+    background-color: transparent;
+    border-width: 0;
+    color: var(--fg-dim);
+    padding: 0 6px;
+    margin: 0;
+}
+.icon-button:hover { color: var(--fg); }
+
+/* ---- Clock and resources -------------------------------------------------- */
+
+.date-label {
+    min-width: 190px;
+    margin-right: 12px;
+    color: var(--fg);
+    font-size: 14px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-left;
+}
+
+.res-item  { flex-direction: row; align-items: baseline; margin-left: 14px; }
+.res-name  { color: var(--fg-dim); font-size: 11px; margin-right: 5px; }
+.res-value { color: var(--fg); font-size: 14px; -unity-font-style: bold; }
+
+/* ---- Region / country panel ----------------------------------------------- */
+
+.country-panel { width: 300px; }
+
+.cp-header  { flex-direction: row; justify-content: space-between; align-items: flex-start; }
+.cp-titles  { flex-shrink: 1; }
+.cp-title   { font-size: 18px; color: white; -unity-font-style: bold; white-space: normal; }
+.cp-subtitle{ font-size: 12px; color: var(--fg-dim); margin-top: 1px; }
+
+.banner {
+    margin-top: 6px;
+    padding: 4px 8px;
+    color: var(--warn);
+    background-color: rgba(228, 170, 80, 0.12);
+    border-radius: 4px;
+    white-space: normal;
+    font-size: 12px;
+}
+
+.tab-bar { flex-direction: row; margin-top: 8px; border-bottom-width: 1px; border-bottom-color: var(--line); }
+.tab {
+    color: var(--fg-dim);
+    background-color: transparent;
+    border-width: 0;
+    border-bottom-width: 2px;
+    border-bottom-color: transparent;
+    border-radius: 0;
+    margin: 0 6px 0 0;
+    padding: 4px 12px;
+}
+.tab:hover  { color: var(--fg); }
+.tab.active { color: var(--accent-text); border-bottom-color: var(--accent); }
+
+.tab-body { margin-top: 6px; }
+
+.row       { flex-direction: row; justify-content: space-between; padding: 2px 0; }
+.row-label { color: var(--fg-dim); }
+.row-value { color: var(--fg); -unity-text-align: middle-right; }
+
+/* ---- Operations window ----------------------------------------------------- */
+
+.window-layer { position: absolute; left: 0; right: 0; top: 0; bottom: 0; align-items: center; justify-content: center; }
+
+.ops-window { width: 820px; height: 440px; flex-direction: column; margin-bottom: 0; }
+.ops-body   { flex-direction: row; flex-grow: 1; margin-top: 6px; }
+
+.ops-pane   { margin-right: var(--gap); }
+.ops-scope  { width: 170px; }
+.ops-list-pane { flex-grow: 1; flex-shrink: 1; }
+.ops-detail { width: 260px; margin-right: 0; padding-left: 10px; border-left-width: 1px; border-left-color: var(--line); }
+.ops-scroll { flex-grow: 1; }
+
+.list-item {
+    flex-direction: row; justify-content: space-between; align-items: center;
+    padding: 5px 8px; margin-bottom: 2px;
+    background-color: var(--bg-raised); border-radius: 4px;
+}
+.list-item:hover { background-color: var(--bg-hover); }
+.list-item.selected { background-color: var(--accent); }
+.list-item.dim { opacity: 0.55; }
+.item-main  { color: var(--fg); flex-shrink: 1; white-space: normal; }
+.item-sub   { color: var(--fg-dim); font-size: 11px; }
+.item-text  { flex-shrink: 1; }
+.item-state { font-size: 11px; color: var(--fg-dim); margin-left: 8px; -unity-text-align: middle-right; }
+.item-state.ready { color: rgb(120, 220, 140); -unity-font-style: bold; }
+.item-state.stalled { color: var(--warn); }
+.item-state.failed { color: rgb(230, 110, 110); }
+
+.ops-new { margin-top: 6px; margin-right: 0; }
+.ops-desc { color: var(--fg-dim); white-space: normal; margin: 6px 0; }
+.ops-buttons { margin-top: 8px; }
+.ops-execute { background-color: var(--accent); color: var(--accent-text); }
+.ops-execute:disabled { background-color: rgba(255, 255, 255, 0.03); }
+
+.ops-bar  { height: 6px; margin-top: 8px; background-color: var(--bg-raised); border-radius: 3px; }
+.ops-fill { height: 6px; width: 0; background-color: var(--accent); border-radius: 3px; }
+
+.ops-create { position: absolute; left: 10px; right: 10px; top: 36px; bottom: 6px; padding: 8px; background-color: rgb(20, 24, 32); border-radius: var(--radius); }
+.ops-create-body { flex-direction: row; flex-grow: 1; }
+.ops-templates { width: 260px; margin-right: var(--gap); flex-grow: 0; }
+.ops-create-side { flex-grow: 1; }

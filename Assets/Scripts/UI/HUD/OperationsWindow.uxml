@@ -1,0 +1,69 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+
+    <!-- Operations window template. Instantiated into WindowLayer by OperationsWindowPresenter.
+         Rows and lists are built in code. -->
+
+    <ui:VisualElement name="ops-window" class="panel ops-window">
+
+        <ui:VisualElement class="cp-header">
+            <ui:Label name="ops-title" text="Operations" class="cp-title" />
+            <ui:Button name="ops-close" text="X" class="icon-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement name="ops-body" class="ops-body">
+
+            <!-- Scope: national view, or one organization -->
+            <ui:VisualElement class="ops-pane ops-scope">
+                <ui:Label text="NATIONAL" class="section-title" />
+                <ui:VisualElement name="ops-national" />
+                <ui:Label text="ORGANIZATIONS" class="section-title" />
+                <ui:ScrollView name="ops-orgs" class="ops-scroll" />
+            </ui:VisualElement>
+
+            <!-- Operations for the chosen scope -->
+            <ui:VisualElement class="ops-pane ops-list-pane">
+                <ui:Label name="ops-list-title" text="" class="section-title" />
+                <ui:ScrollView name="ops-list" class="ops-scroll" />
+                <ui:Button name="ops-new" text="New operation..." class="hud-button ops-new" />
+            </ui:VisualElement>
+
+            <!-- Selected operation -->
+            <ui:VisualElement class="ops-pane ops-detail">
+                <ui:Label name="ops-d-name" text="" class="cp-title" />
+                <ui:Label name="ops-d-sub" text="" class="cp-subtitle" />
+                <ui:Label name="ops-d-desc" text="" class="ops-desc" />
+                <ui:VisualElement name="ops-d-rows" />
+                <ui:VisualElement name="ops-d-bar" class="ops-bar"><ui:VisualElement name="ops-d-fill" class="ops-fill" /></ui:VisualElement>
+                <ui:VisualElement class="panel-row ops-buttons">
+                    <ui:Button name="ops-execute" text="Execute" class="hud-button ops-execute" />
+                    <ui:Button name="ops-abort"   text="Abort"   class="hud-button" />
+                </ui:VisualElement>
+                <ui:Label name="ops-message" text="" class="banner hidden" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+
+        <!-- New operation dialog: covers the body -->
+        <ui:VisualElement name="ops-create" class="ops-create hidden">
+            <ui:Label text="NEW OPERATION" class="section-title" />
+            <ui:VisualElement class="ops-create-body">
+                <ui:ScrollView name="ops-templates" class="ops-scroll ops-templates" />
+                <ui:VisualElement class="ops-create-side">
+                    <ui:Label name="ops-c-name" text="" class="cp-title" />
+                    <ui:Label name="ops-c-sub" text="" class="cp-subtitle" />
+                    <ui:Label name="ops-c-desc" text="" class="ops-desc" />
+                    <ui:VisualElement name="ops-c-rows" />
+                    <ui:DropdownField name="ops-c-exec" label="Carried out by" />
+                    <ui:Label name="ops-c-target" text="" class="banner" />
+                    <ui:Toggle name="ops-c-auto" label="Execute when ready" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="panel-row ops-buttons">
+                <ui:Button name="ops-c-create" text="Create" class="hud-button ops-execute" />
+                <ui:Button name="ops-c-back"   text="Back"   class="hud-button" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>
