@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UIElements;
 using RogueAI.Sim;
@@ -16,7 +17,13 @@ public class HudBootstrap : MonoBehaviour
 {
     [SerializeField] private VisualTreeAsset countryPanelTemplate;   // CountryPanel.uxml
     [SerializeField] private VisualTreeAsset operationsWindowTemplate; // OperationsWindow.uxml
+    [SerializeField] private VisualTreeAsset organizationsWindowTemplate; // OperationsWindow.uxml
+    [SerializeField] private VisualTreeAsset assetPanelTemplate; 
+    [SerializeField] private List<OrgRoleIcon> orgRoleIcons = new List<OrgRoleIcon>();   // optional art; roles without one get a coloured tile
     [SerializeField] private Simulator simulator;                    // for the speed-button highlight
+
+    [System.Serializable]
+    public class OrgRoleIcon { public OrgRole role; public Texture2D icon; }
 
     private VisualElement _root, _panelLayer, _windowLayer;
     private GameSession _session;
@@ -55,6 +62,9 @@ public class HudBootstrap : MonoBehaviour
         var opsButton = _root.Q<Button>("btn-ops");
         if (opsButton != null) opsButton.clicked += ToggleOperations;
 
+        var orgsButton = _root.Q<Button>("btn-orgs");
+        if (orgsButton != null) orgsButton.clicked += ToggleOrganizations;
+
         if (simulator != null) _time = new TimeControlsPresenter(_root, simulator);
 
         var v = _session.Viewer;
@@ -82,9 +92,48 @@ public class HudBootstrap : MonoBehaviour
     public void ToggleOperations()
         => OperationsWindowPresenter.Toggle(operationsWindowTemplate, _windowLayer, _session, () => SelectedTarget);
 
+    public void ToggleOrganizations()
+    {
+        CloseWindow("ops-window");
+        OrganizationsWindowPresenter.Toggle(organizationsWindowTemplate, _windowLayer, _session, IconForRole);
+    }
+
+    private void CloseWindow(string name)
+    {
+        var window = _windowLayer.Q<VisualElement>(name);
+        if (window == null) return;
+        if (window.userData is OperationsWindowPresenter ops) ops.Close();
+        else if (window.userData is OrganizationsWindowPresenter orgs) orgs.Close();
+    }
+
+    private Texture2D IconForRole(OrgRole role)
+    {
+        for (int i = 0; i < orgRoleIcons.Count; i++)
+            if (orgRoleIcons[i].role == role && orgRoleIcons[i].icon != null) return orgRoleIcons[i].icon;
+        return null;
+    }
+
     public CountryPanelPresenter ShowRegion(int regionId, bool nationTab = false)
     {
+        CloseInfoPanel("asset-panel");
         SelectedTarget = RogueAI.Sim.EntityId.Region(regionId);
         return CountryPanelPresenter.Open(countryPanelTemplate, _panelLayer, _session, regionId, nationTab);
+    }
+
+    /// <summary>Shows the asset panel and makes the asset the selected target. Replaces an open state / nation panel.</summary>
+    public AssetPanelPresenter ShowAsset(int assetId)
+    {
+        CloseInfoPanel("country-panel");
+        SelectedTarget = RogueAI.Sim.EntityId.Asset(assetId);
+        return AssetPanelPresenter.Open(assetPanelTemplate, _panelLayer, _session, assetId);
+    }
+
+    // The info slot holds one panel at a time.
+    private void CloseInfoPanel(string name)
+    {
+        var panel = _panelLayer.Q<VisualElement>(name);
+        if (panel == null) return;
+        if (panel.userData is CountryPanelPresenter country) country.Close();
+        else if (panel.userData is AssetPanelPresenter asset) asset.Close();
     }
 }

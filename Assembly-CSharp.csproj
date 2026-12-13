@@ -54,12 +54,14 @@
   <ItemGroup>
     <Compile Include="Assets\Scripts\Maps\BorderLineMeshBuilder.cs" />
     <Compile Include="Assets\Scripts\UI\CountryPicker.cs" />
+    <Compile Include="Assets\Scripts\UI\AssetIconBinder.cs" />
     <Compile Include="Assets\Scripts\Simulator\Simulator.cs" />
     <Compile Include="Assets\Scripts\Maps\DynamicBorderMesh.cs" />
     <Compile Include="Assets\Scripts\Camera\CameraController.cs" />
     <Compile Include="Assets\Scripts\Simulator\RegionDictionary.cs" />
     <Compile Include="Assets\Scripts\Maps\StateOwnershipRenderer.cs" />
     <Compile Include="Assets\Scripts\Earth\RotationController.cs" />
+    <Compile Include="Assets\Scripts\Simulator\Host\AssetDataLoader.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\CountryPanelPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\OperationsWindowPresenter.cs" />
@@ -72,6 +74,8 @@
     <Compile Include="Assets\Scripts\Simulator\Host\OperationDataLoader.cs" />
     <Compile Include="Assets\Scripts\Maps\PoliticalMaps.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\HudBootstrap.cs" />
+    <Compile Include="Assets\Scripts\UI\HUD\AssetPanelPresenter.cs" />
+    <Compile Include="Assets\Scripts\UI\HUD\OrganizationsWindowPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\MapIconInfoPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\MapIconLayer.cs" />
     <Compile Include="Assets\Scripts\UI\PoliticalMapController.cs" />
@@ -114,6 +118,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD SpaceWarp.shader" />
     <None Include="Assets\Materials\AtmosphereShader.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+    <None Include="Assets\Scripts\UI\HUD\OrganizationsWindow.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
     <None Include="Assets\Materials\NightOverlay.shader" />
@@ -122,6 +127,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorDark.uss" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD SpaceWarp.shader" />
+    <None Include="Assets\Scripts\UI\HUD\AssetPanel.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
   </ItemGroup>
   <ItemGroup>

@@ -1,0 +1,46 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+
+    <!-- Organizations window template. Instantiated into WindowLayer by OrganizationsWindowPresenter.
+         Rows are built in code, so showing another line does not touch this file. -->
+
+    <ui:VisualElement name="org-window" class="panel org-window">
+
+        <ui:VisualElement class="cp-header">
+            <ui:Label name="org-title" text="Organizations" class="cp-title" />
+            <ui:Button name="org-close" text="X" class="icon-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="ops-body">
+
+            <!-- List -->
+            <ui:VisualElement class="ops-pane org-list-pane">
+                <ui:VisualElement class="tab-bar">
+                    <ui:Button name="org-tab-yours"  text="Yours"  class="tab active" />
+                    <ui:Button name="org-tab-others" text="Others" class="tab" />
+                </ui:VisualElement>
+                <ui:Label name="org-count" text="" class="section-title" />
+                <ui:ScrollView name="org-list" class="ops-scroll" />
+            </ui:VisualElement>
+
+            <!-- Selected organization -->
+            <ui:VisualElement class="ops-pane ops-detail org-detail">
+                <ui:VisualElement class="org-d-head">
+                    <ui:VisualElement name="org-d-icon" class="org-icon org-icon-large" />
+                    <ui:VisualElement class="cp-titles">
+                        <ui:Label name="org-d-name" text="" class="cp-title" />
+                        <ui:Label name="org-d-sub" text="" class="cp-subtitle" />
+                    </ui:VisualElement>
+                </ui:VisualElement>
+
+                <ui:VisualElement name="org-d-rows" />
+
+                <ui:Label name="org-d-ops-title" text="OPERATIONS" class="section-title" />
+                <ui:VisualElement name="org-d-ops" />
+
+                <ui:Label name="org-d-note" text="" class="ops-desc" />
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

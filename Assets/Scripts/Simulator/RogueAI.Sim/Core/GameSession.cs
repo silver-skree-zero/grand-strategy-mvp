@@ -31,9 +31,9 @@ namespace RogueAI.Sim
         public CommandBus Commands { get; }
         public OwnershipRegistry Ownership { get; }
         public IReadOnlyList<Player> Players => _players;
-        public IRandom Random { get; private set; }
+        public IRandom Random { get; }
         public TerritorySystem Territory { get; }
-
+        public AssetSystem Assets { get; }
         /// <summary>
         /// The player whose knowledge the UI shows. Changing it is how a human
         /// tags between players. It is independent of who controls whom.
@@ -54,7 +54,7 @@ namespace RogueAI.Sim
 
         /// <param name="startUtc">Game start date. Defaults to 1 Jan 2026.</param>
         /// <param name="tickLength">Game time per tick. Defaults to one day.</param>
-        public GameSession(IRandom random, DateTime? startUtc = null, TimeSpan? tickLength = null)
+        public GameSession(DateTime? startUtc = null, TimeSpan? tickLength = null, IRandom random = null)
         {
             Clock = new SimClock(startUtc ?? new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
                                  tickLength ?? TimeSpan.FromDays(1));
@@ -67,8 +67,8 @@ namespace RogueAI.Sim
             EventSystem.Register(this);
             OperationSystem.Register(this);
 
-            Random = random;
-
+            Random = random ?? new SimRandom();
+            Assets = new AssetSystem(this);
         }
 
         // ---- Players ---------------------------------------------------------
@@ -189,9 +189,5 @@ namespace RogueAI.Sim
 
         /// <summary>Runs queued commands without advancing time. Safe to call every frame.</summary>
         public void ProcessCommands() => Commands.Process();
-
-        public Table<Region> getRegions() {
-            return Data.Regions;
-        }
     }
 }

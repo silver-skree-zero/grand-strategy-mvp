@@ -37,7 +37,6 @@ public class MapIconLayer : MonoBehaviour
     }
 
     [Header("Data")]
-    [SerializeField] private TextAsset iconsJson;
     [SerializeField] private Material material;
     [SerializeField] private Camera cam;
     [SerializeField] private int renderQueue = 3100;       // above night overlay / borders; tune to your stack
@@ -142,13 +141,6 @@ public class MapIconLayer : MonoBehaviour
         GetComponent<MeshFilter>().sharedMesh = _mesh;
 
         for (int i = 0; i < styles.Count; i++) _styleByName[styles[i].name] = i;
-
-        if (iconsJson != null)
-        {
-            var file = JsonConvert.DeserializeObject<MapIconFile>(iconsJson.text);
-            if (file?.icons != null)
-                foreach (var icon in file.icons) AddIconInternal(icon);
-        }
     }
 
     // ---- Dynamic icon API --------------------------------------------------

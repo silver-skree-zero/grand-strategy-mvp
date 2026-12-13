@@ -21,6 +21,7 @@ public class GameDataLoader : MonoBehaviour
     [SerializeField] private TextAsset stateIdLookupJson;
     [SerializeField] private TextAsset countryIdLookupJson;
     [SerializeField] private TextAsset operationsJson;
+    [SerializeField] private TextAsset assetsJson;
     [SerializeField] private string eventFileName = "events.json";
     [SerializeField] private List<Assignment> governors = new List<Assignment> { new Assignment() };
 
@@ -143,6 +144,7 @@ public class GameDataLoader : MonoBehaviour
 
         LoadEvents(data);
         AssignGovernors(session);
+        AssetDataLoader.Load(session, assetsJson.text);
         Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
     }
 

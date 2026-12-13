@@ -151,16 +151,16 @@ MonoBehaviour:
   players:
   - name: Red
     faction: 0
-    controller: 0
-    startingViewer: 1
+    controller: 1
+    startingViewer: 0
   - name: Blue
     faction: 1
     controller: 1
     startingViewer: 0
   - name: White
     faction: 2
-    controller: 1
-    startingViewer: 0
+    controller: 0
+    startingViewer: 1
   startYear: 2026
   startMonth: 1
   startDay: 1
@@ -1103,7 +1103,8 @@ MonoBehaviour:
   cam: {fileID: 330585545}
   flipV: 0
   dragThresholdPixels: 6
-  mapIconLayer: {fileID: 0}
+  mapIconLayer: {fileID: 1652974821}
+  hudBootstrapper: {fileID: 1660457008}
 --- !u!4 &1366085639
 Transform:
   m_ObjectHideFlags: 0
@@ -1351,6 +1352,7 @@ GameObject:
   - component: {fileID: 1652974821}
   - component: {fileID: 1652974823}
   - component: {fileID: 1652974822}
+  - component: {fileID: 1652974824}
   m_Layer: 0
   m_Name: MapIcons
   m_TagString: Untagged
@@ -1385,7 +1387,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e0520abc4016e77419a677edabd0b8ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  iconsJson: {fileID: 4900000, guid: fcca573ea36dc5240acf2a0e4d9b3fd4, type: 3}
   material: {fileID: 2100000, guid: 77954010d27328340a26daf6856554ef, type: 2}
   cam: {fileID: 330585545}
   renderQueue: 3100
@@ -1572,6 +1573,20 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1652974819}
   m_Mesh: {fileID: 0}
+--- !u!114 &1652974824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1652974819}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3881a0e6ac81a1a46835176a710688ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::AssetIconBinder
+  layer: {fileID: 1652974821}
+  hud: {fileID: 1660457008}
 --- !u!1 &1660457004
 GameObject:
   m_ObjectHideFlags: 0
@@ -1641,6 +1656,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HudBootstrap
   countryPanelTemplate: {fileID: 9197481963319205126, guid: 41132adedb4b40249af26c5d6188d18d, type: 3}
+  operationsWindowTemplate: {fileID: 9197481963319205126, guid: 7a450cd2a078fb74dbc67ae66373851b, type: 3}
+  organizationsWindowTemplate: {fileID: 9197481963319205126, guid: 4d46f7662325ebd49bca6f712260d498, type: 3}
+  assetPanelTemplate: {fileID: 9197481963319205126, guid: bf9d432a257d6ef4d96f32d3d31feb5b, type: 3}
+  orgRoleIcons: []
   simulator: {fileID: 2044672443}
 --- !u!1 &1679354256
 GameObject:
@@ -1827,7 +1846,12 @@ MonoBehaviour:
   organizationsJson: {fileID: 4900000, guid: 7017c4112adc75a4ea7288e3fc60ac5b, type: 3}
   stateIdLookupJson: {fileID: 4900000, guid: ec7cfad7d52831143b2cd78f6eccbf28, type: 3}
   countryIdLookupJson: {fileID: 4900000, guid: 8be9dbfdc15462b4bb9cfc396c266790, type: 3}
+  operationsJson: {fileID: 4900000, guid: 9ce7a44b1a139a049b647c26f1c0ef6b, type: 3}
+  assetsJson: {fileID: 4900000, guid: d1ac9fd0b6012994383320e4c3bae990, type: 3}
   eventFileName: events.json
+  governors:
+  - nationIso3: USA
+    playerName: White
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

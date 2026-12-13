@@ -32,22 +32,22 @@ namespace RogueAI.Sim
 
     /// <summary>Broad character tags. Not exclusive except Military vs Civilian. Up to 64 values.</summary>
     [Flags]
-    public enum OrgRole : ulong
+    public enum OrgRole : uint
     {
         None = 0,
-        Military = 1UL << 0,
-        Civilian = 1UL << 1,
-        LawEnforcement = 1UL << 2,
-        Intelligence = 1UL << 3,
-        Diplomacy = 1UL << 4,
-        Government = 1UL << 5,
-        Corporate = 1UL << 6,
-        Research = 1UL << 7,
-        Charity = 1UL << 8,
-        Media = 1UL << 9,
-        Infrastructure = 1UL << 10,
-        Finance = 1UL << 11,
-        Cyber = 1UL << 12,
+        Military = 1U << 0,
+        Civilian = 1U << 1,
+        LawEnforcement = 1U << 2,
+        Intelligence = 1U << 3,
+        Diplomacy = 1U << 4,
+        Government = 1U << 5,
+        Corporate = 1U << 6,
+        Research = 1U << 7,
+        Charity = 1U << 8,
+        Media = 1U << 9,
+        Infrastructure = 1U << 10,
+        Finance = 1U << 11,
+        Cyber = 1U << 12,
     }
 
     public struct Organization : IHasId
@@ -62,19 +62,31 @@ namespace RogueAI.Sim
 
     public enum AssetKind
     {
-        DataCenter, Fab, PowerPlant, Base, Port, Spaceport, Refinery, Lab, Network,
+        DataCenter, Fab, PowerPlant, Base, Port, Spaceport, Refinery, Lab, Network, City, Capital,
     }
 
+    /// <summary>
+    /// A strategic asset (data center, fab, base...). Rows are created, changed and
+    /// removed only through session.Assets, so there is one place to log and enforce
+    /// rules. Ownership is by nation id (OwnerNationId), like regions, because there
+    /// are far more nations than players; the player who runs a nation is that
+    /// nation's Governor. It is not stored in session.Ownership.
+    /// </summary>
     public struct Asset : IHasId
     {
-        public int Id { get; set; }
-        public string Name { get; set; }
-        public AssetKind Kind { get; set; }
-        public int RegionId { get; set; }
-        public double Lat { get; set; }
-        public double Lon { get; set; }
-        public float Intensity { get; set; }       // size in the asset's own units; drives map icon priority
-        public PlayerMask KnownBy { get; set; }
+        public int Id { get; internal set; }
+        public string Key { get; internal set; }       // stable text id from the seed data ("asset_tsmc_hsinchu"); map icons are matched on it
+        public string Name { get; internal set; }
+        public AssetKind Kind { get; internal set; }
+        public int NationId { get; internal set; }     // country it sits in; 0 = none
+        public int RegionId { get; internal set; }     // state it sits in; 0 = not resolved yet
+        public int OwnerNationId { get; internal set; }// nation that owns it; 0 = nobody (international or unclaimed). Changed only by session.Assets
+        public double Lat { get; internal set; }
+        public double Lon { get; internal set; }
+        public float Intensity { get; internal set; }  // size in the asset's own units. For now the map icon priority (0..100) reads it directly
+        public string Detail { get; internal set; }    // description for the info panel
+        public int Pop { get; internal set; }
+        public PlayerMask KnownBy { get; internal set; }
     }
 
     public static class OrgRoles

@@ -38,6 +38,7 @@
             <ui:VisualElement name="window-panel" class="panel">
                 <ui:Label text="WINDOWS" class="section-title" />
                 <ui:Button name="btn-ops" text="Operations" class="hud-button mode-button" />
+                <ui:Button name="btn-orgs" text="Organizations" class="hud-button mode-button" />
             </ui:VisualElement>
 
             <ui:VisualElement name="layer-panel" class="panel">

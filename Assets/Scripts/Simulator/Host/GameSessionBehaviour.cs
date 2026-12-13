@@ -103,9 +103,9 @@ public class GameSessionBehaviour : MonoBehaviour
         Debug.Log("Random number generator seeded with value: " + seed);
 
         Session = new GameSession(
-            Random,
             new DateTime(startYear, startMonth, startDay, 0, 0, 0, DateTimeKind.Utc),
-            TimeSpan.FromHours(Mathf.Max(tickLengthHours, 0.01f)));
+            TimeSpan.FromHours(Mathf.Max(tickLengthHours, 0.01f)),
+            Random);
         Driver = new SimDriver(Session) { MaxTickMsPerFrame = maxTickMsPerFrame };
         Session.Systems.SystemFailed += (name, e) => Debug.LogError("Sim system '" + name + "' failed: " + e);
 

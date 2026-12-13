@@ -1,0 +1,25 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+
+    <!-- Asset info panel template. Instantiated into PanelLayer by AssetPanelPresenter.
+         Rows are built in code, so adding a line does not touch this file. -->
+
+    <ui:VisualElement name="asset-panel" class="panel country-panel">
+
+        <ui:VisualElement class="cp-header">
+            <ui:VisualElement class="cp-titles">
+                <ui:Label name="ap-title" text="" class="cp-title" />
+                <ui:Label name="ap-subtitle" text="" class="cp-subtitle" />
+            </ui:VisualElement>
+            <ui:Button name="ap-close" text="X" class="icon-button" />
+        </ui:VisualElement>
+
+        <ui:Label name="ap-banner" text="" class="banner hidden" />
+
+        <ui:VisualElement class="tab-body">
+            <ui:VisualElement name="ap-rows" />
+            <ui:Label name="ap-detail" text="" class="ops-desc" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+</ui:UXML>

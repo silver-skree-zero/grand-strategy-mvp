@@ -84,6 +84,7 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\OrgQuery.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\PlayerMask.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventSystem.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\AssetSystem.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Scripts\Simulator\RogueAI.Sim\RogueAI.Sim.asmdef" />

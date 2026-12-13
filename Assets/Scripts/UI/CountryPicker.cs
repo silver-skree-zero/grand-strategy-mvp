@@ -52,7 +52,7 @@ public class CountryPicker : MonoBehaviour
             _isPressed = true;
             _mouseDownPos = Input.mousePosition;
         }
-        else if (Input.GetMouseButtonUp(0) && _isPressed)
+        else if (Input.GetMouseButtonUp(0) && _isPressed && id != 0)
         {
             _isPressed = false;
             if (Vector3.Distance(_mouseDownPos, Input.mousePosition) <= dragThresholdPixels && id >= 0)
