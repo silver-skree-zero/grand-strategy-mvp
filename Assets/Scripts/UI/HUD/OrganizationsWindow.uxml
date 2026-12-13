@@ -35,6 +35,9 @@
 
                 <ui:VisualElement name="org-d-rows" />
 
+                <ui:Label name="org-d-del-title" text="DELEGATION" class="section-title" />
+                <ui:VisualElement name="org-d-del" />
+
                 <ui:Label name="org-d-ops-title" text="OPERATIONS" class="section-title" />
                 <ui:VisualElement name="org-d-ops" />
 

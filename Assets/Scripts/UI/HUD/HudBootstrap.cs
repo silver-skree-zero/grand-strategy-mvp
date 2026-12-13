@@ -19,6 +19,7 @@ public class HudBootstrap : MonoBehaviour
     [SerializeField] private VisualTreeAsset operationsWindowTemplate; // OperationsWindow.uxml
     [SerializeField] private VisualTreeAsset organizationsWindowTemplate; // OperationsWindow.uxml
     [SerializeField] private VisualTreeAsset assetPanelTemplate; 
+    [SerializeField] private VisualTreeAsset inboxWindowTemplate;          // InboxWindow.uxml
     [SerializeField] private List<OrgRoleIcon> orgRoleIcons = new List<OrgRoleIcon>();   // optional art; roles without one get a coloured tile
     [SerializeField] private Simulator simulator;                    // for the speed-button highlight
 
@@ -29,6 +30,7 @@ public class HudBootstrap : MonoBehaviour
     private GameSession _session;
     private ResourceBarPresenter _resources;
     private TimeControlsPresenter _time;
+    private InboxBadgePresenter _inboxBadge;
 
     public bool IsPointerOverUI
     {
@@ -65,6 +67,13 @@ public class HudBootstrap : MonoBehaviour
         var orgsButton = _root.Q<Button>("btn-orgs");
         if (orgsButton != null) orgsButton.clicked += ToggleOrganizations;
 
+        var inboxButton = _root.Q<Button>("btn-inbox");
+        if (inboxButton != null)
+        {
+            inboxButton.clicked += ToggleInbox;
+            _inboxBadge = new InboxBadgePresenter(inboxButton, _session);
+        }
+
         if (simulator != null) _time = new TimeControlsPresenter(_root, simulator);
 
         var v = _session.Viewer;
@@ -82,6 +91,17 @@ public class HudBootstrap : MonoBehaviour
             Debug.Log($"USA governor={usa.Governor} / {_session.GetPlayer(usa.Governor)?.Name}");
     }
 
+    #if UNITY_EDITOR
+    private void Update()
+    {
+        if (_session == null || _session.Viewer == null || !Input.GetKeyDown(KeyCode.F9)) return;
+        var v = _session.Viewer;
+        _session.Notify(v, "alert",     "Test: info",   "A low-key message.", default, false, NotificationSeverity.Info);
+        _session.Notify(v, "operation", "Test: notice", "Something is ready.\nSecond line.", RogueAI.Sim.EntityId.Region(1), false, NotificationSeverity.Notice);
+        _session.Notify(v, "alert",     "Test: urgent", "This should also open an event window.", default, false, NotificationSeverity.Urgent);
+    }
+    #endif
+
     /// <summary>
     /// What is selected on the map right now. Your Country Picker sets it when the
     /// player clicks (EntityId.Region(id), or EntityId.Asset(id) later). The operations
@@ -89,13 +109,56 @@ public class HudBootstrap : MonoBehaviour
     /// </summary>
     public RogueAI.Sim.EntityId SelectedTarget { get; set; }
 
+    // One window at a time: they are centered in the same layer and would sit on top of each other.
+    private static readonly string[] WindowNames = { "ops-window", "org-window", "inbox-window" };
+
     public void ToggleOperations()
-        => OperationsWindowPresenter.Toggle(operationsWindowTemplate, _windowLayer, _session, () => SelectedTarget);
+    {
+        CloseWindowsExcept("ops-window");
+        OperationsWindowPresenter.Toggle(operationsWindowTemplate, _windowLayer, _session, () => SelectedTarget);
+    }
 
     public void ToggleOrganizations()
     {
-        CloseWindow("ops-window");
+        CloseWindowsExcept("org-window");
         OrganizationsWindowPresenter.Toggle(organizationsWindowTemplate, _windowLayer, _session, IconForRole);
+    }
+
+    public void ToggleInbox()
+    {
+        CloseWindowsExcept("inbox-window");
+        InboxWindowPresenter.Toggle(inboxWindowTemplate, _windowLayer, _session, ShowSubject, OpenCategory);
+    }
+
+    private void CloseWindowsExcept(string keep)
+    {
+        foreach (string name in WindowNames)
+        {
+            if (name == keep) continue;
+            var window = _windowLayer.Q<VisualElement>(name);
+            if (window == null) continue;
+            if (window.userData is OperationsWindowPresenter ops) ops.Close();
+            else if (window.userData is OrganizationsWindowPresenter orgs) orgs.Close();
+            else if (window.userData is InboxWindowPresenter inbox) inbox.Close();
+        }
+    }
+
+    // What a message is about: a state, an asset, or an organization.
+    private void ShowSubject(RogueAI.Sim.EntityId subject)
+    {
+        switch (subject.Kind)
+        {
+            case EntityKind.Asset:        ShowAsset(subject.Value); break;
+            case EntityKind.Region:       ShowRegion(subject.Value); break;
+            case EntityKind.Organization: ToggleOrganizations(); break;
+        }
+    }
+
+    // The window a message category belongs to.
+    private void OpenCategory(string kind)
+    {
+        if (kind == "operation") ToggleOperations();
+        else if (kind == "delegation" || kind == "proposal") ToggleOrganizations();
     }
 
     private void CloseWindow(string name)

@@ -56,8 +56,8 @@ public sealed class OrganizationsWindowPresenter
     private readonly Func<OrgRole, Texture2D> _iconFor;
 
     private readonly ScrollView _list;
-    private readonly Label _count, _dName, _dSub, _dNote, _opsTitle;
-    private readonly VisualElement _dIcon, _dRows, _dOps;
+    private readonly Label _count, _dName, _dSub, _dNote, _opsTitle, _delTitle;
+    private readonly VisualElement _dIcon, _dRows, _dOps, _dDel;
     private readonly Button _tabYours, _tabOthers;
     private readonly IVisualElementScheduledItem _poll;
 
@@ -110,6 +110,8 @@ public sealed class OrganizationsWindowPresenter
         _opsTitle = container.Q<Label>("org-d-ops-title");
         _dOps = container.Q<VisualElement>("org-d-ops");
         _dNote = container.Q<Label>("org-d-note");
+        _delTitle = container.Q<Label>("org-d-del-title");
+        _dDel = container.Q<VisualElement>("org-d-del");
 
         container.Q<Button>("org-close").clicked += Close;
         _tabYours.clicked += () => SelectTab(false);
@@ -121,6 +123,9 @@ public sealed class OrganizationsWindowPresenter
         data.Organizations.Removed += OnRowChanged;
         data.Operations.Operations.Added += OnRowChanged;
         data.Operations.Operations.Changed += OnRowChanged;
+        data.Delegation.Settings.Added += OnRowChanged;
+        data.Delegation.Settings.Changed += OnRowChanged;
+        data.Delegation.Settings.Removed += OnRowChanged;
         _session.Ownership.Changed += OnOwnershipChanged;
         _session.ViewerChanged += OnViewerChanged;
 
@@ -142,6 +147,9 @@ public sealed class OrganizationsWindowPresenter
         data.Organizations.Removed -= OnRowChanged;
         data.Operations.Operations.Added -= OnRowChanged;
         data.Operations.Operations.Changed -= OnRowChanged;
+        data.Delegation.Settings.Added -= OnRowChanged;
+        data.Delegation.Settings.Changed -= OnRowChanged;
+        data.Delegation.Settings.Removed -= OnRowChanged;
         _session.Ownership.Changed -= OnOwnershipChanged;
         _session.ViewerChanged -= OnViewerChanged;
     }
@@ -234,6 +242,7 @@ public sealed class OrganizationsWindowPresenter
     {
         _dRows.Clear();
         _dOps.Clear();
+        _dDel.Clear();
 
         if (_selectedId == 0 || !_session.Data.Organizations.TryGet(_selectedId, out Organization org))
         {
@@ -244,6 +253,7 @@ public sealed class OrganizationsWindowPresenter
             _dIcon.style.backgroundColor = new Color(1f, 1f, 1f, 0.07f);
             SetText(_dIcon, "");
             _opsTitle.AddToClassList("hidden");
+            _delTitle.AddToClassList("hidden");
             _dNote.text = "";
             return;
         }
@@ -262,7 +272,74 @@ public sealed class OrganizationsWindowPresenter
         _opsTitle.EnableInClassList("hidden", !yours);
         if (yours) BuildOperations(org);
 
+        _delTitle.EnableInClassList("hidden", !yours);
+        if (yours) BuildDelegation(org);
+
         _dNote.text = yours ? "" : "You can see that it exists. Infiltrating or acquiring it will be possible later.";
+    }
+
+    // ---- Delegation: how much this organization may do without being told ----------------------
+
+    private static readonly float[] RiskSteps = { 0.3f, 0.5f, 0.7f };
+    private static readonly string[] RiskNames = { "Low", "Medium", "High" };
+
+    private void BuildDelegation(Organization org)
+    {
+        DelegationSetting setting = default;
+        bool configured = _session.Data.Delegation.Settings.TryGet(org.Id, out setting);
+        DelegationLevel level = configured ? setting.Level : DelegationLevel.Off;
+        OperationTier maxTier = configured ? setting.MaxAutoTier : OperationTier.Minor;
+        float risk = configured ? setting.RiskTolerance : 0.5f;
+        int orgId = org.Id;
+
+        var bar = new VisualElement();
+        bar.AddToClassList("tab-bar");
+        AddLevelButton(bar, "Off", DelegationLevel.Off, level, orgId, maxTier, risk);
+        AddLevelButton(bar, "Ask", DelegationLevel.Ask, level, orgId, maxTier, risk);
+        AddLevelButton(bar, "Auto", DelegationLevel.Auto, level, orgId, maxTier, risk);
+        _dDel.Add(bar);
+
+        if (level == DelegationLevel.Auto)
+        {
+            int step = 0;
+            for (int i = 0; i < RiskSteps.Length; i++) if (Mathf.Abs(RiskSteps[i] - risk) < 0.01f) step = i;
+
+            AddCycleRow("Starts on its own", maxTier.ToString() + " operations",
+                () => Send(orgId, DelegationLevel.Auto, maxTier == OperationTier.Minor ? OperationTier.Major : OperationTier.Minor, risk));
+            AddCycleRow("Risk it will accept", RiskNames[step],
+                () => Send(orgId, DelegationLevel.Auto, maxTier, RiskSteps[(step + 1) % RiskSteps.Length]));
+        }
+
+        var note = new Label(level == DelegationLevel.Off ? "It does only what you order."
+                           : level == DelegationLevel.Ask ? "It will suggest operations in your inbox and wait for your answer."
+                           : "It starts low-risk operations itself and asks about the rest.");
+        note.AddToClassList("ops-desc");
+        _dDel.Add(note);
+    }
+
+    private void AddLevelButton(VisualElement bar, string text, DelegationLevel value, DelegationLevel current, int orgId, OperationTier tier, float risk)
+    {
+        var button = new Button(() => Send(orgId, value, tier, risk)) { text = text };
+        button.AddToClassList("tab");
+        button.EnableInClassList("active", value == current);
+        bar.Add(button);
+    }
+
+    private void AddCycleRow(string label, string value, Action onClick)
+    {
+        var row = new VisualElement();
+        row.AddToClassList("row");
+        var l = new Label(label); l.AddToClassList("row-label");
+        var b = new Button(onClick) { text = value };
+        b.AddToClassList("hud-button");
+        row.Add(l); row.Add(b);
+        _dDel.Add(row);
+    }
+
+    private void Send(int orgId, DelegationLevel level, OperationTier tier, float risk)
+    {
+        if (_viewer?.Controller is HumanController human)
+            human.Submit(new SetDelegationCommand { OrgId = orgId, Level = level, MaxAutoTier = tier, RiskTolerance = risk });
     }
 
     private void BuildOperations(Organization org)

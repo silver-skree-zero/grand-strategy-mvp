@@ -118,6 +118,8 @@ namespace RogueAI.Sim
                 {
                     if (n.Id != cmd.NotificationId) continue;
                     n.Resolved = true;
+                    n.Read = true;
+                    session.RaiseInboxChanged(player);
                     return CommandResult.Success;
                 }
                 return CommandResult.Fail("No such notification");

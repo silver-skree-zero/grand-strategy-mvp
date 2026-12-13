@@ -9,6 +9,12 @@ namespace RogueAI.Sim
         public int Id { get; internal set; }
         public string TemplateId { get; internal set; }
         public DateTime FiredUtc { get; internal set; }
+        /// <summary>What to show. For a loaded event this is its template; for a notice made on the spot it is a private copy that is not kept in the catalog. Show this one: it works for both.</summary>
+        public EventDefinition Definition { get; internal set; }
+        /// <summary>The player it is for. PlayerId.None = everyone (global events).</summary>
+        public PlayerId Target { get; internal set; }
+        /// <summary>Made on the spot for a notification (not a loaded template); its template is dropped when it is answered.</summary>
+        public bool Runtime { get; internal set; }
     }
 
     /// <summary>
@@ -65,13 +71,31 @@ namespace RogueAI.Sim
 
         public bool HasFired(string id) => id != null && _fired.Contains(id);
 
-        internal EventInstance Enqueue(EventDefinition definition, DateTime nowUtc)
+        /// <summary>The most unanswered notices kept per player. Past it the oldest are dropped (the inbox still has them).</summary>
+        public const int MaxPendingNoticesPerPlayer = 50;
+
+        internal EventInstance Enqueue(EventDefinition definition, DateTime nowUtc, PlayerId target = default, bool runtime = false)
         {
             if (definition.fireOnlyOnce) _fired.Add(definition.id);
-            var instance = new EventInstance { Id = _nextInstanceId++, TemplateId = definition.id, FiredUtc = nowUtc };
+            var instance = new EventInstance { Id = _nextInstanceId++, TemplateId = definition.id, FiredUtc = nowUtc, Target = target, Runtime = runtime, Definition = definition };
+            if (runtime) TrimNotices(target);
             _pending.Add(instance);
             InstanceQueued?.Invoke(instance);
             return instance;
+        }
+
+        // Keeps unanswered notices bounded: a flood of urgent messages cannot grow the queue without limit.
+        private void TrimNotices(PlayerId target)
+        {
+            int count = 0;
+            for (int i = 0; i < _pending.Count; i++)
+                if (_pending[i].Runtime && _pending[i].Target == target) count++;
+
+            for (int i = 0; i < _pending.Count && count >= MaxPendingNoticesPerPlayer;)
+            {
+                if (_pending[i].Runtime && _pending[i].Target == target) { _pending.RemoveAt(i); count--; }
+                else i++;
+            }
         }
 
         internal bool Resolve(int instanceId)

@@ -32,6 +32,27 @@ namespace RogueAI.Sim
             return true;
         }
 
+        /// <summary>
+        /// Raises an event window for an urgent notification, for that player only. The
+        /// notification stays in the inbox either way. The window shows the title and body and is
+        /// answered like any event (ResolveEventCommand). Nothing is added to the template catalog: the
+        /// instance carries its own definition, so notices cost memory only while they are waiting.
+        /// </summary>
+        public static EventInstance FireNotice(GameSession session, Player target, GameNotification notification)
+        {
+            var catalog = session.Data.Events;
+            var definition = new EventDefinition
+            {
+                id = "notice:" + notification.Id,
+                title = notification.Title,
+                description = notification.Body,
+                scope = EventScope.Local,
+                triggerType = "Triggered",
+                fireOnlyOnce = false,
+            };
+            return catalog.Enqueue(definition, session.Clock.SimTimeUtc, target.Id, runtime: true);
+        }
+
         private static void Evaluate(GameSession session)
         {
             var catalog = session.Data.Events;

@@ -61,6 +61,7 @@
     <Compile Include="Assets\Scripts\Simulator\RegionDictionary.cs" />
     <Compile Include="Assets\Scripts\Maps\StateOwnershipRenderer.cs" />
     <Compile Include="Assets\Scripts\Earth\RotationController.cs" />
+    <Compile Include="Assets\Scripts\UI\HUD\InboxWindowPresenter.cs" />
     <Compile Include="Assets\Scripts\Simulator\Host\AssetDataLoader.cs" />
     <Compile Include="Assets\TutorialInfo\Readme.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\CountryPanelPresenter.cs" />
@@ -71,6 +72,7 @@
     <Compile Include="Assets\Scripts\Simulator\Host\GameDataLoader.cs" />
     <Compile Include="Assets\Scripts\UI\EventWindowController.cs" />
     <Compile Include="Assets\Scripts\Simulator\Host\GameSessionBehaviour.cs" />
+    <Compile Include="Assets\Scripts\Simulator\Host\BehaviorDataLoader.cs" />
     <Compile Include="Assets\Scripts\Simulator\Host\OperationDataLoader.cs" />
     <Compile Include="Assets\Scripts\Maps\PoliticalMaps.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\HudBootstrap.cs" />
@@ -113,6 +115,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SpaceWarp.shader" />
     <None Include="Assets\Scripts\UI\HUD\OperationsWindow.uxml" />
+    <None Include="Assets\Scripts\UI\HUD\InboxWindow.uxml" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\Materials\CountryOverlayHighlight.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD SpaceWarp.shader" />

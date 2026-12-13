@@ -48,6 +48,7 @@ namespace RogueAI.Sim
 
         public event Action<Player, GameNotification> NotificationPosted;
         public event Action<Player> PlayerAdded;
+        public event Action<Player> InboxChanged;
 
         /// <summary>Raised at the end of every tick, after all systems ran. The safe moment for the UI to refresh.</summary>
         public event Action<int> TickCompleted;
@@ -69,6 +70,8 @@ namespace RogueAI.Sim
 
             Random = random ?? new SimRandom();
             Assets = new AssetSystem(this);
+            InboxSystem.Register(this);
+            DelegationSystem.Register(this);
         }
 
         // ---- Players ---------------------------------------------------------
@@ -157,19 +160,24 @@ namespace RogueAI.Sim
 
         /// <summary>Adds to the player's inbox and tells whoever is controlling them.</summary>
         public GameNotification Notify(Player player, string kind, string title, string body,
-                                       EntityId subject = default, bool requiresResponse = false)
+                                       EntityId subject = default, bool requiresResponse = false,
+                                       NotificationSeverity severity = NotificationSeverity.Notice, int reference = 0)
         {
             var n = new GameNotification
             {
                 Id = _nextNotificationId++, Tick = Tick, Kind = kind, Title = title, Body = body,
-                Subject = subject, RequiresResponse = requiresResponse,
+                Subject = subject, RequiresResponse = requiresResponse, Severity = severity, Reference = reference,
             };
             player.AddNotification(n);
             player.Controller?.OnNotification(n);
             NotificationPosted?.Invoke(player, n);
+            InboxChanged?.Invoke(player);
+            // Only a human can answer a window. An AI controller already got OnNotification above.
+            if (severity == NotificationSeverity.Urgent && player.Controller is HumanController) EventSystem.FireNotice(this, player, n);
             return n;
         }
 
+        internal void RaiseInboxChanged(Player player) => InboxChanged?.Invoke(player);
         // ---- Time ------------------------------------------------------------
 
         /// <summary>Runs one simulation tick. Call only from SimDriver.</summary>

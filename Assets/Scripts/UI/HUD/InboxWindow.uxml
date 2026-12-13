@@ -1,0 +1,44 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements">
+    <ui:Style src="Hud.uss" />
+
+    <!-- Inbox window template. Instantiated into WindowLayer by InboxWindowPresenter.
+         Rows are built in code. -->
+
+    <ui:VisualElement name="inbox-window" class="panel inbox-window">
+
+        <ui:VisualElement class="cp-header">
+            <ui:Label name="inbox-title" text="Inbox" class="cp-title" />
+            <ui:Button name="inbox-close" text="X" class="icon-button" />
+        </ui:VisualElement>
+
+        <ui:VisualElement class="ops-body">
+
+            <!-- List -->
+            <ui:VisualElement class="ops-pane inbox-list-pane">
+                <ui:VisualElement class="tab-bar">
+                    <ui:Button name="inbox-tab-unread" text="Unread" class="tab active" />
+                    <ui:Button name="inbox-tab-all"    text="All"    class="tab" />
+                </ui:VisualElement>
+                <ui:Label name="inbox-count" text="" class="section-title" />
+                <ui:ScrollView name="inbox-list" class="ops-scroll" />
+                <ui:Button name="inbox-read-all" text="Mark all read" class="hud-button ops-new" />
+            </ui:VisualElement>
+
+            <!-- Selected message -->
+            <ui:VisualElement class="ops-pane ops-detail inbox-detail">
+                <ui:Label name="inbox-d-title" text="" class="cp-title" />
+                <ui:Label name="inbox-d-sub" text="" class="cp-subtitle" />
+                <ui:Label name="inbox-d-body" text="" class="ops-desc" />
+                <ui:VisualElement class="panel-row ops-buttons">
+                    <ui:Button name="inbox-show" text="Show" class="hud-button" />
+                    <ui:Button name="inbox-open" text="Open" class="hud-button" />
+                </ui:VisualElement>
+                <ui:VisualElement class="panel-row ops-buttons">
+                    <ui:Button name="inbox-approve" text="Approve" class="hud-button" />
+                    <ui:Button name="inbox-decline" text="Decline" class="hud-button" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

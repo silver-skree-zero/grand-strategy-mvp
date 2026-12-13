@@ -50,7 +50,54 @@ namespace RogueAI.Sim
         internal void RemoveOwned(EntityId e) => _owned.Remove(e);
         internal void AddControlled(EntityId e) => _controlled.Add(e);
         internal void RemoveControlled(EntityId e) => _controlled.Remove(e);
-        internal void AddNotification(GameNotification n) => _inbox.Add(n);
+        // ---- Inbox ------------------------------------------------------------
+
+        /// <summary>The most messages kept. Past it, the oldest read ones that need no answer are dropped.</summary>
+        public const int InboxCap = 1000;
+
+        internal void AddNotification(GameNotification n)
+        {
+            _inbox.Add(n);
+            if (_inbox.Count > InboxCap) TrimInbox();
+        }
+
+        public int UnreadCount
+        {
+            get
+            {
+                int count = 0;
+                for (int i = 0; i < _inbox.Count; i++) if (!_inbox[i].Read) count++;
+                return count;
+            }
+        }
+
+        /// <summary>Marks messages read (all of them, or the ones whose ids are listed). Returns how many changed.</summary>
+        internal int MarkRead(int[] ids, bool all)
+        {
+            int changed = 0;
+            for (int i = 0; i < _inbox.Count; i++)
+            {
+                GameNotification n = _inbox[i];
+                if (n.Read) continue;
+                if (!all && (ids == null || System.Array.IndexOf(ids, n.Id) < 0)) continue;
+                n.Read = true;
+                changed++;
+            }
+            return changed;
+        }
+
+        private void TrimInbox()
+        {
+            int excess = _inbox.Count - InboxCap;
+            for (int i = 0; i < _inbox.Count && excess > 0;)
+            {
+                GameNotification n = _inbox[i];
+                bool keep = !n.Read || (n.RequiresResponse && !n.Resolved);
+                if (keep) { i++; continue; }
+                _inbox.RemoveAt(i);
+                excess--;
+            }
+        }
 
         public override string ToString() => Name + " (" + Faction + ")";
     }

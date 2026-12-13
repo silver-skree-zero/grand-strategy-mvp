@@ -22,6 +22,7 @@ public class GameDataLoader : MonoBehaviour
     [SerializeField] private TextAsset countryIdLookupJson;
     [SerializeField] private TextAsset operationsJson;
     [SerializeField] private TextAsset assetsJson;
+    [SerializeField] private TextAsset behaviorsJson;
     [SerializeField] private string eventFileName = "events.json";
     [SerializeField] private List<Assignment> governors = new List<Assignment> { new Assignment() };
 
@@ -48,6 +49,7 @@ public class GameDataLoader : MonoBehaviour
         public List<string> roles;
         public string subdomain;
         public bool? known_to_all;       // default true
+        public string behavior;
     }
 
     private class StateInfo
@@ -87,6 +89,8 @@ public class GameDataLoader : MonoBehaviour
             });
         }        
 
+        BehaviorDataLoader.Load(session, behaviorsJson.text);
+
         var file = JsonConvert.DeserializeObject<DataFile>(organizationsJson.text);
         if (file == null) return;
 
@@ -118,6 +122,7 @@ public class GameDataLoader : MonoBehaviour
                     Id = row.id, Name = row.name, HomeNationId = nationId, Roles = roles,
                     Subdomain = row.subdomain,
                     KnownBy = (row.known_to_all ?? true) ? PlayerMask.Everyone : PlayerMask.Empty,
+                    Behavior = row.behavior
                 });
 
                 // Starts owned by the player who governs its home nation, if any.

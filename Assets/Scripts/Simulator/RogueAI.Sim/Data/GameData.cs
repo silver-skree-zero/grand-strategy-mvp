@@ -12,14 +12,14 @@ namespace RogueAI.Sim
         public Table<Region> Regions { get; } = new Table<Region>();
         public Table<Organization> Organizations { get; } = new Table<Organization>();
         public Table<Asset> Assets { get; } = new Table<Asset>();
-
         public EventCatalog Events { get; } = new EventCatalog();
         public OperationData Operations { get; } = new OperationData();
         public Stockpiles Stockpiles { get; } = new Stockpiles();
+        public DelegationData Delegation { get; } = new DelegationData();
+        /// <summary>One row per region currently held by someone other than its owner. Written only by session.Territory.</summary>
+        public Table<Occupation> Occupations { get; } = new Table<Occupation>();
 
         private readonly OwnershipRegistry _ownership;
-
-        public Table<Occupation> Occupations { get; } = new Table<Occupation>();
 
         internal GameData(OwnershipRegistry ownership) { _ownership = ownership; }
 

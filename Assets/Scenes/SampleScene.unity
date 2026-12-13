@@ -1659,6 +1659,7 @@ MonoBehaviour:
   operationsWindowTemplate: {fileID: 9197481963319205126, guid: 7a450cd2a078fb74dbc67ae66373851b, type: 3}
   organizationsWindowTemplate: {fileID: 9197481963319205126, guid: 4d46f7662325ebd49bca6f712260d498, type: 3}
   assetPanelTemplate: {fileID: 9197481963319205126, guid: bf9d432a257d6ef4d96f32d3d31feb5b, type: 3}
+  inboxWindowTemplate: {fileID: 9197481963319205126, guid: caf5207ab464df6468c5f49dd69fd029, type: 3}
   orgRoleIcons: []
   simulator: {fileID: 2044672443}
 --- !u!1 &1679354256

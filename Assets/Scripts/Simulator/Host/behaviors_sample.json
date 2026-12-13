@@ -1,0 +1,7 @@
+{
+  "behaviors": [
+    { "key": "cautious",   "name": "Cautious",   "reviewMeanDays": 8, "maxActiveOperations": 1, "maxOpenProposals": 1 },
+    { "key": "methodical", "name": "Methodical", "reviewMeanDays": 4, "maxActiveOperations": 2 },
+    { "key": "aggressive", "name": "Aggressive", "reviewMeanDays": 2, "maxActiveOperations": 4, "maxOpenProposals": 3 }
+  ]
+}

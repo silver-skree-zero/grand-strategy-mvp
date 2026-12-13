@@ -58,6 +58,7 @@ namespace RogueAI.Sim
         public OrgRole Roles { get; set; }
         public string Subdomain { get; set; }      // narrows the roles (e.g. "foreign relations"); unused for now
         public PlayerMask KnownBy { get; set; }    // who knows this organization exists
+        public string Behavior { get; set; }
     }
 
     public enum AssetKind

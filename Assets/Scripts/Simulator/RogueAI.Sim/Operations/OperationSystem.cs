@@ -119,7 +119,9 @@ namespace RogueAI.Sim
             ops.Requests.Add(request);
             ops.PendingRequests.Add(request.Id);
 
-            if (origin == OperationOrigin.Player && requesterOrgId == 0) Accept(session, request.Id);
+            // Immediate: your own order to your own organization, or an organization acting for itself. Anything else waits for the executor.
+            if ((origin == OperationOrigin.Player && requesterOrgId == 0) || (origin == OperationOrigin.SelfInitiated && requesterOrgId == executorOrgId))
+                Accept(session, request.Id);
             return true;
         }
 
@@ -236,7 +238,9 @@ namespace RogueAI.Sim
                 o.ResolvedTick = tick;
             });
 
-            Tell(session, op.Issuer, "Operation " + (success ? "succeeded" : "failed"), template.Name);
+            // A failed major or strategic operation is urgent; everything else waits in the inbox.
+            Tell(session, op.Issuer, "Operation " + (success ? "succeeded" : "failed"), template.Name,
+                 success || template.Tier < OperationTier.Major ? NotificationSeverity.Notice : NotificationSeverity.Urgent, op.Target);
             data.RaiseResolved(data.Operations.Get(op.Id));
         }
 
@@ -271,7 +275,7 @@ namespace RogueAI.Sim
             if (session.Tick >= request.ExpiresTick)
             {
                 SetStatus(requests, request.Id, RequestStatus.Expired);
-                Tell(session, request.Issuer, "Request expired", template.Name);
+                Tell(session, request.Issuer, "Request expired", template.Name, NotificationSeverity.Info);
                 return;
             }
 
@@ -282,7 +286,7 @@ namespace RogueAI.Sim
                     break;
                 case RequestDecision.Decline:
                     SetStatus(requests, request.Id, RequestStatus.Declined);
-                    Tell(session, request.Issuer, "Request declined", template.Name + ": " + reason);
+                    Tell(session, request.Issuer, "Request declined", template.Name + ": " + reason, NotificationSeverity.Info, request.Target);
                     break;
             }
         }
@@ -396,9 +400,10 @@ namespace RogueAI.Sim
             if (o.State == OperationState.Executing && stateBefore == OperationState.Preparing) data.Executing.Add(o.Id);
 
             if (o.Stall != before && o.Stall != StallReason.None)
-                Tell(session, o.Issuer, "Operation stalled", template.Name + (o.Stall == StallReason.Resources ? ": waiting for resources" : ": waiting for a free slot"));
+                Tell(session, o.Issuer, "Operation stalled", template.Name + (o.Stall == StallReason.Resources ? ": waiting for resources" : ": waiting for a free slot"),
+                    NotificationSeverity.Info, o.Target);
             if (stateBefore == OperationState.Preparing && o.State == OperationState.Ready)
-                Tell(session, o.Issuer, "Operation ready", template.Name);
+                Tell(session, o.Issuer, "Operation ready", template.Name, NotificationSeverity.Notice, o.Target);
         }
 
         // ---- Helpers ----------------------------------------------------------------------
@@ -409,10 +414,11 @@ namespace RogueAI.Sim
         private static void SetStatus(Table<OperationRequest> requests, int id, RequestStatus status)
             => requests.Modify(id, (ref OperationRequest r) => { r.Status = status; });
 
-        private static void Tell(GameSession session, PlayerId id, string title, string body)
+        private static void Tell(GameSession session, PlayerId id, string title, string body,
+                                 NotificationSeverity severity = NotificationSeverity.Notice, EntityId subject = default)
         {
             Player player = id.IsValid ? session.GetPlayer(id) : null;
-            if (player != null) session.Notify(player, "operation", title, body);
+            if (player != null) session.Notify(player, "operation", title, body, subject, false, severity);
         }
     }
 }

@@ -218,3 +218,19 @@
 .org-icon-large { width: 48px; height: 48px; font-size: 16px; border-radius: 7px; }
 .list-item .item-text { flex-grow: 1; }
 .list-item.org-item { justify-content: flex-start; }
+
+/* ---- Inbox window ---------------------------------------------------------- */
+
+.inbox-window { width: 720px; height: 430px; flex-direction: column; margin-bottom: 0; overflow: hidden; }
+.inbox-list-pane { width: 330px; flex-shrink: 0; }
+.inbox-detail { flex-grow: 1; width: auto; }
+
+.msg-item { flex-direction: row; justify-content: flex-start; border-left-width: 3px; border-left-color: rgba(0, 0, 0, 0); }
+.msg-item.sev-notice { border-left-color: var(--accent); }
+.msg-item.sev-urgent { border-left-color: rgb(230, 110, 110); }
+.msg-dot  { width: 10px; color: var(--accent); font-size: 10px; -unity-text-align: middle-center; margin-right: 4px; }
+.msg-title { color: var(--fg); white-space: normal; }
+.msg-item.unread .msg-title { -unity-font-style: bold; color: white; }
+.msg-item.read .msg-dot { color: rgba(0, 0, 0, 0); }
+
+.hud-button.alert { color: var(--warn); }
