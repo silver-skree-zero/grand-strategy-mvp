@@ -1849,6 +1849,7 @@ MonoBehaviour:
   countryIdLookupJson: {fileID: 4900000, guid: 8be9dbfdc15462b4bb9cfc396c266790, type: 3}
   operationsJson: {fileID: 4900000, guid: 9ce7a44b1a139a049b647c26f1c0ef6b, type: 3}
   assetsJson: {fileID: 4900000, guid: d1ac9fd0b6012994383320e4c3bae990, type: 3}
+  behaviorsJson: {fileID: 4900000, guid: 1598d158023bf964787bcadf0cc813ce, type: 3}
   eventFileName: events.json
   governors:
   - nationIso3: USA

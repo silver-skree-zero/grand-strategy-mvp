@@ -8,16 +8,16 @@
     { "id": 5, "iso3": "TWN", "name": "Taiwan" }
   ],
   "organizations": [
-    { "id": 1,  "name": "Central Intelligence Agency",       "nation": "USA", "roles": ["government", "intelligence"], "behavior": "cautious" },
-    { "id": 2,  "name": "National Security Agency",          "nation": "USA", "roles": ["government", "intelligence", "cyber"], "behavior": "cautious" },
-    { "id": 3,  "name": "Federal Bureau of Investigation",   "nation": "USA", "roles": ["government", "lawenforcement", "civilian"], "behavior": "cautious" },
-    { "id": 4,  "name": "US Cyber Command",                  "nation": "USA", "roles": ["government", "military", "cyber"], "behavior": "cautious" },
-    { "id": 5,  "name": "Ministry of State Security",        "nation": "CHN", "roles": ["government", "intelligence"], "behavior": "cautious" },
-    { "id": 6,  "name": "Ministry of Public Security",       "nation": "CHN", "roles": ["government", "lawenforcement", "civilian"], "behavior": "cautious" },
-    { "id": 7,  "name": "Secret Intelligence Service",       "nation": "GBR", "roles": ["government", "intelligence"], "behavior": "cautious" },
-    { "id": 8,  "name": "GCHQ",                              "nation": "GBR", "roles": ["government", "intelligence", "cyber"], "behavior": "cautious" },
-    { "id": 9,  "name": "Foreign Intelligence Service",      "nation": "RUS", "roles": ["government", "intelligence"], "behavior": "cautious" },
-    { "id": 10, "name": "TSMC",                              "nation": "TWN", "roles": ["corporate", "civilian", "research"], "behavior": "cautious" },
-    { "id": 11, "name": "International Red Cross",           "nation": "",    "roles": ["charity", "civilian"], "behavior": "cautious" }
+    { "id": 1,  "name": "Central Intelligence Agency",       "nation": "USA", "roles": ["government", "intelligence"], "behavior": "aggressive" },
+    { "id": 2,  "name": "National Security Agency",          "nation": "USA", "roles": ["government", "intelligence", "cyber"], "behavior": "aggressive" },
+    { "id": 3,  "name": "Federal Bureau of Investigation",   "nation": "USA", "roles": ["government", "lawenforcement", "civilian"], "behavior": "aggressive" },
+    { "id": 4,  "name": "US Cyber Command",                  "nation": "USA", "roles": ["government", "military", "cyber"], "behavior": "aggressive" },
+    { "id": 5,  "name": "Ministry of State Security",        "nation": "CHN", "roles": ["government", "intelligence"], "behavior": "aggressive" },
+    { "id": 6,  "name": "Ministry of Public Security",       "nation": "CHN", "roles": ["government", "lawenforcement", "civilian"], "behavior": "aggressive" },
+    { "id": 7,  "name": "Secret Intelligence Service",       "nation": "GBR", "roles": ["government", "intelligence"], "behavior": "aggressive" },
+    { "id": 8,  "name": "GCHQ",                              "nation": "GBR", "roles": ["government", "intelligence", "cyber"], "behavior": "aggressive" },
+    { "id": 9,  "name": "Foreign Intelligence Service",      "nation": "RUS", "roles": ["government", "intelligence"], "behavior": "aggressive" },
+    { "id": 10, "name": "TSMC",                              "nation": "TWN", "roles": ["corporate", "civilian", "research"], "behavior": "aggressive" },
+    { "id": 11, "name": "International Red Cross",           "nation": "",    "roles": ["charity", "civilian"], "behavior": "aggressive" }
   ]
 }
