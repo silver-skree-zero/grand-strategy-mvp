@@ -62,7 +62,16 @@ public sealed class ResourceBarPresenter
     {
         _dirty = false;
         foreach (var (id, label) in _items)
-            label.text = _bound == null ? "-" : Compact(_bound.Resources.Get(id));
+            label.text = _bound == null ? "-" : Describe(id);
+    }
+
+    // A capacity (compute) reads "free / total"; everything else is just its amount.
+    private string Describe(string id)
+    {
+        float amount = _bound.Resources.Get(id);
+        if (_session.Data.Economy.Resources.TryGet(id, out Resource resource) && resource.Kind == ResourceKind.Capacity)
+            return Compact(amount) + " / " + Compact(_bound.Resources.Get(resource.CapacityKey));
+        return Compact(amount);
     }
 
     /// <summary>1,234 -> 1.23K, 5,600,000 -> 5.6M.</summary>

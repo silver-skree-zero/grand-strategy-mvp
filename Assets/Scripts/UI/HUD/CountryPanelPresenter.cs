@@ -164,7 +164,11 @@ public sealed class CountryPanelPresenter
         _stateRows.Clear();
         AddRow(_stateRows, "Owner", NationName(region.NationId));
         AddRow(_stateRows, "Controller", NationName(region.ControllerNationId));
-        foreach (var stat in Stats) AddRow(_stateRows, stat.Label, Format(stat.Get(region)));
+        foreach (var stat in Stats) 
+            if(stat.Label.Equals("Productivity"))
+                AddRow(_stateRows, stat.Label, "$"+Format(stat.Get(region))+" million");
+            else
+                AddRow(_stateRows, stat.Label, Format(stat.Get(region)));
     }
 
     private void RefreshNation(int nationId)
@@ -205,7 +209,11 @@ public sealed class CountryPanelPresenter
         var heading = new Label("TOTALS");
         heading.AddToClassList("section-title");
         _nationRows.Add(heading);
-        for (int k = 0; k < Stats.Length; k++) AddRow(_nationRows, Stats[k].Label, Format(totals[k]));
+        for (int k = 0; k < Stats.Length; k++)
+            if(Stats[k].Label.Equals("Productivity"))
+                AddRow(_nationRows, Stats[k].Label, "$"+Format(totals[k])+" million");
+            else
+                AddRow(_nationRows, Stats[k].Label, Format(totals[k]));
     }
 
     private string NationName(int nationId)

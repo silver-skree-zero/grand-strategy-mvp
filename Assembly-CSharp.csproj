@@ -78,6 +78,7 @@
     <Compile Include="Assets\Scripts\UI\HUD\HudBootstrap.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\AssetPanelPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\OrganizationsWindowPresenter.cs" />
+    <Compile Include="Assets\Scripts\Simulator\Host\EconomyDataLoader.cs" />
     <Compile Include="Assets\Scripts\UI\MapIconInfoPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\MapIconLayer.cs" />
     <Compile Include="Assets\Scripts\UI\PoliticalMapController.cs" />

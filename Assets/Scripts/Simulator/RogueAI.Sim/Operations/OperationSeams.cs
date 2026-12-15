@@ -92,6 +92,9 @@ namespace RogueAI.Sim
     {
         private readonly Dictionary<int, StatBlock> _nations = new Dictionary<int, StatBlock>();
 
+        /// <summary>Read-only lookup: false (and nothing created) if the nation has no stockpile yet.</summary>
+        public bool TryGetNation(int nationId, out StatBlock stock) => _nations.TryGetValue(nationId, out stock);
+
         public StatBlock ForNation(int nationId)
         {
             if (!_nations.TryGetValue(nationId, out StatBlock stock)) _nations[nationId] = stock = new StatBlock();

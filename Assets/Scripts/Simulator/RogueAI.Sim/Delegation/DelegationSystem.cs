@@ -120,13 +120,23 @@ namespace RogueAI.Sim
 
             PlayerId ownerId = session.Ownership.GetOwner(EntityId.Organization(orgId));
             Player owner = ownerId.IsValid ? session.GetPlayer(ownerId) : null;
-            if (owner == null) return;                                                   // nobody to answer to
+            var log = session.Data.Operations.Log;
+            if (owner == null) { if (log != null) log("[Delegation] " + org.Name + ": no owner"); return; }   // nobody to answer to
 
             // How much: busy organizations do not look for more.
-            if (ActiveOperations(session, orgId) >= data.LimitsFor(org).MaxActiveOperations(session, org)) return;
+            int active = ActiveOperations(session, orgId);
+            if (active >= data.LimitsFor(org).MaxActiveOperations(session, org))
+            {
+                if (log != null) log("[Delegation] " + org.Name + ": busy (" + active + " active)");
+                return;
+            }
 
             // What, then whether.
-            if (!data.HeuristicFor(org).TryPropose(session, org, owner, setting, out ProposedOperation proposal)) return;
+            if (!data.HeuristicFor(org).TryPropose(session, org, owner, setting, out ProposedOperation proposal))
+            {
+                if (log != null) log("[Delegation] " + org.Name + ": nothing to suggest (roles " + org.Roles + ")");
+                return;
+            }
             float risk = DelegationRisk.Of(proposal.Template);
 
             switch (data.PolicyFor(org).Decide(session, org, owner, setting, proposal, risk))
@@ -137,6 +147,7 @@ namespace RogueAI.Sim
                 case DelegationDecision.Propose:
                     if (DelegationActions.OpenProposals(data, orgId) < data.LimitsFor(org).MaxOpenProposals(session, org))
                         DelegationActions.Propose(session, org, owner, proposal, risk);
+                    else if (log != null) log("[Delegation] " + org.Name + ": too many open proposals");
                     break;
             }
         }

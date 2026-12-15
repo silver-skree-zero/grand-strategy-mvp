@@ -59,7 +59,7 @@ public class HudBootstrap : MonoBehaviour
         }
 
         _resources = new ResourceBarPresenter(_root.Q<VisualElement>("ResourceBar"), _session,
-            (StatIds.Money, "Money"), (StatIds.Compute, "Compute"));
+            (StatIds.Money, "Money"), (StatIds.Compute, "Compute"), (StatIds.Personnel, "Personnel"), (StatIds.Equipment, "Equipment"));
 
         var opsButton = _root.Q<Button>("btn-ops");
         if (opsButton != null) opsButton.clicked += ToggleOperations;

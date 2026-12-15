@@ -9,8 +9,8 @@
       "tier": "Minor",
       "targetKind": "Region",
       "milestones": [
-        { "days": 2, "cost": [ { "id": "personnel", "amount": 5, "returns": true }, { "id": "materiel", "amount": 1 } ] },
-        { "days": 3, "cost": [ { "id": "personnel", "amount": 5, "returns": true } ] }
+        { "days": 2, "cost": [ { "id": "personnel", "amount": 5000, "returns": true }, { "id": "equipment", "amount": 1 }, { "id": "money", "amount": 10 }, { "id": "compute", "amount": 2, "returns": true } ] },
+        { "days": 3, "cost": [ { "id": "personnel", "amount": 500, "returns": true } ] }
       ],
       "baseSuccess": 0.75,
       "noise": 0.2,
@@ -25,9 +25,9 @@
       "tier": "Major",
       "targetKind": "Asset",
       "milestones": [
-        { "days": 5, "cost": [ { "id": "personnel", "amount": 15, "returns": true }, { "id": "materiel", "amount": 5 } ] },
-        { "days": 7, "cost": [ { "id": "personnel", "amount": 15, "returns": true }, { "id": "materiel", "amount": 5 } ] },
-        { "days": 5, "cost": [ { "id": "personnel", "amount": 10, "returns": true } ] }
+        { "days": 5, "cost": [ { "id": "personnel", "amount": 150, "returns": true }, { "id": "equipment", "amount": 5 }, { "id": "money", "amount": 40 }, { "id": "compute", "amount": 10, "returns": true } ] },
+        { "days": 7, "cost": [ { "id": "personnel", "amount": 150, "returns": true }, { "id": "equipment", "amount": 5 } ] },
+        { "days": 5, "cost": [ { "id": "personnel", "amount": 1000, "returns": true } ] }
       ],
       "baseSuccess": 0.5,
       "noise": 0.45,
@@ -42,8 +42,8 @@
       "tier": "Minor",
       "targetKind": "Region",
       "milestones": [
-        { "days": 3, "cost": [ { "id": "personnel", "amount": 8, "returns": true } ] },
-        { "days": 4, "cost": [ { "id": "personnel", "amount": 8, "returns": true }, { "id": "materiel", "amount": 2 } ] }
+        { "days": 3, "cost": [ { "id": "personnel", "amount": 800, "returns": true }, { "id": "money", "amount": 5 } ] },
+        { "days": 4, "cost": [ { "id": "personnel", "amount": 8000, "returns": true }, { "id": "equipment", "amount": 2 } ] }
       ],
       "baseSuccess": 0.65,
       "noise": 0.3,

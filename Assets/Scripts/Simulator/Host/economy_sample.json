@@ -1,0 +1,9 @@
+{
+  "_note": "SAMPLE. 'scope': Player = the player's own pool, Nation = the national stockpile. 'kind': Stock fills over time and is spent; Capacity is a size that operations only commit and then give back. Income per day (Stock) or size (Capacity) = flat + rate * (the nation's total of 'per'; for Player scope, summed over the nations the player governs). The rates are PLACEHOLDERS: use EconomyDataLoader.LogReport to see real totals and tune.",
+  "resources": [
+    { "id": "money",     "name": "Money",     "scope": "Player", "kind": "Stock",    "per": "Productivity", "rate": 0.001,   "flat": 0, "capDays": 0,   "startDays": 30 },
+    { "id": "compute",   "name": "Compute",   "scope": "Player", "kind": "Capacity", "per": "Compute",      "rate": 0.01,    "flat": 0 },
+    { "id": "equipment", "name": "Equipment", "scope": "Player", "kind": "Stock",    "per": "Productivity", "rate": 0.0001,  "flat": 0, "capDays": 120, "startDays": 30 },
+    { "id": "personnel", "name": "Personnel", "scope": "Player", "kind": "Capacity", "per": "Population",   "rate": 0.000001,  "flat": 50000}
+  ]
+}

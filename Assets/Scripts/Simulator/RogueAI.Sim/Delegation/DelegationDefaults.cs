@@ -21,12 +21,23 @@ namespace RogueAI.Sim
 
     /// <summary>
     /// The player's configuration decides: Auto starts what is within its tier and risk limits (and does not
-    /// insist on the player), everything else is proposed. Never drops.
+    /// insist on the player), everything else is proposed. Drops what its executor could not afford to start.
     /// </summary>
     public sealed class DefaultDelegationPolicy : IDelegationPolicy
     {
         public DelegationDecision Decide(GameSession session, Organization org, Player owner, DelegationSetting setting, ProposedOperation proposal, float risk)
         {
+            // Do not suggest what could not even be started: it would only sit stalled.
+            int executor = proposal.ExecutorOrgId != 0 ? proposal.ExecutorOrgId : org.Id;
+            var firstStage = proposal.Template.Milestones[0].cost;
+            if (!session.Data.Operations.Stockpile.CanAfford(session, executor, firstStage))
+            {
+                var log = session.Data.Operations.Log;
+                if (log != null)
+                    log("[Delegation] " + org.Name + " dropped " + proposal.Template.Name + ": " + (ResourceStockpile.WhyNot(session, executor, firstStage) ?? "cannot afford it"));
+                return DelegationDecision.Drop;
+            }
+
             bool auto = setting.Level == DelegationLevel.Auto
                         && !proposal.Template.RequiresPlayer
                         && proposal.Template.Tier <= setting.MaxAutoTier

@@ -70,6 +70,7 @@ namespace RogueAI.Sim
 
             Random = random ?? new SimRandom();
             Assets = new AssetSystem(this);
+            EconomySystem.Register(this);
             InboxSystem.Register(this);
             DelegationSystem.Register(this);
         }

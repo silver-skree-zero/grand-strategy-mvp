@@ -44,6 +44,16 @@ namespace RogueAI.Sim
         public const string Money = "money";
         public const string Compute = "compute";
 
+        // Resources held in national stockpiles (session.Data.Stockpiles), not by players.
+        public const string Equipment = "equipment";
+        public const string Personnel = "personnel";
+
+        /// <summary>
+        /// Where a Capacity resource keeps its size, next to its available amount in the same StatBlock:
+        /// "compute" is what is free, CapacityOf("compute") is how much there is in all.
+        /// </summary>
+        public static string CapacityOf(string resourceId) => resourceId + "_capacity";
+
         // Stats
         public const string Detection = "detection";
         public const string Investigation = "investigation";

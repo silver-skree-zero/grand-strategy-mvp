@@ -23,6 +23,7 @@ public class GameDataLoader : MonoBehaviour
     [SerializeField] private TextAsset operationsJson;
     [SerializeField] private TextAsset assetsJson;
     [SerializeField] private TextAsset behaviorsJson;
+    [SerializeField] private TextAsset economyJson;
     [SerializeField] private string eventFileName = "events.json";
     [SerializeField] private List<Assignment> governors = new List<Assignment> { new Assignment() };
 
@@ -54,8 +55,19 @@ public class GameDataLoader : MonoBehaviour
 
     private class StateInfo
     {
+        public int id;
         public string name;
+        public string country;
+        public long population;
+        public long productivity;
+        public long raster_population;
+        public float share;
+        public string gdp_source;
+        public string notes;
         public int? origin_country_id;
+        public string? origin_country_iso;
+        public int area_px;
+        public List<string> merged_from;   // new
         public List<int> neighbors;   // new
     }
 
@@ -90,6 +102,7 @@ public class GameDataLoader : MonoBehaviour
         }        
 
         BehaviorDataLoader.Load(session, behaviorsJson.text);
+        EconomyDataLoader.Load(session, economyJson.text);
 
         var file = JsonConvert.DeserializeObject<DataFile>(organizationsJson.text);
         if (file == null) return;
@@ -140,10 +153,10 @@ public class GameDataLoader : MonoBehaviour
         foreach (var kv in _states)
         {
             var region = new Region { Id = kv.Key, Name = kv.Value.name /* + your starting numbers */ };
-            region.Population = session.Random.NextUInt() % 100000;
+            region.Population = kv.Value.population;
             region.Compute = session.Random.NextUInt() % 10000;
             region.Infrastructure = session.Random.NextUInt() % 100;
-            region.Production = session.Random.NextUInt() % 1000;
+            region.Production = kv.Value.productivity / 1000000;
             session.Territory.AddRegion(region, kv.Value.origin_country_id ?? 0);
         }
 

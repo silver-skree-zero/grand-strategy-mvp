@@ -268,6 +268,7 @@ public sealed class OrganizationsWindowPresenter
         AddRow("Roles", RoleSummary(org.Roles, 99));
         if (!string.IsNullOrEmpty(org.Subdomain)) AddRow("Focus", org.Subdomain);
         AddRow("Status", yours ? "Under your control" : "Not under your control");
+        if (yours) AddStockpileRows(org);
 
         _opsTitle.EnableInClassList("hidden", !yours);
         if (yours) BuildOperations(org);
@@ -276,6 +277,25 @@ public sealed class OrganizationsWindowPresenter
         if (yours) BuildDelegation(org);
 
         _dNote.text = yours ? "" : "You can see that it exists. Infiltrating or acquiring it will be possible later.";
+    }
+
+    // What this organization can draw on: the national stockpile of its home nation, and your own pool.
+    // A Capacity shows what is free out of its size (people and compute that are out on operations are not).
+    private void AddStockpileRows(Organization org)
+    {
+        var catalog = _session.Data.Economy.Resources;
+        for (int i = 0; i < catalog.Count; i++)
+        {
+            Resource r = catalog.All[i];
+            StatBlock pool = null;
+            if (r.Scope == ResourceScope.Player) pool = _viewer.Resources;
+            else if (org.HomeNationId != 0) _session.Data.Stockpiles.TryGetNation(org.HomeNationId, out pool);
+            if (pool == null) continue;
+
+            string text = Mathf.RoundToInt(pool.Get(r.Id)).ToString("N0");
+            if (r.Kind == ResourceKind.Capacity) text += " of " + Mathf.RoundToInt(pool.Get(r.CapacityKey)).ToString("N0");
+            AddRow(r.Name, text);
+        }
     }
 
     // ---- Delegation: how much this organization may do without being told ----------------------

@@ -547,12 +547,12 @@ public sealed class OperationsWindowPresenter
         _cSub.text = template.Category + "  /  " + template.Tier;
         _cDesc.text = template.Description;
 
-        float days = 0f;
+        TimeSpan total = TimeSpan.Zero;
         var totals = new Dictionary<string, float>();
         var order = new List<string>();
         foreach (MilestoneDef m in template.Milestones)
         {
-            days += m.days;
+            total += m.GetDuration();
             if (m.cost == null) continue;
             foreach (ResourceCostDef c in m.cost)
             {
@@ -560,9 +560,9 @@ public sealed class OperationsWindowPresenter
                 totals[c.id] += c.amount;
             }
         }
-        AddRow(_createRows, "Preparation", template.Milestones.Count + (template.Milestones.Count == 1 ? " stage, " : " stages, ") + days + " days");
+        AddRow(_createRows, "Preparation", template.Milestones.Count + (template.Milestones.Count == 1 ? " stage, " : " stages, ") + Duration(total));
         var cost = new StringBuilder();
-        foreach (string id in order) { if (cost.Length > 0) cost.Append(", "); cost.Append(id).Append(' ').Append(totals[id]); }
+        foreach (string id in order) { if (cost.Length > 0) cost.Append(", "); cost.Append(_session.Data.Economy.Resources.NameOf(id)).Append(' ').Append(totals[id]); }
         AddRow(_createRows, "Needs", cost.Length > 0 ? cost.ToString() : "Nothing");
         AddRow(_createRows, "Needs your go-ahead", template.RequiresPlayer ? "Yes" : "No");
 
@@ -619,12 +619,14 @@ public sealed class OperationsWindowPresenter
         }
     }
 
-    private string Span(int ticks)
+    private string Span(int ticks) => Duration(TimeSpan.FromTicks(_session.Clock.TickLength.Ticks * ticks));
+
+    private static string Duration(TimeSpan t)
     {
-        TimeSpan t = TimeSpan.FromTicks(_session.Clock.TickLength.Ticks * ticks);
         if (t.TotalDays >= 1.0) return t.TotalDays.ToString("0.#") + " d";
-        if (t.TotalHours >= 1.0) return t.TotalHours.ToString("0") + " h";
-        return "<1 h";
+        if (t.TotalHours >= 1.0) return t.TotalHours.ToString("0.#") + " h";
+        if (t.TotalMinutes >= 1.0) return t.TotalMinutes.ToString("0") + " min";
+        return "<1 min";
     }
 
     private string OrgName(int id)

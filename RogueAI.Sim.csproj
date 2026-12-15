@@ -66,8 +66,10 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimDriver.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\Table.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationSystem.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\ResourceCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\DelegationTypes.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\ResourceStockpile.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Commands\Commands.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\GameData.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\StatBlock.cs" />
@@ -90,8 +92,10 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\OrgQuery.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\PlayerMask.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\DelegationSystem.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\EconomyData.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\AssetSystem.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\EconomySystem.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\Scripts\Simulator\RogueAI.Sim\RogueAI.Sim.asmdef" />
