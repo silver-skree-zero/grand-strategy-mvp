@@ -5,8 +5,9 @@ namespace RogueAI.Sim
 {
     /// <summary>
     /// One operation, from the moment a request is accepted until it is
-    /// resolved or cancelled. Rows are kept after they finish so the window can
-    /// show history. Only the operation system and its commands change them.
+    /// resolved or cancelled. Finished rows stay for a while so the window can
+    /// show history, then OperationPruning deletes the oldest ones.
+    /// Only the operation system and its commands change them.
     /// </summary>
     public struct Operation : IHasId
     {
@@ -31,7 +32,7 @@ namespace RogueAI.Sim
         public int CreatedTick { get; internal set; }
         public int ReadyTick { get; internal set; }
         public int ExecuteTick { get; internal set; }
-        public int ResolvedTick { get; internal set; }
+        public int ResolvedTick { get; internal set; }             // when it finished: resolved or cancelled
         public OperationOutcome Outcome { get; internal set; }
 
         public PlayerMask KnownBy { get; internal set; }           // who can see it. Organization-run operations may stay hidden
@@ -84,6 +85,27 @@ namespace RogueAI.Sim
 
         /// <summary>Decides whether an organization accepts a request. Replace it to add optimism, drift and so on.</summary>
         public IRequestEvaluator Evaluator { get; set; } = new BasicRequestEvaluator();
+
+        /// <summary>How many finished operations (resolved or cancelled) each player keeps. The oldest beyond this are deleted daily.</summary>
+        public int MaxFinishedPerPlayer { get; set; } = 20;
+
+        /// <summary>Answered requests (accepted, declined, expired, cancelled) are deleted after this many days.</summary>
+        public int RequestRetentionDays { get; set; } = 7;
+
+        private readonly List<Func<Operation, bool>> _retainers = new List<Func<Operation, bool>>();
+
+        /// <summary>
+        /// Keep a finished operation's row for as long as the function returns true (it is also left out of the per-player count).
+        /// Detection uses this to keep an operation while something can still trace it. The function must be cheap and deterministic.
+        /// </summary>
+        public void AddRetainer(Func<Operation, bool> keep) { if (keep != null) _retainers.Add(keep); }
+
+        internal bool IsRetained(Operation operation)
+        {
+            for (int i = 0; i < _retainers.Count; i++)
+                if (_retainers[i](operation)) return true;
+            return false;
+        }
 
         /// <summary>Optional text log (the host can point it at Debug.Log).</summary>
         public Action<string> Log { get; set; }

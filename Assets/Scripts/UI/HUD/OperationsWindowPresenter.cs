@@ -22,7 +22,7 @@ using RogueAI.Sim;
 /// </summary>
 public sealed class OperationsWindowPresenter
 {
-    private const int HistoryShown = 8;       // finished operations kept in the list
+    private const int HistoryShown = 20;       // finished operations kept in the list
 
     private readonly TemplateContainer _container;
     private readonly VisualElement _window;

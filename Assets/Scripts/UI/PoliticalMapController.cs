@@ -42,6 +42,5 @@ public class PoliticalMapController : MonoBehaviour
         GameSession session = host.Session;
         GameData data = session.Data;
         hud.ShowRegion(id);
-        Debug.Log(data.Regions.Get(id).Name);
     }
 }

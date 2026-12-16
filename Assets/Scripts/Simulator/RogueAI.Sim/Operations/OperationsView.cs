@@ -72,7 +72,7 @@ namespace RogueAI.Sim
             }
         }
 
-        /// <summary>Operations the viewer can see, for one executing organization (0 = all), oldest first. Hidden organization-run operations are left out.</summary>
+        /// <summary>Operations the viewer can see, for one executing organization (0 = all), in id order (oldest first). Hidden organization-run operations are left out.</summary>
         public void GetOperations(Player viewer, int executorOrgId, List<Operation> results)
         {
             results.Clear();
@@ -84,7 +84,10 @@ namespace RogueAI.Sim
                 if (executorOrgId != 0 && op.ExecutorOrgId != executorOrgId) continue;
                 results.Add(op);
             }
+            results.Sort(ById);      // pruning removes rows by swapping, so the table's own order is not stable
         }
+
+        private static readonly Comparison<Operation> ById = (a, b) => a.Id.CompareTo(b.Id);
 
         /// <summary>Requests the viewer made.</summary>
         public void GetRequests(Player viewer, List<OperationRequest> results)

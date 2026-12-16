@@ -62,6 +62,7 @@ namespace RogueAI.Sim
 
             OperationCommands.Register(session.Commands);
             session.Systems.Add("operations", session.Clock.TickLength, Run);
+            OperationPruning.Register(session);
         }
 
         private static void Run(GameSession session)
@@ -189,7 +190,8 @@ namespace RogueAI.Sim
                 for (int i = 0; i < operation.MilestonesPaid; i++)
                     data.Stockpile.Credit(session, operation.ExecutorOrgId, template.Milestones[i].cost, onlyReturning: false);
             }
-            data.Operations.Modify(operation.Id, (ref Operation o) => { o.State = OperationState.Cancelled; o.Stall = StallReason.None; });
+            int tick = session.Tick;
+            data.Operations.Modify(operation.Id, (ref Operation o) => { o.State = OperationState.Cancelled; o.Stall = StallReason.None; o.ResolvedTick = tick; });
         }
 
         // ---- Per-tick steps ----------------------------------------------------------------
@@ -211,7 +213,8 @@ namespace RogueAI.Sim
             var data = session.Data.Operations;
             if (!data.Templates.TryGet(op.TemplateKey, out OperationTemplate template))
             {
-                data.Operations.Modify(op.Id, (ref Operation o) => { o.State = OperationState.Cancelled; });
+                int cancelTick = session.Tick;
+                data.Operations.Modify(op.Id, (ref Operation o) => { o.State = OperationState.Cancelled; o.ResolvedTick = cancelTick; });
                 return;
             }
 

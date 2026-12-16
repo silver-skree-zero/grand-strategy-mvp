@@ -1152,7 +1152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d01c1777f7481ac4087aa8fb90f8deba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  stateIdLookupJson: {fileID: 4900000, guid: ec7cfad7d52831143b2cd78f6eccbf28, type: 3}
+  stateIdLookupJson: {fileID: 4900000, guid: bf653e3535d33f947a2b5f1622d05b0d, type: 3}
   countryIdLookupJson: {fileID: 4900000, guid: 8be9dbfdc15462b4bb9cfc396c266790, type: 3}
   overlayRenderer: {fileID: 842697094}
 --- !u!1 &1372971199
@@ -1845,11 +1845,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameDataLoader
   organizationsJson: {fileID: 4900000, guid: 7017c4112adc75a4ea7288e3fc60ac5b, type: 3}
-  stateIdLookupJson: {fileID: 4900000, guid: ec7cfad7d52831143b2cd78f6eccbf28, type: 3}
+  stateIdLookupJson: {fileID: 4900000, guid: bf653e3535d33f947a2b5f1622d05b0d, type: 3}
   countryIdLookupJson: {fileID: 4900000, guid: 8be9dbfdc15462b4bb9cfc396c266790, type: 3}
   operationsJson: {fileID: 4900000, guid: 9ce7a44b1a139a049b647c26f1c0ef6b, type: 3}
   assetsJson: {fileID: 4900000, guid: d1ac9fd0b6012994383320e4c3bae990, type: 3}
   behaviorsJson: {fileID: 4900000, guid: 1598d158023bf964787bcadf0cc813ce, type: 3}
+  economyJson: {fileID: 4900000, guid: ecf63b9d9f9de2641baca70feee3b836, type: 3}
   eventFileName: events.json
   governors:
   - nationIso3: USA

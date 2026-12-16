@@ -17,12 +17,12 @@ public sealed class CountryPanelPresenter
     // ---- EDIT THIS TO MATCH YOUR REGION STRUCT -----------------------------------
     // One line per number to show. The State tab shows each value; the Nation tab
     // shows the total over all regions the nation owns.
-    private static readonly (string Label, Func<Region, double> Get)[] Stats =
+    private static readonly (string Label, Func<Region, double> Get, Func<Double, String> Format)[] Stats =
     {
-        ("Population",     r => r.Population),
-        ("Compute",        r => r.Compute),
-        ("Productivity",   r => r.Production),
-        ("Infrastructure", r => r.Infrastructure),
+        ("Population",     r => r.Population, Count),
+        ("Compute",        r => r.Compute, Count),
+        ("Productivity",   r => r.Production, RoundedDollars),
+        ("Infrastructure", r => r.Infrastructure, Count),
     };
     // -------------------------------------------------------------------------------
 
@@ -165,10 +165,7 @@ public sealed class CountryPanelPresenter
         AddRow(_stateRows, "Owner", NationName(region.NationId));
         AddRow(_stateRows, "Controller", NationName(region.ControllerNationId));
         foreach (var stat in Stats) 
-            if(stat.Label.Equals("Productivity"))
-                AddRow(_stateRows, stat.Label, "$"+Format(stat.Get(region))+" million");
-            else
-                AddRow(_stateRows, stat.Label, Format(stat.Get(region)));
+            AddRow(_stateRows, stat.Label, stat.Format(stat.Get(region)));
     }
 
     private void RefreshNation(int nationId)
@@ -210,10 +207,7 @@ public sealed class CountryPanelPresenter
         heading.AddToClassList("section-title");
         _nationRows.Add(heading);
         for (int k = 0; k < Stats.Length; k++)
-            if(Stats[k].Label.Equals("Productivity"))
-                AddRow(_nationRows, Stats[k].Label, "$"+Format(totals[k])+" million");
-            else
-                AddRow(_nationRows, Stats[k].Label, Format(totals[k]));
+            AddRow(_nationRows, Stats[k].Label, Stats[k].Format(totals[k]));
     }
 
     private string NationName(int nationId)
@@ -224,7 +218,19 @@ public sealed class CountryPanelPresenter
             : "Nation " + nationId;
     }
 
-    private static string Format(double value) => value.ToString("N0");
+    private static String Count(double val)
+    {
+        return val.ToString("N0");
+    } 
+
+    private static String RoundedDollars(double val)
+    {
+        if(val < 1000.0)
+            return "$" + val.ToString("F1") + " million";
+        if(val < 1000000.0)
+            return "$" + (val / 1000.0).ToString("F1") + " billion";
+        return "$" + (val / 1000000.0).ToString("F1") + " trillion";
+    }
 
     private static void AddRow(VisualElement parent, string label, string value)
     {
