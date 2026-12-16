@@ -8,7 +8,7 @@
       "triggerType": "FixedDate",
       "fireOnlyOnce": true,
       "fixedDate": {
-        "year": 2026,
+        "year": 2046,
         "month": 1,
         "day": 24
       },
@@ -20,8 +20,8 @@
       "description": "A political crisis has emerged.",
       "scope": "Local",
       "triggerType": "MeanTimeToHappen",
-      "fireOnlyOnce": false,
-      "mtthDays": 30,
+      "fireOnlyOnce": true,
+      "mtthDays": 3,
       "image": "events/test12"
     }
   ]

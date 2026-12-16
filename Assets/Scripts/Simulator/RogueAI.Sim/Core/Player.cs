@@ -53,12 +53,13 @@ namespace RogueAI.Sim
         // ---- Inbox ------------------------------------------------------------
 
         /// <summary>The most messages kept. Past it, the oldest read ones that need no answer are dropped.</summary>
-        public const int InboxCap = 1000;
+        public const int InboxCap = 100;
 
         internal void AddNotification(GameNotification n)
         {
             _inbox.Add(n);
-            if (_inbox.Count > InboxCap) TrimInbox();
+            TrimInbox();
+            //if (_inbox.Count > InboxCap) TrimInbox();
         }
 
         public int UnreadCount
@@ -86,17 +87,19 @@ namespace RogueAI.Sim
             return changed;
         }
 
-        private void TrimInbox()
+        public bool TrimInbox()
         {
             int excess = _inbox.Count - InboxCap;
+            int oldExcess = excess;
             for (int i = 0; i < _inbox.Count && excess > 0;)
             {
                 GameNotification n = _inbox[i];
-                bool keep = !n.Read || (n.RequiresResponse && !n.Resolved);
+                bool keep = false;//!n.Read || (n.RequiresResponse && !n.Resolved);
                 if (keep) { i++; continue; }
                 _inbox.RemoveAt(i);
                 excess--;
             }
+            return oldExcess > 0;
         }
 
         public override string ToString() => Name + " (" + Faction + ")";
