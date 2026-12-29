@@ -63,6 +63,8 @@ namespace RogueAI.Sim
             OperationCommands.Register(session.Commands);
             session.Systems.Add("operations", session.Clock.TickLength, Run);
             OperationPruning.Register(session);
+            TraceSystem.Register(session);
+            DetectionSystem.Register(session);
         }
 
         private static void Run(GameSession session)
@@ -244,6 +246,9 @@ namespace RogueAI.Sim
             // A failed major or strategic operation is urgent; everything else waits in the inbox.
             Tell(session, op.Issuer, "Operation " + (success ? "succeeded" : "failed"), template.Name,
                  success || template.Tier < OperationTier.Major ? NotificationSeverity.Notice : NotificationSeverity.Urgent, op.Target);
+
+            data.Log?.Invoke("[Operations] " + (success ? "succeeded" : "failed") + ": " + template.Name + " (issuer " + op.Issuer + ", executor org " + op.ExecutorOrgId + ")");
+
             data.RaiseResolved(data.Operations.Get(op.Id));
         }
 

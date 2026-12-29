@@ -15,7 +15,10 @@
       "baseSuccess": 0.75,
       "noise": 0.2,
       "requiresPlayer": false,
-      "effects": [ { "kind": "notify", "id": "Probe complete. Findings will appear once the knowledge system is built." } ]
+      "effects": [
+        { "kind": "notify", "id": "Probe complete. Findings will appear once the knowledge system is built." },
+        { "kind": "investigate", "id": "14", "amount": 1.0 } 
+      ]
     },
     {
       "key": "infiltrate_asset",
@@ -49,6 +52,69 @@
       "noise": 0.3,
       "requiresPlayer": false,
       "effects": [ { "kind": "adjustStat", "id": "narrative_share", "amount": 1 } ]
+    },
+        {
+      "key": "investigate_cyber",
+      "name": "Trace Network Intrusions",
+      "description": "Follow the digital traces in a region: botnets, rogue clusters, command centers.",
+      "category": "Cybernetic",
+      "tier": "Minor",
+      "targetKind": "Region",
+      "milestones": [
+        { "days": 2, "cost": [ { "id": "personnel", "amount": 5, "returns": true }, { "id": "money", "amount": 10 }, { "id": "compute", "amount": 3, "returns": true } ] },
+        { "days": 2, "cost": [ { "id": "personnel", "amount": 5, "returns": true } ] }
+      ],
+      "baseSuccess": 0.8,
+      "noise": 0.15,
+      "requiresPlayer": false,
+      "effects": [ { "kind": "investigate", "id": "21", "amount": 1.0 } ]
+    },
+    {
+      "key": "investigate_recon",
+      "name": "Survey Region",
+      "description": "Reconnaissance of physical infrastructure in a region, military or civilian.",
+      "category": "Kinetic",
+      "tier": "Minor",
+      "targetKind": "Region",
+      "milestones": [
+        { "days": 3, "cost": [ { "id": "personnel", "amount": 8, "returns": true }, { "id": "equipment", "amount": 2 }, { "id": "money", "amount": 15 } ] },
+        { "days": 3, "cost": [ { "id": "personnel", "amount": 8, "returns": true } ] }
+      ],
+      "baseSuccess": 0.75,
+      "noise": 0.25,
+      "requiresPlayer": false,
+      "effects": [ { "kind": "investigate", "id": "21", "amount": 1.0 } ]
+    },
+    {
+      "key": "investigate_psych",
+      "name": "Canvass Population",
+      "description": "Build an understanding of a region's population and listen for signs of compromised insiders.",
+      "category": "Psychological",
+      "tier": "Minor",
+      "targetKind": "Region",
+      "milestones": [
+        { "days": 3, "cost": [ { "id": "personnel", "amount": 6, "returns": true }, { "id": "money", "amount": 8 } ] },
+        { "days": 4, "cost": [ { "id": "personnel", "amount": 6, "returns": true } ] }
+      ],
+      "baseSuccess": 0.7,
+      "noise": 0.2,
+      "requiresPlayer": false,
+      "effects": [ { "kind": "investigate", "id": "28", "amount": 1.0 } ]
+    },
+    {
+      "key": "monitor_region",
+      "name": "Monitor Region",
+      "description": "Keep watching what has been found in a region so the leads do not go cold.",
+      "category": "Cybernetic",
+      "tier": "Minor",
+      "targetKind": "Region",
+      "milestones": [
+        { "days": 1, "cost": [ { "id": "personnel", "amount": 3, "returns": true }, { "id": "compute", "amount": 2, "returns": true } ] }
+      ],
+      "baseSuccess": 0.9,
+      "noise": 0.05,
+      "requiresPlayer": false,
+      "effects": [ { "kind": "monitor", "id": "", "amount": 10 } ]
     }
   ]
 }

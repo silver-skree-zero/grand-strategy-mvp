@@ -28,8 +28,9 @@ namespace RogueAI.Sim
     /// </summary>
     public static class DelegationSystem
     {
+        public static bool Verbose = true;
         public static void Register(GameSession session)
-        {
+        {            
             session.Commands.Register<SetDelegationCommand>((s, player, cmd) =>
             {
                 if (s.Ownership.GetOwner(EntityId.Organization(cmd.OrgId)) != player.Id) return CommandResult.Fail("You do not control that organization");
@@ -121,6 +122,9 @@ namespace RogueAI.Sim
             PlayerId ownerId = session.Ownership.GetOwner(EntityId.Organization(orgId));
             Player owner = ownerId.IsValid ? session.GetPlayer(ownerId) : null;
             var log = session.Data.Operations.Log;
+
+            if (Verbose && log != null) log("[Delegation] reviewing " + org.Name + " (tick " + session.Tick + ")");
+
             if (owner == null) { if (log != null) log("[Delegation] " + org.Name + ": no owner"); return; }   // nobody to answer to
 
             // How much: busy organizations do not look for more.

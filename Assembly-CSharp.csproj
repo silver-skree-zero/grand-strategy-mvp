@@ -67,6 +67,7 @@
     <Compile Include="Assets\Scripts\UI\HUD\CountryPanelPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\OperationsWindowPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\MapIcon.cs" />
+    <Compile Include="Assets\Scripts\Simulator\Host\PlayerSlots.cs" />
     <Compile Include="Assets\Scripts\Maps\EarthGenerator.cs" />
     <Compile Include="Assets\Scripts\Maps\EquirectIDMapTest.cs" />
     <Compile Include="Assets\Scripts\Simulator\Host\GameDataLoader.cs" />

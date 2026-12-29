@@ -51,6 +51,7 @@ public class GameDataLoader : MonoBehaviour
         public string subdomain;
         public bool? known_to_all;       // default true
         public string behavior;
+        public string owner;   // player slot name
     }
 
     private class StateInfo
@@ -108,6 +109,11 @@ public class GameDataLoader : MonoBehaviour
         if (file == null) return;
 
         int loaded = 0;
+
+        if (file.nations != null)
+            foreach (var row in file.nations)
+                PlayerSlots.AssignGovernor(session, row.iso3, row.governor);
+
         if (file.organizations != null)
         {
             foreach (var row in file.organizations)
@@ -139,8 +145,7 @@ public class GameDataLoader : MonoBehaviour
                 });
 
                 // Starts owned by the player who governs its home nation, if any.
-                if (nationId != 0 && nation.Governor.IsValid)
-                    session.Ownership.SetOwner(RogueAI.Sim.EntityId.Organization(row.id), nation.Governor);
+                PlayerSlots.AssignOwner(session, row.id, row.owner);
                 loaded++;
             }
         }
@@ -164,6 +169,7 @@ public class GameDataLoader : MonoBehaviour
         AssignGovernors(session);
         AssetDataLoader.Load(session, assetsJson.text);
         Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
+        PlayerSlots.LogSummary(session);
     }
 
     private void AssignGovernors(GameSession session)

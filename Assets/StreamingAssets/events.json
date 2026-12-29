@@ -21,7 +21,7 @@
       "scope": "Local",
       "triggerType": "MeanTimeToHappen",
       "fireOnlyOnce": true,
-      "mtthDays": 3,
+      "mtthDays": 30000,
       "image": "events/test12"
     }
   ]

@@ -25,6 +25,9 @@ namespace RogueAI.Sim
         public static void Start(GameSession session, Organization org, Player owner, ProposedOperation p)
         {
             if (!Submit(session, owner.Id, org.Id, p.ExecutorOrgId, p.Template, p.Target, true, out _)) return;
+            
+            session.Data.Operations.Log?.Invoke("[Delegation] " + owner.Name + ": " + org.Name + " started " + p.Template.Name + " -> " + p.Target);
+
             session.Notify(owner, "delegation", org.Name + " started " + p.Template.Name, p.Reason, p.Target, false, NotificationSeverity.Info);
         }
 

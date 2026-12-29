@@ -153,17 +153,33 @@ MonoBehaviour:
     faction: 0
     controller: 1
     startingViewer: 0
-  - name: Blue
+  - name: Blue1
     faction: 1
     controller: 1
     startingViewer: 0
-  - name: White
+  - name: USA
     faction: 2
     controller: 0
     startingViewer: 1
-  startYear: 2026
+  - name: China
+    faction: 2
+    controller: 1
+    startingViewer: 0
+  - name: UK
+    faction: 2
+    controller: 1
+    startingViewer: 0
+  - name: Russia
+    faction: 2
+    controller: 0
+    startingViewer: 0
+  - name: Blue2
+    faction: 1
+    controller: 0
+    startingViewer: 0
+  startYear: 2029
   startMonth: 1
-  startDay: 1
+  startDay: 20
   tickLengthHours: 24
   ticksPerSecondSteps:
   - 0
@@ -1804,11 +1820,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: '::'
   uiDocument: {fileID: 1660457006}
   eventWindowController: {fileID: 931006806}
-  year: 2026
-  month: 6
-  day: 21
+  year: 2029
+  month: 1
+  day: 20
   hour: 9
-  minute: 43
+  minute: 0
   second: 0
   timeScale: 0
   toggleKey: 284
@@ -1854,7 +1870,7 @@ MonoBehaviour:
   eventFileName: events.json
   governors:
   - nationIso3: USA
-    playerName: White
+    playerName: USA
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

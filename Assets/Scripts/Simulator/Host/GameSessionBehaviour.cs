@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using RogueAI.Sim;
+using System.Diagnostics;
 
 /// <summary>
 /// Unity host for the simulation. Creates the GameSession, adds the
@@ -22,7 +23,7 @@ using RogueAI.Sim;
 [DefaultExecutionOrder(-100)]
 public class GameSessionBehaviour : MonoBehaviour
 {
-    public enum ControllerKind { Human, Idle }
+    public enum ControllerKind { Human, Idle, Neutral }
 
     [Serializable]
     public class PlayerSetup
@@ -98,23 +99,35 @@ public class GameSessionBehaviour : MonoBehaviour
     {
         Instance = this;
 
+        Application.SetStackTraceLogType(LogType.Log, StackTraceLogType.None);
+
         Random = new SimRandom(seed);
 
-        Debug.Log("Random number generator seeded with value: " + seed);
+        UnityEngine.Debug.Log("Random number generator seeded with value: " + seed);
 
         Session = new GameSession(
             new DateTime(startYear, startMonth, startDay, 0, 0, 0, DateTimeKind.Utc),
             TimeSpan.FromHours(Mathf.Max(tickLengthHours, 0.01f)),
             Random);
         Driver = new SimDriver(Session) { MaxTickMsPerFrame = maxTickMsPerFrame };
-        Session.Systems.SystemFailed += (name, e) => Debug.LogError("Sim system '" + name + "' failed: " + e);
+        Session.Systems.SystemFailed += (name, e) => UnityEngine.Debug.LogError("Sim system '" + name + "' failed: " + e);
 
         Player viewer = null;
         foreach (var setup in players)
         {
-            IPlayerController controller = setup.controller == ControllerKind.Human
-                ? (IPlayerController)new HumanController()
-                : new IdleController();
+            IPlayerController controller = null;
+            switch(setup.controller) {
+                case ControllerKind.Human:
+                    controller = (IPlayerController)new HumanController();
+                    break;
+                case ControllerKind.Neutral:
+                    controller = (IPlayerController)new NeutralController();
+                    break;
+                case ControllerKind.Idle:
+                default:
+                    controller = new IdleController();
+                    break;
+            }
             Player p = Session.AddPlayer(setup.name, setup.faction, controller);
             if (setup.startingViewer) {
                 viewer = p;
@@ -143,7 +156,7 @@ public class GameSessionBehaviour : MonoBehaviour
     {
         if (!(Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl))) return;
 
-        for (int i = 0; i < 4 && i < Session.Players.Count; i++)
+        for (int i = 0; i < 9 && i < Session.Players.Count; i++)
             if (Input.GetKeyDown(KeyCode.Alpha1 + i)) Session.SetViewer(Session.Players[i]);
 
         if (Input.GetKeyDown(KeyCode.Alpha0) && Session.Viewer != null)

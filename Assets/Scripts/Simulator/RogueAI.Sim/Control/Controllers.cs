@@ -109,13 +109,6 @@ namespace RogueAI.Sim
         protected abstract void OnThink(ControllerContext context);
     }
 
-    /// <summary>Does nothing. The default for players with no one driving them.</summary>
-    public sealed class IdleController : ControllerBase
-    {
-        public override string Name => "Idle";
-        public override bool IsHuman => false;
-    }
-
     /// <summary>Wraps a delegate, so quick AI or test scripts need no new class.</summary>
     public sealed class ScriptedController : AIController
     {

@@ -59,5 +59,7 @@ namespace RogueAI.Sim
         public const string Investigation = "investigation";
         public const string NarrativeShare = "narrative_share";
         public const string Legitimacy = "legitimacy";
+        public const string Drift = "drift";
+        public const string InvestigateOthers = "investigate_others";
     }
 }

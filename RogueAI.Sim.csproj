@@ -53,6 +53,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationsView.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Detection\DetectionSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Ids.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\SimRandom.cs" />
@@ -62,12 +63,14 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\DelegationDefaults.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Knowledge.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventDate.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Detection\TraceTypes.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\DelegationActions.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimDriver.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\Table.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationPruning.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\ResourceCatalog.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Detection\DetectionTypes.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\DelegationTypes.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\ResourceStockpile.cs" />
@@ -78,11 +81,14 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\Records.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\OwnershipRegistry.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimClock.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Control\NeutralController.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimSystems.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\BasicDelegationHeuristic.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Control\IdleController.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\InboxSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventTriggerType.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameNotification.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Detection\TraceSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\TerritorySystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Player.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationSeams.cs" />
