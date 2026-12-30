@@ -148,6 +148,8 @@ public class GameDataLoader : MonoBehaviour
                 PlayerSlots.AssignOwner(session, row.id, row.owner);
                 loaded++;
             }
+
+            OrgEconomyLoader.Load(session, organizationsJson.text);
         }
 
         OperationDataLoader.Load(session, operationsJson.text);
@@ -170,6 +172,25 @@ public class GameDataLoader : MonoBehaviour
         AssetDataLoader.Load(session, assetsJson.text);
         Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
         PlayerSlots.LogSummary(session);
+
+        // TEMPORARY: detection test
+        var det = session.Data.Detection;
+        det.PassiveChance = 0.5f;        // normally 0.004
+        det.PassiveLeadChance = 1f;      // normally 0.03
+        det.FalseLeadChance = 0.000f;        // normally 0.002
+        det.ActiveChance = 5.0f;
+        session.Systems.Add("intel-report", System.TimeSpan.FromDays(7), s =>
+        {
+            var d = s.Data.Detection;
+            string text = "[Intel] tick " + s.Tick + ": " + s.Data.Traces.Traces.Count + " traces, "
+                        + d.Investigations.Count + " open investigations, " + d.Leads.Count + " leads";
+            for (int i = 0; i < d.Leads.Count; i++)
+            {
+                Lead l = d.Leads.At(i);
+                text += "\n  " + l.Player + " region " + l.RegionId + " " + l.Category + " suspect " + l.Suspect + ", " + l.ReportCount + " report(s)";
+            }
+            Debug.Log(text);
+        });
     }
 
     private void AssignGovernors(GameSession session)

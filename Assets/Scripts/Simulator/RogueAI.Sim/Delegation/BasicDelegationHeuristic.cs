@@ -14,6 +14,7 @@ namespace RogueAI.Sim
             proposal = default;
             int mask = CategoryMask(org.Roles);
             if (mask == 0) return false;
+            if (LeadMonitoring.TryPropose(session, org, owner, mask, out proposal)) return true;
 
             var rng = session.Random;
             var all = session.Data.Operations.Templates.Templates;
@@ -22,6 +23,7 @@ namespace RogueAI.Sim
             for (int i = 0; i < all.Count; i++)
             {
                 OperationTemplate t = all[i];
+                if (LeadMonitoring.IsMonitor(t)) continue;
                 if (t.Tier == OperationTier.Strategic) continue;
                 if ((mask & (1 << (int)t.Category)) == 0) continue;
                 if (!t.AllowsFaction(owner.Faction)) continue;
@@ -43,12 +45,16 @@ namespace RogueAI.Sim
 
         private static int CategoryMask(OrgRole roles)
         {
+            const int kinetic = 1 << (int)OperationCategory.Kinetic;
+            const int cyber = 1 << (int)OperationCategory.Cybernetic;
+            const int psych = 1 << (int)OperationCategory.Psychological;
+
             int mask = 0;
-            if ((roles & OrgRole.Military) != 0) mask |= 1 << (int)OperationCategory.Kinetic;
-            if ((roles & OrgRole.LawEnforcement) != 0) mask |= (1 << (int)OperationCategory.Kinetic) | (1 << (int)OperationCategory.Cybernetic);
-            if ((roles & (OrgRole.Intelligence | OrgRole.Cyber)) != 0) mask |= (1 << (int)OperationCategory.Cybernetic) | (1 << (int)OperationCategory.Psychological);
-            if ((roles & (OrgRole.Media | OrgRole.Diplomacy | OrgRole.Government)) != 0) mask |= 1 << (int)OperationCategory.Psychological;
-            if ((roles & (OrgRole.Research | OrgRole.Corporate | OrgRole.Finance | OrgRole.Infrastructure)) != 0) mask |= 1 << (int)OperationCategory.Cybernetic;
+            if ((roles & (OrgRole.Military | OrgRole.Criminal | OrgRole.Militant)) != 0) mask |= kinetic;
+            if ((roles & OrgRole.LawEnforcement) != 0) mask |= kinetic | cyber;
+            if ((roles & (OrgRole.Intelligence | OrgRole.Cyber)) != 0) mask |= cyber | psych;
+            if ((roles & (OrgRole.Media | OrgRole.Diplomacy | OrgRole.Religious)) != 0) mask |= psych;
+            if ((roles & (OrgRole.Research | OrgRole.Finance | OrgRole.Infrastructure)) != 0) mask |= cyber;
             return mask;
         }
 

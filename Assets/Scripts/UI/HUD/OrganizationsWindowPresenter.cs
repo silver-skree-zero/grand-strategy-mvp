@@ -27,9 +27,9 @@ public sealed class OrganizationsWindowPresenter
     // Order that picks the one role an icon shows, most specific first.
     private static readonly OrgRole[] IconPriority =
     {
-        OrgRole.Intelligence, OrgRole.Cyber, OrgRole.Military, OrgRole.LawEnforcement, OrgRole.Diplomacy,
-        OrgRole.Finance, OrgRole.Corporate, OrgRole.Research, OrgRole.Media, OrgRole.Infrastructure,
-        OrgRole.Government, OrgRole.Charity, OrgRole.Civilian,
+        OrgRole.Militant, OrgRole.Criminal, OrgRole.Intelligence, OrgRole.Cyber, OrgRole.Military, OrgRole.LawEnforcement,
+        OrgRole.Diplomacy, OrgRole.Religious, OrgRole.Finance, OrgRole.Media, OrgRole.Manufacturing, OrgRole.Research,
+        OrgRole.Infrastructure, OrgRole.Services, OrgRole.Charity, OrgRole.Corporate,
     };
 
     // Fallback tile for each role: letters and colour.
@@ -48,6 +48,11 @@ public sealed class OrganizationsWindowPresenter
         { OrgRole.Government,     ("GV", new Color(0.30f, 0.34f, 0.50f)) },
         { OrgRole.Charity,        ("CH", new Color(0.55f, 0.30f, 0.38f)) },
         { OrgRole.Civilian,       ("CV", new Color(0.35f, 0.45f, 0.38f)) },
+        { OrgRole.Manufacturing,  ("MF", new Color(0.48f, 0.42f, 0.32f)) },
+        { OrgRole.Services,       ("SV", new Color(0.32f, 0.46f, 0.46f)) },
+        { OrgRole.Religious,      ("RL", new Color(0.52f, 0.44f, 0.60f)) },
+        { OrgRole.Criminal,       ("CR", new Color(0.42f, 0.20f, 0.30f)) },
+        { OrgRole.Militant,       ("MT", new Color(0.60f, 0.22f, 0.16f)) },
     };
 
     private readonly TemplateContainer _container;
@@ -265,6 +270,7 @@ public sealed class OrganizationsWindowPresenter
         ApplyIcon(_dIcon, org.Roles);
 
         AddRow("Home nation", NationName(org.HomeNationId));
+        AddRow("Sector", org.IsGovernment ? "Government" : "Private");
         AddRow("Roles", RoleSummary(org.Roles, 99));
         if (!string.IsNullOrEmpty(org.Subdomain)) AddRow("Focus", org.Subdomain);
         AddRow("Status", yours ? "Under your control" : "Not under your control");

@@ -12,16 +12,7 @@ namespace RogueAI.Sim
     public sealed class ResourceStockpile : IStockpile
     {
         private static StatBlock PoolFor(GameSession session, int orgId, Resource resource)
-        {
-            if (resource == null) return null;
-            if (resource.Scope == ResourceScope.Nation)
-            {
-                if (!session.Data.Organizations.TryGet(orgId, out Organization org) || org.HomeNationId == 0) return null;
-                return session.Data.Stockpiles.ForNation(org.HomeNationId);
-            }
-            PlayerId owner = session.Ownership.GetOwner(EntityId.Organization(orgId));
-            return owner.IsValid ? session.GetPlayer(owner)?.Resources : null;
-        }
+                    => session.Data.OrgEconomy.PoolFor(session, orgId, resource);
 
         /// <summary>Null if the cost can be paid, otherwise the first reason it cannot. For logs and tooltips.</summary>
         public static string WhyNot(GameSession session, int executorOrgId, IReadOnlyList<ResourceCostDef> cost)

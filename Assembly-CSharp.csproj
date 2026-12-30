@@ -75,20 +75,25 @@
     <Compile Include="Assets\Scripts\Simulator\Host\GameSessionBehaviour.cs" />
     <Compile Include="Assets\Scripts\Simulator\Host\BehaviorDataLoader.cs" />
     <Compile Include="Assets\Scripts\Simulator\Host\OperationDataLoader.cs" />
+    <Compile Include="Assets\Scripts\UI\HUD\HeatMapHud.cs" />
     <Compile Include="Assets\Scripts\Maps\PoliticalMaps.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\HudBootstrap.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\AssetPanelPresenter.cs" />
+    <Compile Include="Assets\Scripts\Simulator\Host\OrgEconomyLoader.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\OrganizationsWindowPresenter.cs" />
     <Compile Include="Assets\Scripts\Simulator\Host\EconomyDataLoader.cs" />
     <Compile Include="Assets\Scripts\UI\MapIconInfoPresenter.cs" />
     <Compile Include="Assets\Scripts\UI\MapIconLayer.cs" />
     <Compile Include="Assets\Scripts\UI\PoliticalMapController.cs" />
     <Compile Include="Assets\Scripts\UI\HUD\HudPresenters.cs" />
+    <Compile Include="Assets\Scripts\UI\Maps\HeatMapController.cs" />
     <Compile Include="Assets\Scripts\Maps\SphereProjection.cs" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Assets\Materials\HeatMapCore.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
+    <None Include="Assets\Materials\HeatMapOverlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
     <None Include="Assets\Scripts\UI\HUD\CountryPanel.uxml" />
     <None Include="Assets\Materials\TerritoryOverlayWithHighlight.shader" />
@@ -132,6 +137,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
     <None Include="Assets\TutorialInfo\StyleSheets\ReadmeEditorDark.uss" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile SSD SpaceWarp.shader" />
+    <None Include="Assets\Materials\HeatMapDots.shader" />
     <None Include="Assets\Scripts\UI\HUD\AssetPanel.uxml" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
   </ItemGroup>

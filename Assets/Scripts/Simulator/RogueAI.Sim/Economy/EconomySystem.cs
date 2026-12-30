@@ -31,6 +31,7 @@ namespace RogueAI.Sim
             if (catalog.Count == 0) return;
 
             Gather(session, econ);
+            OrgEconomySystem.Gather(session);
 
             for (int r = 0; r < catalog.Count; r++)
             {
@@ -51,10 +52,11 @@ namespace RogueAI.Sim
                     {
                         Player p = session.Players[i];
                         econ.Players.TryGetValue(p.Id.Value, out NationMetrics m);
-                        Fill(res, p.Resources, m);
+                        Fill(res, p.Resources, m, session.Data.OrgEconomy.IncomeOf(p.Id, res.Id));
                     }
                 }
             }
+            OrgEconomySystem.PaySupport(session);
         }
 
         // Totals per nation, then per player (over the nations they govern).
@@ -84,9 +86,9 @@ namespace RogueAI.Sim
             }
         }
 
-        private static void Fill(Resource res, StatBlock block, NationMetrics metrics)
+        private static void Fill(Resource res, StatBlock block, NationMetrics metrics, double extra = 0.0)
         {
-            float amount = (float)(res.Flat + res.Rate * metrics.Of(res.Basis));
+            float amount = (float)(res.Flat + extra + res.Rate * metrics.Of(res.Basis));
 
             if (res.Kind == ResourceKind.Capacity)
             {

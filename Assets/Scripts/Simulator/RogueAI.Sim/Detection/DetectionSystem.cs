@@ -155,6 +155,9 @@ namespace RogueAI.Sim
             int tick = session.Tick;
             AddPing(session, data, player, trace.RegionId, trace.StrengthAt(tick) * data.PingPerDetection);
 
+            session.Data.Operations.Log?.Invoke("[Detection] " + playerId + (active ? " investigation" : " passive") + " noticed trace " + trace.Id
+    + " by " + trace.Offender + " in region " + trace.RegionId);
+
             if (!session.Random.Chance(active ? data.ActiveLeadChance : data.PassiveLeadChance)) return;
 
             var suspect = new EntityId(EntityKind.Organization, trace.ExecutorOrgId);

@@ -53,6 +53,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationsView.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\OrgEconomySystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Detection\DetectionSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Ids.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationCatalog.cs" />
@@ -79,6 +80,7 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\StatBlock.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventTypes.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\Records.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\OrgEconomyData.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\OwnershipRegistry.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Time\SimClock.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Control\NeutralController.cs" />
@@ -87,6 +89,7 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Control\IdleController.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\InboxSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventTriggerType.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\LeadMonitoring.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameNotification.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Detection\TraceSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\TerritorySystem.cs" />

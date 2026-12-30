@@ -194,9 +194,9 @@
 .ops-fill { height: 6px; width: 0; background-color: var(--accent); border-radius: 3px; }
 
 .ops-create { position: absolute; left: 10px; right: 10px; top: 36px; bottom: 6px; padding: 8px; background-color: rgb(20, 24, 32); border-radius: var(--radius); }
-.ops-create-body { flex-direction: row; flex-grow: 1; }
-.ops-templates { width: 260px; margin-right: var(--gap); flex-grow: 0; }
-.ops-create-side { flex-grow: 1; }
+.ops-create-body { flex-direction: row; flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-height: 0; }
+.ops-templates { width: 260px; flex-basis: 260px; flex-grow: 0; flex-shrink: 0; margin-right: var(--gap); }
+.ops-create-side { flex-grow: 1; flex-shrink: 1; flex-basis: 0; min-width: 0; }
 
 /* ---- Organizations window -------------------------------------------------- */
 

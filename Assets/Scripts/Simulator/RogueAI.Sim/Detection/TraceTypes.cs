@@ -46,12 +46,16 @@ namespace RogueAI.Sim
     public sealed class BasicTraceNoise : ITraceNoiseModel
     {
         public float FailureFactor = 1.5f;
+        public float MajorFactor = 2f;
+        public float StrategicFactor = 4f;
         public float NotorietyWeight = 0.02f;
         public float DriftWeight = 0.02f;
 
         public float StrengthOf(GameSession session, Operation operation, OperationTemplate template)
         {
             float strength = template.Noise;
+            if (template.Tier == OperationTier.Major) strength *= MajorFactor;
+            else if (template.Tier == OperationTier.Strategic) strength *= StrategicFactor;
             if (operation.Outcome == OperationOutcome.Failed) strength *= FailureFactor;
 
             Player offender = session.GetPlayer(operation.Issuer);

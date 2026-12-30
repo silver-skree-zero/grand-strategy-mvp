@@ -87,7 +87,7 @@
     },
     {
       "key": "investigate_psych",
-      "name": "Canvass Population",
+      "name": "Canvas Population",
       "description": "Build an understanding of a region's population and listen for signs of compromised insiders.",
       "category": "Psychological",
       "tier": "Minor",

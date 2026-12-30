@@ -22,6 +22,7 @@ public class HudBootstrap : MonoBehaviour
     [SerializeField] private VisualTreeAsset inboxWindowTemplate;          // InboxWindow.uxml
     [SerializeField] private List<OrgRoleIcon> orgRoleIcons = new List<OrgRoleIcon>();   // optional art; roles without one get a coloured tile
     [SerializeField] private Simulator simulator;                    // for the speed-button highlight
+    [SerializeField] private HeatMapController heatMap;
 
     [System.Serializable]
     public class OrgRoleIcon { public OrgRole role; public Texture2D icon; }
@@ -89,6 +90,8 @@ public class HudBootstrap : MonoBehaviour
             
         if (data.TryFindNation("USA", out var usa))
             Debug.Log($"USA governor={usa.Governor} / {_session.GetPlayer(usa.Governor)?.Name}");
+
+        new HeatMapHud(_root, heatMap);
     }
 
     #if UNITY_EDITOR

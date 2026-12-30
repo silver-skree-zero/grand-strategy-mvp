@@ -48,6 +48,11 @@ namespace RogueAI.Sim
         Infrastructure = 1U << 10,
         Finance = 1U << 11,
         Cyber = 1U << 12,
+        Criminal = 1U << 13,
+        Militant = 1U << 14,
+        Manufacturing = 1U << 15,
+        Services = 1U << 16,
+        Religious = 1U << 17
     }
 
     public struct Organization : IHasId
@@ -59,6 +64,7 @@ namespace RogueAI.Sim
         public string Subdomain { get; set; }      // narrows the roles (e.g. "foreign relations"); unused for now
         public PlayerMask KnownBy { get; set; }    // who knows this organization exists
         public string Behavior { get; set; }
+        public bool IsGovernment => (Roles & OrgRole.Government) != 0;
     }
 
     public enum AssetKind
@@ -105,11 +111,6 @@ namespace RogueAI.Sim
                     return false;
                 }
                 roles |= r;
-            }
-            if ((roles & OrgRole.Military) != 0 && (roles & OrgRole.Civilian) != 0)
-            {
-                error = "Military and Civilian are mutually exclusive";
-                return false;
             }
             return true;
         }
