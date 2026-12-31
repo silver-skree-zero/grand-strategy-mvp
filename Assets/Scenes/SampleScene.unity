@@ -1811,12 +1811,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38da116de8f12e14e8a0f2bb39b4f543, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CellNetworkLayer
-  icons: {fileID: 0}
+  icons: {fileID: 1652974821}
   places: {fileID: 1366085642}
   hud: {fileID: 1660457008}
   linkShader: {fileID: 4800000, guid: 24591e5aa520f75459fffb65b8547e63, type: 3}
   sphereRadius: 1
-  arcHeight: 0.12
+  arcHeight: 0
   linkWidthPx: 2.5
   linkColor: {r: 0.35, g: 0.68, b: 1, a: 0.9}
 --- !u!1 &1660457004
@@ -1895,7 +1895,7 @@ MonoBehaviour:
   orgRoleIcons: []
   simulator: {fileID: 2044672443}
   heatMap: {fileID: 1366085642}
-  cells: {fileID: 0}
+  cells: {fileID: 1659711795}
 --- !u!1 &1679354256
 GameObject:
   m_ObjectHideFlags: 0
