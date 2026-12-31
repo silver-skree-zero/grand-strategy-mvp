@@ -172,7 +172,8 @@ public class GameDataLoader : MonoBehaviour
         AssetDataLoader.Load(session, assetsJson.text);
         Debug.Log("GameDataLoader: " + data.Nations.Count + " nations, " + loaded + " organizations, " + data.Regions.Count + " states.");
         PlayerSlots.LogSummary(session);
-
+        CellLoader.Load(session, organizationsJson.text);
+        
         // TEMPORARY: detection test
         var det = session.Data.Detection;
         det.PassiveChance = 0.5f;        // normally 0.004

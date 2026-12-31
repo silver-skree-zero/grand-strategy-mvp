@@ -15,6 +15,7 @@ namespace RogueAI.Sim
             int mask = CategoryMask(org.Roles);
             if (mask == 0) return false;
             if (LeadMonitoring.TryPropose(session, org, owner, mask, out proposal)) return true;
+            if (CellPlanning.TryPropose(session, org, owner, mask, out proposal)) return true;
 
             var rng = session.Random;
             var all = session.Data.Operations.Templates.Templates;
@@ -24,6 +25,7 @@ namespace RogueAI.Sim
             {
                 OperationTemplate t = all[i];
                 if (LeadMonitoring.IsMonitor(t)) continue;
+                if (CellPlanning.IsCellOperation(t)) continue;
                 if (t.Tier == OperationTier.Strategic) continue;
                 if ((mask & (1 << (int)t.Category)) == 0) continue;
                 if (!t.AllowsFaction(owner.Faction)) continue;

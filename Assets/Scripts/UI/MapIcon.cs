@@ -20,6 +20,7 @@ public class MapIcon
     public string detail;      // free text for the info panel
 
     // ---- Runtime only ------------------------------------------------------
+    [JsonIgnore] public bool pinned;
     [JsonIgnore] public int index;            // slot in the layer's arrays (managed by the layer)
     [JsonIgnore] public int styleIndex;       // resolved style for `type`
     [JsonIgnore] public object tag;           // game code can hang an actor / organization / unit here

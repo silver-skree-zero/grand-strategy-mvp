@@ -115,6 +115,250 @@
       "noise": 0.05,
       "requiresPlayer": false,
       "effects": [ { "kind": "monitor", "id": "", "amount": 10 } ]
+    },
+    {
+    "key": "establish_finance_cell",
+    "name": "Establish Finance Cell",
+    "description": "Set up a money-laundering front in a region. Good income, and just what investigators look for.",
+    "category": "Psychological",
+    "tier": "Minor",
+    "targetKind": "Region",
+    "factions": [
+      "Blue"
+    ],
+    "milestones": [
+      {
+      "days": 4,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 10,
+        "returns": true
+        },
+        {
+        "id": "money",
+        "amount": 200
+        }
+      ]
+      },
+      {
+      "days": 6,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 10,
+        "returns": true
+        },
+        {
+        "id": "equipment",
+        "amount": 2
+        }
+      ]
+      }
+    ],
+    "baseSuccess": 1,
+    "noise": 0.12,
+    "requiresPlayer": false,
+    "effects": [
+      {
+      "kind": "establishCell",
+      "id": "criminal finance"
+      }
+    ]
+    },
+    {
+    "key": "establish_charity_cell",
+    "name": "Establish Aid Front",
+    "description": "Set up a cell posing as a relief charity. Quiet and respectable, with modest income.",
+    "category": "Psychological",
+    "tier": "Minor",
+    "targetKind": "Region",
+    "factions": [
+      "Blue"
+    ],
+    "milestones": [
+      {
+      "days": 4,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 10,
+        "returns": true
+        },
+        {
+        "id": "money",
+        "amount": 150
+        }
+      ]
+      },
+      {
+      "days": 6,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 10,
+        "returns": true
+        },
+        {
+        "id": "equipment",
+        "amount": 2
+        }
+      ]
+      }
+    ],
+    "baseSuccess": 1,
+    "noise": 0.12,
+    "requiresPlayer": false,
+    "effects": [
+      {
+      "kind": "establishCell",
+      "id": "charity services"
+      }
+    ]
+    },
+    {
+    "key": "establish_militant_cell",
+    "name": "Establish Militant Cell",
+    "description": "Set up an armed group in a region. Almost no income, but it can fight.",
+    "category": "Psychological",
+    "tier": "Minor",
+    "targetKind": "Region",
+    "factions": [
+      "Blue"
+    ],
+    "milestones": [
+      {
+      "days": 4,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 10,
+        "returns": true
+        },
+        {
+        "id": "money",
+        "amount": 120
+        }
+      ]
+      },
+      {
+      "days": 6,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 10,
+        "returns": true
+        },
+        {
+        "id": "equipment",
+        "amount": 2
+        }
+      ]
+      }
+    ],
+    "baseSuccess": 1,
+    "noise": 0.12,
+    "requiresPlayer": false,
+    "effects": [
+      {
+      "kind": "establishCell",
+      "id": "militant"
+      }
+    ]
+    },
+    {
+    "key": "restore_cell",
+    "name": "Rebuild Dark Cell",
+    "description": "Make contact with a cell that was raided and bring it back under a new name.",
+    "category": "Psychological",
+    "tier": "Minor",
+    "targetKind": "Region",
+    "factions": [
+      "Blue"
+    ],
+    "milestones": [
+      {
+      "days": 5,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 8,
+        "returns": true
+        },
+        {
+        "id": "money",
+        "amount": 80
+        }
+      ]
+      },
+      {
+      "days": 5,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 8,
+        "returns": true
+        }
+      ]
+      }
+    ],
+    "baseSuccess": 1,
+    "noise": 0.1,
+    "requiresPlayer": false,
+    "effects": [
+      {
+      "kind": "restoreCell"
+      }
+    ]
+    },
+    {
+    "key": "raid_cell",
+    "name": "Raid Cell",
+    "description": "Move in on a hidden cell you have found in this region.",
+    "category": "Kinetic",
+    "tier": "Major",
+    "targetKind": "Region",
+    "factions": [
+      "White"
+    ],
+    "milestones": [
+      {
+      "days": 5,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 30,
+        "returns": true
+        },
+        {
+        "id": "money",
+        "amount": 60
+        }
+      ]
+      },
+      {
+      "days": 4,
+      "cost": [
+        {
+        "id": "personnel",
+        "amount": 30,
+        "returns": true
+        },
+        {
+        "id": "equipment",
+        "amount": 8
+        }
+      ]
+      }
+    ],
+    "baseSuccess": 0.55,
+    "noise": 0.4,
+    "requiresPlayer": false,
+    "effects": [
+      {
+      "kind": "raidCell"
+      }
+    ]
     }
   ]
 }

@@ -184,60 +184,64 @@ public class HeatMapController : MonoBehaviour
     // sample of each region's pixels. Pixels near the poles count for less because they cover less ground.
     private void FindSpots()
     {
-        int width = stateIdMap.width, height = stateIdMap.height;
-        const int StripRows = 256;
-        var seen = new int[Ids];
-        uint random = 2463534242;                       // fixed seed: the same spots every time
-
-        RenderTexture previous = RenderTexture.active;
-        for (int startRow = 0; startRow < height; startRow += StripRows)
+        if (!stateIdMap.isReadable)
         {
-            int rows = Mathf.Min(StripRows, height - startRow);
-            var rt = RenderTexture.GetTemporary(width, rows, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
-            Graphics.Blit(stateIdMap, rt, new Vector2(1f, rows / (float)height), new Vector2(0f, startRow / (float)height));
-            RenderTexture.active = rt;
-            var strip = new Texture2D(width, rows, TextureFormat.RGBA32, false, true);
-            strip.ReadPixels(new Rect(0, 0, width, rows), 0, 0, false);
-            Color32[] pixels = strip.GetPixels32();
-            RenderTexture.active = previous;
-            RenderTexture.ReleaseTemporary(rt);
-            DestroyImmediate(strip);      // now, not at the end of the frame: a large map would pile up
+            Debug.LogError("[HeatMap] tick Read/Write on the import settings of '" + stateIdMap.name + "'. Without it no dots or cells can be placed.");
+            return;
+        }
 
-            for (int y = 0; y < rows; y++)
+        Color32[] pixels = stateIdMap.GetPixels32();      // straight from memory: no colour conversion, no filtering
+        int width = stateIdMap.width, height = stateIdMap.height;
+        var seen = new int[Ids];
+        uint random = 2463534242;                         // fixed seed: the same spots every time
+
+        for (int y = 0; y < height; y++)
+        {
+            float v = (y + 0.5f) / height;
+            uint keep = (uint)(Mathf.Clamp01(Mathf.Cos((v - 0.5f) * Mathf.PI)) * 65535f);
+            int line = y * width;
+            for (int x = 0; x < width; x++)
             {
-                float v = (startRow + y + 0.5f) / height;
-                uint keep = (uint)(Mathf.Clamp01(Mathf.Cos((v - 0.5f) * Mathf.PI)) * 65535f);
-                int line = y * width;
-                for (int x = 0; x < width; x++)
-                {
-                    Color32 c = pixels[line + x];
-                    int id = c.r | (c.g << 8);
-                    if (id == 0) continue;
-                    random ^= random << 13; random ^= random >> 17; random ^= random << 5;
-                    if (seen[id] > 0 && (random & 0xFFFF) > keep) continue;
+                Color32 c = pixels[line + x];
+                int id = c.r | (c.g << 8);
+                if (id == 0) continue;
+                random ^= random << 13; random ^= random >> 17; random ^= random << 5;
+                if (seen[id] > 0 && (random & 0xFFFF) > keep) continue;
 
-                    Vector2[] spots = _spots[id] ?? (_spots[id] = new Vector2[SpotsPerRegion]);
-                    int n = seen[id]++;
-                    int slot = n < SpotsPerRegion ? n : (int)((random >> 8) % (uint)(n + 1));
-                    if (slot < SpotsPerRegion) spots[slot] = new Vector2((x + 0.5f) / width, v);
-                }
+                Vector2[] spots = _spots[id] ?? (_spots[id] = new Vector2[SpotsPerRegion]);
+                int n = seen[id]++;
+                int slot = n < SpotsPerRegion ? n : (int)((random >> 8) % (uint)(n + 1));
+                if (slot < SpotsPerRegion) spots[slot] = new Vector2((x + 0.5f) / width, v);
             }
         }
 
+        int mapped = 0;
         for (int id = 1; id < Ids; id++)
         {
             Vector2[] spots = _spots[id];
             if (spots == null) continue;
+            mapped++;
             int n = Mathf.Min(seen[id], SpotsPerRegion);
             for (int i = n; i < SpotsPerRegion; i++) spots[i] = spots[i % n];     // tiny region: reuse what there is
-            // Large regions replace early spots at random, small ones are still in map order: shuffle so the first few are spread out.
-            for (int i = SpotsPerRegion - 1; i > 0; i--)
+            for (int i = SpotsPerRegion - 1; i > 0; i--)                          // shuffle, so the first few are spread out
             {
                 random ^= random << 13; random ^= random >> 17; random ^= random << 5;
                 int j = (int)(random % (uint)(i + 1));
                 (spots[i], spots[j]) = (spots[j], spots[i]);
             }
         }
+
+        var regions = _session.Data.Regions;
+        int missing = 0;
+        string examples = "";
+        for (int i = 0; i < regions.Count; i++)
+        {
+            Region r = regions.At(i);
+            if (r.Id > 0 && r.Id < Ids && _spots[r.Id] != null) continue;
+            if (missing++ < 8) examples += " " + r.Name + " (" + r.Id + ")";
+        }
+        Debug.Log("[HeatMap] '" + stateIdMap.name + "' " + width + "x" + height + " " + stateIdMap.format + ": " + mapped + " states in the image, "
+                + regions.Count + " in the game, " + missing + " not found." + examples);
     }
 
     // ---- Data -> dots ---------------------------------------------------------------------------
@@ -286,6 +290,15 @@ public class HeatMapController : MonoBehaviour
             float amount = Mathf.Min(unit, activity - unit * k);
             AddDot(spots[(firstSpot + k) % SpotsPerRegion], dotRadius, layer == Detected ? new Color(amount, 0f, 0f, 0f) : new Color(0f, amount, 0f, 0f));
         }
+    }
+
+    /// <summary>A fixed spot in a region, in map uv. The same seed always gives the same spot.</summary>
+    public bool TryGetPlace(int regionId, int seed, out Vector2 uv)
+    {
+        uv = default;
+        if (!TrySpots(regionId, out Vector2[] spots)) return false;
+        uv = spots[seed % SpotsPerRegion];
+        return true;
     }
 
     private bool TrySpots(int regionId, out Vector2[] spots)
@@ -380,4 +393,6 @@ public class HeatMapController : MonoBehaviour
         g.SetKeys(colors, alphas);
         return g;
     }
+
+    public int MappedStates { get { int n = 0; foreach (var s in _spots) if (s != null) n++; return n; } }
 }

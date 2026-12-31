@@ -104,6 +104,7 @@ namespace RogueAI.Sim
                 { error = "You do not control that organization"; return false; }
             }
 
+            if (!data.Cells.CanOperate(executorOrgId, origin == OperationOrigin.Player, out error)) return false;
             int tick = session.Tick;
             var request = new OperationRequest
             {

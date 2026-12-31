@@ -58,6 +58,7 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\Ids.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\SimRandom.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Cells\CellSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Core\GameSession.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationData.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventScope.cs" />
@@ -72,8 +73,10 @@
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Operations\OperationSystem.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\ResourceCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Detection\DetectionTypes.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Cells\CellTypes.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Events\EventCatalog.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Delegation\DelegationTypes.cs" />
+    <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Cells\CellPlanning.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Economy\ResourceStockpile.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Commands\Commands.cs" />
     <Compile Include="Assets\Scripts\Simulator\RogueAI.Sim\Data\GameData.cs" />

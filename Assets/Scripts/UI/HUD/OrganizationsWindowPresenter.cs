@@ -274,6 +274,7 @@ public sealed class OrganizationsWindowPresenter
         AddRow("Roles", RoleSummary(org.Roles, 99));
         if (!string.IsNullOrEmpty(org.Subdomain)) AddRow("Focus", org.Subdomain);
         AddRow("Status", yours ? "Under your control" : "Not under your control");
+        AddCellRows(org, yours);
         if (yours) AddStockpileRows(org);
 
         _opsTitle.EnableInClassList("hidden", !yours);
@@ -285,6 +286,40 @@ public sealed class OrganizationsWindowPresenter
         _dNote.text = yours ? "" : "You can see that it exists. Infiltrating or acquiring it will be possible later.";
     }
 
+    private void AddCellRows(Organization org, bool yours)
+    {
+        var cells = _session.Data.Cells;
+        if (!cells.TryGetByOrg(org.Id, out Cell cell) || !cell.KnownBy.Contains(_viewer.Id)) return;
+
+        if (_session.Data.Regions.TryGet(cell.RegionId, out Region place)) AddRow("Based in", place.Name + ", " + NationName(place.NationId));
+        CellStatus status = cells.StatusOf(cell);
+        AddRow("Cell", status == CellStatus.Dark ? (yours ? "Dark: needs rebuilding" : "Broken up")
+                    : !yours ? "Active"
+                    : status == CellStatus.CutOff ? "Out of contact, acting on its own" : "In contact");
+
+        string above = "Unknown";
+        if (cell.LinkKnownBy.Contains(_viewer.Id))
+            above = cell.ParentId == 0 ? "Nobody: founding cell"
+                : cells.Cells.TryGet(cell.ParentId, out Cell parent) && _session.Data.Organizations.TryGet(parent.OrgId, out Organization boss) ? boss.Name : "Unknown";
+        AddRow("Answers to", above);
+
+        if (!yours) return;
+        int below = -1;                              // the visit counts the cell itself
+        cells.VisitNetwork(cell.Id, (c, depth) => below++);
+        AddRow("Cells below it", below.ToString());
+    }
+
+    /// <summary>Opens the window on one organization, or switches to it if the window is already open.</summary>
+    public static void Show(VisualTreeAsset template, VisualElement layer, GameSession session, Func<OrgRole, Texture2D> iconFor, int orgId)
+    {
+        var window = layer.Q<VisualElement>("org-window")?.userData as OrganizationsWindowPresenter;
+        if (window == null || window._closed) window = Toggle(template, layer, session, iconFor);
+        if (window == null || !session.Data.Organizations.TryGet(orgId, out Organization org)) return;
+        window.SelectTab(!window.IsYours(org));
+        window._selectedId = orgId;
+        window.Refresh();
+    }
+
     // What this organization can draw on: the national stockpile of its home nation, and your own pool.
     // A Capacity shows what is free out of its size (people and compute that are out on operations are not).
     private void AddStockpileRows(Organization org)
@@ -293,9 +328,9 @@ public sealed class OrganizationsWindowPresenter
         for (int i = 0; i < catalog.Count; i++)
         {
             Resource r = catalog.All[i];
-            StatBlock pool = null;
-            if (r.Scope == ResourceScope.Player) pool = _viewer.Resources;
-            else if (org.HomeNationId != 0) _session.Data.Stockpiles.TryGetNation(org.HomeNationId, out pool);
+            StatBlock pool = _session.Data.OrgEconomy.PoolFor(_session, org.Id, r);
+            //if (r.Scope == ResourceScope.Player) pool = _viewer.Resources;
+            //else if (org.HomeNationId != 0) _session.Data.Stockpiles.TryGetNation(org.HomeNationId, out pool);
             if (pool == null) continue;
 
             string text = Mathf.RoundToInt(pool.Get(r.Id)).ToString("N0");

@@ -184,6 +184,14 @@ public class MapIconLayer : MonoBehaviour
         _visibilityDirty = true;
     }
 
+    /// <summary>Adds an icon type from code, unless the Inspector list already has it.</summary>
+    public void EnsureStyle(string typeName, int atlasIndex, Color tint, float sizePx)
+    {
+        if (_styleByName.ContainsKey(typeName)) return;
+        _styleByName[typeName] = styles.Count;
+        styles.Add(new IconTypeStyle { name = typeName, atlasIndex = atlasIndex, tint = tint, sizePx = sizePx });
+    }
+
     /// <summary>Selected icons stay visible regardless of LOD / declutter.</summary>
     public void Select(MapIcon icon)
     {
@@ -335,7 +343,7 @@ public class MapIconLayer : MonoBehaviour
         {
             var icon = _icons[i];
             bool was = _wasVisible[i];
-            bool selected = icon == _selected;
+            bool selected = icon == _selected || icon.pinned;;
 
             if (!styles[icon.styleIndex].visible) continue;
             if (!selected && icon.priority < minPriority - (was ? priorityHysteresis : 0f)) continue;

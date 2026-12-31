@@ -36,7 +36,7 @@ float HeatLongitudeStretch(float v)
 float HeatLand(sampler2D idMap, float2 uv)
 {
     float2 rg = tex2Dlod(idMap, float4(uv, 0.0, 0.0)).rg;
-    return step(0.5 / 255.0, rg.x + rg.y);
+    return step(0.0001, rg.x + rg.y);
 }
 
 // Colour of one layer at a strength of 0..1, from the ramp texture (one row per layer). Alpha is opacity.

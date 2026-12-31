@@ -23,6 +23,7 @@ public class HudBootstrap : MonoBehaviour
     [SerializeField] private List<OrgRoleIcon> orgRoleIcons = new List<OrgRoleIcon>();   // optional art; roles without one get a coloured tile
     [SerializeField] private Simulator simulator;                    // for the speed-button highlight
     [SerializeField] private HeatMapController heatMap;
+    [SerializeField] private CellNetworkLayer cells;
 
     [System.Serializable]
     public class OrgRoleIcon { public OrgRole role; public Texture2D icon; }
@@ -92,6 +93,8 @@ public class HudBootstrap : MonoBehaviour
             Debug.Log($"USA governor={usa.Governor} / {_session.GetPlayer(usa.Governor)?.Name}");
 
         new HeatMapHud(_root, heatMap);
+        if (cells != null) cells.UsePlaces(heatMap);
+        new CellNetworkHud(_root, cells);
     }
 
     #if UNITY_EDITOR
@@ -125,6 +128,15 @@ public class HudBootstrap : MonoBehaviour
     {
         CloseWindowsExcept("org-window");
         OrganizationsWindowPresenter.Toggle(organizationsWindowTemplate, _windowLayer, _session, IconForRole);
+    }
+
+    public void ShowOrganization(int orgId, RogueAI.Sim.EntityId target)
+    {
+        CloseWindowsExcept("org-window");
+        CloseInfoPanel("country-panel");
+        CloseInfoPanel("asset-panel");
+        SelectedTarget = target;
+        OrganizationsWindowPresenter.Show(organizationsWindowTemplate, _windowLayer, _session, IconForRole, orgId);
     }
 
     public void ToggleInbox()

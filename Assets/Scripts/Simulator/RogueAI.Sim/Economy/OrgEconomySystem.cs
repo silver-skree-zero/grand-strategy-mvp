@@ -21,6 +21,7 @@ namespace RogueAI.Sim
             for (int i = 0; i < data.Incomes.Count; i++)
             {
                 OrgIncome income = data.Incomes.At(i);
+                if (!session.Data.Cells.SendsIncome(income.Id)) continue;
                 PlayerId owner = session.Ownership.GetOwner(EntityId.Organization(income.Id));
                 if (owner.IsValid) Credit(data, owner, income, 1.0);
             }
@@ -29,6 +30,8 @@ namespace RogueAI.Sim
             for (int i = 0; i < data.Stakes.Count; i++)
             {
                 OrgStake stake = data.Stakes.At(i);
+                if (!session.Data.Cells.SendsIncome(stake.OrgId)) continue;
+                
                 if (!data.Incomes.TryGet(stake.OrgId, out OrgIncome income)) continue;
                 PlayerId owner = session.Ownership.GetOwner(EntityId.Organization(stake.OrgId));
                 if (stake.Holder == owner) continue;

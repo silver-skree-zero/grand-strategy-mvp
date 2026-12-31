@@ -29,6 +29,7 @@ namespace RogueAI.Sim
             var operations = session.Data.Operations;
             operations.RegisterEffect("investigate", OpenWindow);
             operations.RegisterEffect("monitor", Monitor);
+            CellSystem.Register(session);
             session.Systems.Add("detection", TimeSpan.FromDays(1), Run);
         }
 

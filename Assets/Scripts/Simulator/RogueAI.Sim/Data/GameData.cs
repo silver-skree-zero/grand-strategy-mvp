@@ -20,6 +20,7 @@ namespace RogueAI.Sim
         public DelegationData Delegation { get; } = new DelegationData();
         public EconomyData Economy { get; } = new EconomyData();
         public OrgEconomyData OrgEconomy { get; } = new OrgEconomyData();
+        public CellData Cells { get; } = new CellData();
         /// <summary>One row per region currently held by someone other than its owner. Written only by session.Territory.</summary>
         public Table<Occupation> Occupations { get; } = new Table<Occupation>();
 
